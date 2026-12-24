@@ -7,6 +7,8 @@ const CASH_CATS = [["cash","현금"],["gift_card","상품권"],["points","포인
 let events = [];
 let ui = { tab: "pending", search: "", sort: "taste", interestOnly: false, cashEditorOpen: false, addingInterest: false, settingsRendered: false };
 let me = load();
+let settingsDraft = null;
+ui.sort = hasTasteBasis() ? "taste" : "prize";
 function emptyLearning() {
   return { version: 1, weights: {}, eligibility: {}, snapshots: {}, tasteAutoText: "" };
 }
@@ -325,6 +327,7 @@ function render() {
     $("interestOnly").checked = false;
   }
   renderTabs();
+  $("sort").value = ui.sort;
   let list = events.filter(visible).map((e) => ({ e, t: tasteScore(e) }));
   if (ui.sort === "taste") list.sort((a, b) => b.t.pct - a.t.pct
     || (b.e.max_prize_value_krw || 0) - (a.e.max_prize_value_krw || 0));
@@ -357,7 +360,6 @@ function render() {
         <div><span>[마감일]</span><strong>${esc((e.deadline_at || "미확인").slice(0, 10))}</strong></div>
         <div><span>[발표일]</span><strong>${esc((e.announcement_at || "미확인").slice(0, 10))}</strong></div>
       </div>
-      <div class="tags">${e.prerequisite_tags.map((t2) => `<span>${esc(t2)}</span>`).join("")}</div>
       <div class="states">${TABS.slice(1).map(([key, label]) =>
         `<button data-state="${key}" data-id="${e.dedupe_key}" aria-pressed="${me.states[e.dedupe_key] === key}"
           class="${me.states[e.dedupe_key] === key ? "on-" + key : ""}">${label}</button>`).join("")}</div>
@@ -373,20 +375,31 @@ function render() {
     save(); render();
   });
 }
-function cashSummary() {
-  if (!me.cash.enabled) return "현금성 경품 미포함";
-  const cats = CASH_CATS.filter(([key]) => me.cash.cats.includes(key)).map(([, label]) => label).join("/");
-  return `현금성 경품 · ${formatAmount(me.cash.min)}원 이상${cats ? " · " + cats : ""}`;
+function cashSummary(cash = settingsDraft?.cash || me.cash) {
+  if (!cash.enabled) return "현금성 경품 미포함";
+  const cats = CASH_CATS.filter(([key]) => cash.cats.includes(key)).map(([, label]) => label).join("/");
+  return `현금성 경품 · ${formatAmount(cash.min)}원 이상${cats ? " · " + cats : ""}`;
+}
+function cloneSettings() {
+  return { tasteText: me.tasteText || "", interests: [...me.interests],
+           cash: { enabled: me.cash.enabled, min: me.cash.min, cats: [...me.cash.cats] },
+           tasteAutoText: me.learning.tasteAutoText || "" };
+}
+function ensureSettingsDraft() {
+  if (!settingsDraft) settingsDraft = cloneSettings();
+  return settingsDraft;
 }
 function captureSettingsDraft() {
-  if (!ui.settingsRendered) return;
-  me.tasteText = $("tasteText").value;
-  me.cash.enabled = $("cashEnabled").checked;
-  me.cash.min = parseAmount($("cashMin").value);
-  me.cash.cats = [...document.querySelectorAll("[data-cat]:checked")].map((c) => c.dataset.cat);
+  if (!ui.settingsRendered) return ensureSettingsDraft();
+  const draft = ensureSettingsDraft();
+  draft.tasteText = $("tasteText").value;
+  draft.cash.enabled = $("cashEnabled").checked;
+  draft.cash.min = parseAmount($("cashMin").value);
+  draft.cash.cats = [...document.querySelectorAll("[data-cat]:checked")].map((c) => c.dataset.cat);
+  return draft;
 }
 function refreshTasteFromStates() {
-  captureSettingsDraft();
+  const draft = captureSettingsDraft();
   reconcileLearningSnapshots();
   const weights = Object.values(me.learning.weights);
   const eligibility = Object.values(me.learning.eligibility);
@@ -413,29 +426,27 @@ function refreshTasteFromStates() {
   }
   const limits = eligibility.sort((a, b) => b.count - a.count).slice(0, 5).map((x) => x.label);
   if (limits.length) additions.push(`참여 불가로 분류한 이벤트에는 ${limits.join(", ")} 같은 자격 제한이 있었어요.`);
-  let current = (me.tasteText || "").trim();
-  const previousAuto = (me.learning.tasteAutoText || "").trim();
+  let current = (draft.tasteText || "").trim();
+  const previousAuto = (draft.tasteAutoText || "").trim();
   if (previousAuto && current.includes(previousAuto)) {
     current = current.replace(previousAuto, "").replace(/\n{3,}/g, "\n\n").trim();
   }
   const autoText = additions.join("\n");
-  me.learning.tasteAutoText = autoText;
-  me.tasteText = [current, autoText].filter(Boolean).join("\n");
-  save();
-  $("tasteText").value = me.tasteText;
-  render();
+  draft.tasteAutoText = autoText;
+  draft.tasteText = [current, autoText].filter(Boolean).join("\n");
+  $("tasteText").value = draft.tasteText;
 }
 function renderSettings() {
-  captureSettingsDraft();
-  $("tasteText").value = me.tasteText || "";
-  $("cashEnabled").checked = me.cash.enabled;
-  $("cashMin").value = formatAmount(me.cash.min);
+  const draft = ui.settingsRendered ? captureSettingsDraft() : ensureSettingsDraft();
+  $("tasteText").value = draft.tasteText || "";
+  $("cashEnabled").checked = draft.cash.enabled;
+  $("cashMin").value = formatAmount(draft.cash.min);
   $("cashCats").innerHTML = CASH_CATS.map(([key, label]) =>
-    `<label><input type="checkbox" data-cat="${key}" ${me.cash.cats.includes(key) ? "checked" : ""}> ${label}</label>`).join("");
+    `<label><input type="checkbox" data-cat="${key}" ${draft.cash.cats.includes(key) ? "checked" : ""}> ${label}</label>`).join("");
   $("cashEditor").hidden = !ui.cashEditorOpen;
   const pencil = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>';
-  const cashChip = `<span class="chip cash-chip${me.cash.enabled ? "" : " muted"}">${esc(cashSummary())}<button id="editCash" type="button" aria-label="현금성 경품 설정 수정" aria-expanded="${ui.cashEditorOpen}" title="수정">${pencil}</button></span>`;
-  const chips = me.interests.map((i) =>
+  const cashChip = `<span class="chip cash-chip${draft.cash.enabled ? "" : " muted"}">${esc(cashSummary(draft.cash))}<button id="editCash" type="button" aria-label="현금성 경품 설정 수정" aria-expanded="${ui.cashEditorOpen}" title="수정">${pencil}</button></span>`;
+  const chips = draft.interests.map((i) =>
     `<span class="chip">${esc(i)} <button data-del="${esc(i)}" type="button" aria-label="${esc(i)} 삭제">×</button></span>`).join("");
   const add = ui.addingInterest
     ? `<form id="interestForm" class="chip chip-input"><input id="interestInput" placeholder="경품 입력" aria-label="관심 경품 입력" autocomplete="off"><button type="submit" aria-label="관심 경품 추가 확정">✓</button></form>`
@@ -444,7 +455,7 @@ function renderSettings() {
   $("editCash").onclick = () => { ui.cashEditorOpen = !ui.cashEditorOpen; renderSettings();
     if (ui.cashEditorOpen) $("cashEnabled").focus(); };
   $("interestChips").querySelectorAll("[data-del]").forEach((b) => b.onclick = () => {
-    me.interests = me.interests.filter((i) => i !== b.dataset.del); save(); renderSettings(); render();
+    draft.interests = draft.interests.filter((i) => i !== b.dataset.del); renderSettings();
   });
   const addBtn = $("addInterest");
   if (addBtn) addBtn.onclick = () => { ui.addingInterest = true; renderSettings(); $("interestInput").focus(); };
@@ -453,8 +464,8 @@ function renderSettings() {
     form.onsubmit = (ev) => {
       ev.preventDefault();
       const v = $("interestInput").value.trim();
-      if (v && !me.interests.includes(v)) me.interests.push(v);
-      ui.addingInterest = false; save(); renderSettings(); render();
+      if (v && !draft.interests.includes(v)) draft.interests.push(v);
+      ui.addingInterest = false; renderSettings();
     };
     $("interestInput").onkeydown = (ev) => {
       if (ev.key === "Escape") { ui.addingInterest = false; renderSettings(); $("addInterest")?.focus(); }
@@ -475,9 +486,10 @@ $("interestOnly").onchange = (ev) => {
   render();
 };
 function setPanel(open) { $("panel").hidden = !open; $("scrim").hidden = !open; }
-$("openSettings").onclick = () => { ui.cashEditorOpen = false; ui.addingInterest = false; ui.settingsRendered = false; renderSettings(); setPanel(true); };
-$("closeSettings").onclick = () => setPanel(false);
-$("scrim").onclick = () => setPanel(false);
+$("openSettings").onclick = () => { ui.cashEditorOpen = false; ui.addingInterest = false; ui.settingsRendered = false; settingsDraft = cloneSettings(); renderSettings(); setPanel(true); };
+function cancelSettings() { settingsDraft = null; ui.settingsRendered = false; ui.cashEditorOpen = false; ui.addingInterest = false; setPanel(false); }
+$("closeSettings").onclick = cancelSettings;
+$("scrim").onclick = cancelSettings;
 $("cashMin").oninput = (ev) => {
   const input = ev.target;
   const digitsBeforeCaret = input.value.slice(0, input.selectionStart ?? input.value.length).replace(/\D/g, "").length;
@@ -496,8 +508,17 @@ $("tasteInfo").onclick = () => {
 };
 $("refreshTaste").onclick = refreshTasteFromStates;
 $("saveSettings").onclick = () => {
-  captureSettingsDraft();
+  const draft = captureSettingsDraft();
+  me.tasteText = draft.tasteText;
+  me.interests = [...draft.interests];
+  me.cash = { enabled: draft.cash.enabled, min: draft.cash.min, cats: [...draft.cash.cats] };
+  me.learning.tasteAutoText = draft.tasteAutoText;
+  settingsDraft = null;
+  ui.settingsRendered = false;
+  ui.cashEditorOpen = false;
+  ui.addingInterest = false;
   save(); setPanel(false); render();
+  showToast("내 취향이 저장되었습니다");
 };
 fetch("./data/events.json").then((r) => r.json()).then((d) => {
   events = d.events;
