@@ -7,16 +7,36 @@ const CASH_CATS = [["cash","현금"],["gift_card","상품권"],["points","포인
 let events = [];
 let ui = { tab: "pending", search: "", sort: "taste", interestOnly: false, cashEditorOpen: false, addingInterest: false, settingsRendered: false };
 let me = load();
+function emptyLearning() {
+  return { version: 1, weights: {}, eligibility: {}, snapshots: {}, tasteAutoText: "" };
+}
+function normalizeProfile(saved) {
+  const base = fresh();
+  if (!saved || typeof saved !== "object") return base;
+  saved.states = saved.states && typeof saved.states === "object" ? saved.states : {};
+  saved.interests = Array.isArray(saved.interests) ? saved.interests.filter((i) => typeof i === "string" && i) : [];
+  if (typeof saved.tasteText !== "string") saved.tasteText = "";
+  saved.cash = saved.cash && typeof saved.cash === "object" ? saved.cash : base.cash;
+  saved.cash.enabled = Boolean(saved.cash.enabled);
+  saved.cash.min = Number(saved.cash.min) || null;
+  saved.cash.cats = Array.isArray(saved.cash.cats) ? saved.cash.cats : base.cash.cats;
+  const learning = saved.learning && typeof saved.learning === "object" ? saved.learning : emptyLearning();
+  learning.version = 1;
+  learning.weights = learning.weights && typeof learning.weights === "object" ? learning.weights : {};
+  learning.eligibility = learning.eligibility && typeof learning.eligibility === "object" ? learning.eligibility : {};
+  learning.snapshots = learning.snapshots && typeof learning.snapshots === "object" ? learning.snapshots : {};
+  if (typeof learning.tasteAutoText !== "string") learning.tasteAutoText = "";
+  saved.learning = learning;
+  return saved;
+}
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(LS_KEY));
-    if (!saved) return fresh();
-    if (typeof saved.tasteText !== "string") saved.tasteText = "";
-    return saved;
+    return normalizeProfile(saved);
   } catch { return fresh(); }
 }
 function fresh() {
-  return { states: {}, interests: [], tasteText: "",
+  return { states: {}, interests: [], tasteText: "", learning: emptyLearning(),
            cash: { enabled: false, min: 1000000, cats: ["cash","gift_card"] } };
 }
 function save() { localStorage.setItem(LS_KEY, JSON.stringify(me)); }
@@ -43,11 +63,180 @@ function cashMatch(e) {
     return (p.face_value_krw || named || 0) >= me.cash.min;
   });
 }
+// 분류 누적 학습: 이벤트가 목록에서 사라져도 분류 당시의 특징 스냅샷과
+// 가중치가 사용자 프로필에 남는다. 참여 불가는 취향이 아니라 자격 제한으로 분리한다.
+const featureCache = new Map();
+const PRIZE_TYPE_LABELS = { cash: "현금 경품", gift_card: "상품권 경품", points: "포인트 경품",
+  cashback: "캐시백 경품", product: "실물 경품", travel: "여행 경품", other: "기타 경품" };
+function canonicalFeatures(e) {
+  if (featureCache.has(e.dedupe_key)) return featureCache.get(e.dedupe_key);
+  const r = e.resource_estimate || {};
+  const out = [];
+  const add = (key, label, kind, scale = 1) => {
+    if (!out.some((f) => f.key === key)) out.push({ key, label, kind, scale });
+  };
+  if (!r.visit_required && (r.minutes_max || 999) <= 10) add("short_online", "온라인에서 짧게 끝나는 참여", "absence", 0.62);
+  if (!r.upfront_spend_krw) add("no_spend", "추가 지출 없는 참여", "absence", 0.55);
+  if (!r.locked_amount_krw) add("no_locked", "자산 이동이나 잔고 유지가 없는 참여", "absence", 0.55);
+  if (!r.new_account_required && !r.new_card_required) add("no_new_financial", "신규 계좌·카드 발급이 없는 참여", "absence", 0.55);
+  if (!r.sns_public_required) add("no_public_sns", "공개 SNS 게시가 없는 참여", "absence", 0.5);
+  if (!r.visit_required) add("no_visit", "오프라인 방문이 없는 참여", "absence", 0.5);
+  if (r.upfront_spend_krw > 0) add("spend", "추가 지출", "burden", 0.95);
+  if (r.locked_amount_krw > 0) add("locked", "묶이는 돈·자산 이동", "burden", 1);
+  if (r.new_account_required) add("new_account", "신규 계좌 개설", "burden", 0.95);
+  if (r.new_card_required) add("new_card", "신규 카드 발급", "burden", 0.95);
+  if (r.sns_public_required) add("public_sns", "공개 SNS 게시", "burden", 0.9);
+  if (r.visit_required) add("visit", "오프라인 방문", "burden", 0.9);
+  if (r.repeat_required) add("repeat", "반복 참여", "burden", 0.75);
+  if ((r.minutes_max || 0) > 30) add("long_time", "30분 초과 소요", "burden", 0.7);
+  if ((r.privacy_level || 0) >= 4) add("privacy", "높은 수준의 개인정보 제출", "burden", 0.85);
+  const actionText = [...(e.participation_summary || []),
+    ...(e.conditions || []).map((c) => c.title || "")].join(" ");
+  const actions = [
+    ["friend_invite", "친구 초대", /친구\s*(초대|추천|태그)|지인\s*(초대|추천)/],
+    ["share", "공유 참여", /공유|리그램|스토리\s*공유/],
+    ["comment", "댓글 참여", /댓글/],
+    ["follow", "팔로우·구독 참여", /팔로우|구독|친구\s*추가/],
+    ["quiz", "퀴즈 참여", /퀴즈|정답/],
+    ["survey", "설문·투표 참여", /설문|투표|만족도/],
+    ["purchase", "구매·결제 참여", /구매|결제|주문/],
+    ["app_install", "앱 설치 참여", /앱\s*(설치|다운로드)|어플\s*(설치|다운로드)/],
+    ["signup", "회원가입 참여", /회원\s*가입|가입\s*후/],
+    ["submit_proof", "인증·제출 참여", /인증|캡처|스크린샷|제출|업로드/],
+  ];
+  actions.forEach(([key, label, pattern]) => {
+    if (pattern.test(actionText)) add(key, label, "action", 0.82);
+  });
+  if (e.category) add(`category:${e.category}`, `${e.category} 이벤트`, "category", 0.68);
+  [...new Set((e.prizes || []).map((p) => p.prize_type).filter(Boolean))].forEach((type) =>
+    add(`prize_type:${type}`, PRIZE_TYPE_LABELS[type] || `${type} 경품`, "prize", 0.68));
+  if (e.organizer) add(`organizer:${e.organizer}`, `${e.organizer} 이벤트`, "organizer", 0.42);
+  featureCache.set(e.dedupe_key, out);
+  return out;
+}
+const STATE_SIGNALS = {
+  joined: { signal: 1, evidence: 1 },
+  thinking: { signal: 0.38, evidence: 0.5 },
+  not_interested: { signal: -0.85, evidence: 1 },
+  cannot_join: { signal: 0, evidence: 0 },
+};
+function signalDirection(state, feature) {
+  if (state === "joined" || state === "thinking") return feature.kind === "burden" ? 0.28 : 1;
+  if (state === "not_interested") {
+    if (feature.kind === "absence") return 0;
+    return ["category", "prize", "organizer"].includes(feature.kind) ? 0.65 : 1;
+  }
+  return 0;
+}
+function reverseSnapshot(snapshot) {
+  Object.entries(snapshot.contributions || {}).forEach(([key, delta]) => {
+    const weight = me.learning.weights[key];
+    if (!weight) return;
+    weight.score -= delta;
+    weight.evidence -= snapshot.evidence?.[key] || 0;
+    if (delta > 0) weight.positive -= snapshot.evidence?.[key] || 0;
+    if (delta < 0) weight.negative -= snapshot.evidence?.[key] || 0;
+    if (Math.abs(weight.score) < 1e-9 && weight.evidence <= 1e-9) delete me.learning.weights[key];
+    else {
+      weight.evidence = Math.max(0, weight.evidence);
+      weight.positive = Math.max(0, weight.positive);
+      weight.negative = Math.max(0, weight.negative);
+    }
+  });
+  (snapshot.eligibilityTags || []).forEach((tag) => {
+    const item = me.learning.eligibility[tag];
+    if (!item) return;
+    item.count -= 1;
+    if (item.count <= 0) delete me.learning.eligibility[tag];
+  });
+}
+function applyClassification(e, nextState) {
+  if (!e?.dedupe_key) return;
+  const id = e.dedupe_key;
+  const previous = me.learning.snapshots[id];
+  if (previous) {
+    reverseSnapshot(previous);
+    delete me.learning.snapshots[id];
+  }
+  if (!nextState) {
+    delete me.states[id];
+    return;
+  }
+  me.states[id] = nextState;
+  const features = canonicalFeatures(e);
+  const eligibilityTags = nextState === "cannot_join" ? [...new Set(e.prerequisite_tags || [])] : [];
+  const snapshot = {
+    dedupeKey: id, title: e.title || "", organizer: e.organizer || "", category: e.category || "",
+    state: nextState, classifiedAt: new Date().toISOString(),
+    features: features.map(({ key, label, kind }) => ({ key, label, kind })),
+    eligibilityTags, contributions: {}, evidence: {},
+  };
+  const config = STATE_SIGNALS[nextState] || { signal: 0, evidence: 0 };
+  features.forEach((feature) => {
+    const direction = signalDirection(nextState, feature);
+    if (!direction || !config.signal) return;
+    const prior = me.learning.weights[feature.key]?.evidence || 0;
+    // 표본이 적을 때는 작게, 같은 특징이 반복될수록 한 번의 변화폭도 커진다.
+    const confidence = 0.38 + 0.62 * (1 - Math.exp(-prior / 2.5));
+    const delta = config.signal * direction * feature.scale * confidence;
+    const evidence = config.evidence * direction;
+    snapshot.contributions[feature.key] = delta;
+    snapshot.evidence[feature.key] = evidence;
+    const weight = me.learning.weights[feature.key] || {
+      label: feature.label, kind: feature.kind, score: 0, evidence: 0, positive: 0, negative: 0,
+    };
+    weight.label = feature.label;
+    weight.kind = feature.kind;
+    weight.score += delta;
+    weight.evidence += evidence;
+    if (delta > 0) weight.positive += evidence;
+    if (delta < 0) weight.negative += evidence;
+    me.learning.weights[feature.key] = weight;
+  });
+  eligibilityTags.forEach((tag) => {
+    const item = me.learning.eligibility[tag] || { label: tag, count: 0, lastSeenAt: null };
+    item.count += 1;
+    item.lastSeenAt = snapshot.classifiedAt;
+    me.learning.eligibility[tag] = item;
+  });
+  me.learning.snapshots[id] = snapshot;
+}
+function reconcileLearningSnapshots() {
+  let changed = false;
+  Object.keys(me.learning.snapshots).forEach((id) => {
+    if (!me.states[id]) {
+      reverseSnapshot(me.learning.snapshots[id]);
+      delete me.learning.snapshots[id];
+      changed = true;
+    }
+  });
+  events
+    .filter((e) => me.states[e.dedupe_key] && me.learning.snapshots[e.dedupe_key]?.state !== me.states[e.dedupe_key])
+    .sort((a, b) => String(a.deadline_at).localeCompare(String(b.deadline_at)))
+    .forEach((e) => { applyClassification(e, me.states[e.dedupe_key]); changed = true; });
+  if (changed) save();
+}
+function learnedFactors(e) {
+  return canonicalFeatures(e).flatMap((feature) => {
+    const weight = me.learning.weights[feature.key];
+    if (!weight || Math.abs(weight.score) < 0.03) return [];
+    const delta = 9 * Math.tanh(weight.score / 2.2);
+    return Math.abs(delta) >= 0.35 ? [{ label: feature.label, delta, learned: true }] : [];
+  });
+}
 // 내 취향 일치율: 중립 50%에서 시작. 당첨 인원은 반영하지 않고,
 // 공유 시 확률 상승은 기본 감점 0이다.
+function hasTasteBasis() {
+  return Boolean((me.tasteText || "").trim() || me.interests.length || me.cash.enabled
+    || Object.values(me.learning.weights).some((w) => Math.abs(w.score) > 0.03));
+}
 function tasteScore(e) {
-  let score = 50; const factors = [];
-  const add = (label, delta) => { score += delta; factors.push({ label, delta }); };
+  if (!hasTasteBasis()) return { pct: 50, positive: [], negative: [], hasBasis: false };
+  let score = 50; const factorMap = new Map();
+  const add = (label, delta) => {
+    score += delta;
+    factorMap.set(label, (factorMap.get(label) || 0) + delta);
+  };
   if (interestMatch(e)) add("관심 경품", 25);
   if (cashMatch(e)) add("현금성 경품", 20);
   const r = e.resource_estimate || {};
@@ -60,9 +249,20 @@ function tasteScore(e) {
   if (r.visit_required) add("오프라인 방문", -6);
   if (r.repeat_required) add("반복 참여", -4);
   if ((r.minutes_max || 0) > 30) add("30분 초과 소요", -4);
-  if (e.max_prize_value_krw >= 1000000) add("경품 100만원 이상", 5);
+  const tasteText = me.tasteText || "";
+  if (tasteText.includes("온라인에서 짧게 끝나는 참여") && !r.visit_required && (r.minutes_max || 999) <= 10)
+    add("온라인에서 짧게 끝나는 참여", 6);
+  if (tasteText.includes("추가 지출 없는 참여") && !r.upfront_spend_krw) add("추가 지출 없는 참여", 4);
+  if (tasteText.includes("공개 SNS 게시가 없는 참여") && !r.sns_public_required) add("공개 SNS 게시가 없는 참여", 4);
+  const learned = learnedFactors(e);
+  const learnedTotal = learned.reduce((sum, f) => sum + f.delta, 0);
+  const learnedScale = Math.abs(learnedTotal) > 18 ? 18 / Math.abs(learnedTotal) : 1;
+  learned.forEach((f) => add(f.label, f.delta * learnedScale));
+  const factors = [...factorMap.entries()]
+    .map(([label, delta]) => ({ label, delta }))
+    .filter((f) => Math.abs(f.delta) >= 0.35);
   const byImpact = (a, b) => Math.abs(b.delta) - Math.abs(a.delta);
-  return { pct: Math.max(0, Math.min(100, Math.round(score))),
+  return { pct: Math.max(0, Math.min(100, Math.round(score))), hasBasis: true,
            positive: factors.filter((f) => f.delta > 0).sort(byImpact),
            negative: factors.filter((f) => f.delta < 0).sort(byImpact) };
 }
@@ -114,8 +314,8 @@ function render() {
     const isInterest = interestMatch(e) || cashMatch(e);
     const badges = e.needs_detail_check
       ? '<span class="badge neutral">상세 내용 직접 확인 필요</span>' : "";
-    const taste = `<div class="taste"><span class="badge">내 취향 일치율 ${t.pct}%</span>`
-      + factorRow(t.positive, "plus") + factorRow(t.negative, "minus") + "</div>";
+    const taste = t.hasBasis ? `<div class="taste"><span class="badge">내 취향 일치율 ${t.pct}%</span>`
+      + factorRow(t.positive, "plus") + factorRow(t.negative, "minus") + "</div>" : "";
     const steps = e.participation_summary.filter((s) => !/^\s*부담\s*[:：]/.test(s));
     return `
     <article class="card${isInterest ? " has-interest-ribbon" : ""}">
@@ -141,8 +341,11 @@ function render() {
   }).join("") : '<div class="empty">해당하는 이벤트가 없어요</div>';
   $("list").querySelectorAll("[data-state]").forEach((b) => b.onclick = () => {
     const id = b.dataset.id;
-    if (me.states[id] === b.dataset.state) delete me.states[id];
-    else me.states[id] = b.dataset.state;
+    const event = events.find((e) => e.dedupe_key === id);
+    const nextState = me.states[id] === b.dataset.state ? null : b.dataset.state;
+    if (event) applyClassification(event, nextState);
+    else if (nextState) me.states[id] = nextState;
+    else delete me.states[id];
     save(); render();
   });
 }
@@ -157,6 +360,46 @@ function captureSettingsDraft() {
   me.cash.enabled = $("cashEnabled").checked;
   me.cash.min = parseAmount($("cashMin").value);
   me.cash.cats = [...document.querySelectorAll("[data-cat]:checked")].map((c) => c.dataset.cat);
+}
+function refreshTasteFromStates() {
+  captureSettingsDraft();
+  reconcileLearningSnapshots();
+  const weights = Object.values(me.learning.weights);
+  const eligibility = Object.values(me.learning.eligibility);
+  if (!weights.length && !eligibility.length) return;
+  const byScore = (a, b) => Math.abs(b.score) - Math.abs(a.score);
+  const preferred = weights
+    .filter((w) => w.score >= 0.16 && w.kind !== "burden")
+    .sort(byScore).slice(0, 5);
+  const disliked = weights
+    .filter((w) => w.score <= -0.16)
+    .sort(byScore).slice(0, 5);
+  const additions = [];
+  if (preferred.length) {
+    const weak = preferred.every((w) => w.evidence < 2 || w.score < 0.5);
+    additions.push(weak
+      ? `${preferred.map((w) => w.label).join(", ")}에 관심이 있을 수 있어요.`
+      : `${preferred.map((w) => w.label).join(", ")}을 선호해요.`);
+  }
+  if (disliked.length) {
+    const weak = disliked.every((w) => w.evidence < 2 || Math.abs(w.score) < 0.5);
+    additions.push(weak
+      ? `${disliked.map((w) => w.label).join(", ")}은 부담스러울 수 있어요.`
+      : `${disliked.map((w) => w.label).join(", ")}은 피하고 싶어요.`);
+  }
+  const limits = eligibility.sort((a, b) => b.count - a.count).slice(0, 5).map((x) => x.label);
+  if (limits.length) additions.push(`참여 불가로 분류한 이벤트에는 ${limits.join(", ")} 같은 자격 제한이 있었어요.`);
+  let current = (me.tasteText || "").trim();
+  const previousAuto = (me.learning.tasteAutoText || "").trim();
+  if (previousAuto && current.includes(previousAuto)) {
+    current = current.replace(previousAuto, "").replace(/\n{3,}/g, "\n\n").trim();
+  }
+  const autoText = additions.join("\n");
+  me.learning.tasteAutoText = autoText;
+  me.tasteText = [current, autoText].filter(Boolean).join("\n");
+  save();
+  $("tasteText").value = me.tasteText;
+  render();
 }
 function renderSettings() {
   captureSettingsDraft();
@@ -213,8 +456,18 @@ $("cashMin").oninput = (ev) => {
   }
   input.setSelectionRange(pos, pos);
 };
+$("tasteInfo").onclick = () => {
+  const wrap = $("tasteInfo").parentElement;
+  const open = wrap.classList.toggle("open");
+  $("tasteInfo").setAttribute("aria-expanded", String(open));
+};
+$("refreshTaste").onclick = refreshTasteFromStates;
 $("saveSettings").onclick = () => {
   captureSettingsDraft();
   save(); setPanel(false); render();
 };
-fetch("./data/events.json").then((r) => r.json()).then((d) => { events = d.events; render(); });
+fetch("./data/events.json").then((r) => r.json()).then((d) => {
+  events = d.events;
+  reconcileLearningSnapshots();
+  render();
+});

@@ -171,3 +171,10 @@ aside input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent)}
 #cashEditor[hidden]{display:none}
 #cashEditor label{margin:6px 0}
 #cashEditor #cashMin{flex:1;min-width:0;background:var(--surface)}
+.taste-title-row{display:flex;align-items:center;gap:5px;margin-top:2px}
+.taste-title-row h2{margin:0}
+.icon-button{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);border-radius:999px;padding:0;font-size:12px;font-weight:800;line-height:1}
+.icon-button:hover{color:var(--text)}
+.info-wrap{position:relative;display:inline-flex}
+.tooltip{position:absolute;z-index:5;left:-8px;top:calc(100% + 7px);width:min(260px,72vw);padding:9px 10px;border-radius:11px;background:var(--text);color:var(--bg);font-size:12px;line-height:1.45;font-weight:550;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(-2px);transition:.15s;pointer-events:none}
+.info-wrap:hover .tooltip,.info-wrap:focus-within .tooltip,.info-wrap.open .tooltip{opacity:1;visibility:visible;transform:none}
