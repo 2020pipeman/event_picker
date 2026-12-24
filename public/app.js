@@ -5,7 +5,7 @@ const TABS = [["pending","검토 대기"],["joined","참여 완료"],["thinking"
               ["not_interested","안땡김"],["cannot_join","참여 불가"]];
 const CASH_CATS = [["cash","현금"],["gift_card","상품권"],["points","포인트"],["cashback","캐시백"]];
 let events = [];
-let ui = { tab: "pending", search: "", sort: "taste", interestOnly: false, cashEditorOpen: false, addingInterest: false, settingsRendered: false };
+let ui = { tab: "pending", search: "", sort: "taste", interestOnly: false, cashEditorOpen: false, addingInterest: false, settingsRendered: false, expandedFactors: new Set(), expandedPrizes: new Set() };
 let me = load();
 let settingsDraft = null;
 ui.sort = hasTasteBasis() ? "taste" : "prize";
@@ -436,20 +436,24 @@ function render() {
   $("count").textContent = `목록 ${list.length}건`;
   $("list").innerHTML = list.length ? list.slice(0, 100).map(({ e, t }) => {
     const isInterest = interestMatch(e) || cashMatch(e);
-    const badges = e.needs_detail_check
-      ? '<span class="badge neutral">상세 내용 직접 확인 필요</span>' : "";
-    const taste = t.hasBasis ? `<div class="taste"><span class="badge">내 취향 일치율 ${t.pct}%</span>`
-      + factorRow(t.positive, "plus") + factorRow(t.negative, "minus") + "</div>" : "";
+    const factorsOpen = ui.expandedFactors.has(e.dedupe_key);
+    const hasFactors = t.positive.length || t.negative.length;
+    const taste = t.hasBasis ? `<div class="taste"><div class="taste-head"><span class="badge">내 취향 일치율 ${t.pct}%</span>`
+      + (hasFactors ? `<button type="button" class="factor-toggle" data-factor-toggle="${e.dedupe_key}" aria-expanded="${factorsOpen}">${factorsOpen ? "근거 접기 ▴" : "근거 펼치기 ▾"}</button>` : "")
+      + "</div>"
+      + (hasFactors && factorsOpen ? factorRow(t.positive, "plus") + factorRow(t.negative, "minus") : "")
+      + "</div>" : "";
     const steps = e.participation_summary.filter((s) => !/^\s*부담\s*[:：]/.test(s));
+    const prizesOpen = ui.expandedPrizes.has(e.dedupe_key);
+    const shownPrizes = prizesOpen ? e.prizes : e.prizes.slice(0, 3);
     return `
     <article class="card${isInterest ? " has-interest-ribbon" : ""}">
       ${isInterest ? '<span class="interest-ribbon">관심경품</span>' : ""}
       <div class="card-head"><div class="card-head-text"><h3>${esc(e.organizer)}</h3>
       <div class="title-row"><p class="title"><a class="title-link" href="${esc(e.official_url)}" target="_blank" rel="noopener noreferrer" aria-label="공식페이지: ${esc(e.title)}" title="공식페이지">${esc(e.title)}</a></p></div></div></div>
       ${taste}
-      ${badges ? `<div class="badges">${badges}</div>` : ""}
       <section class="section"><h4>[경품]</h4>
-      <ul class="prize-list">${e.prizes.map((p) => `<li><span class="prize">${esc(p.prize_name)}</span>${p.quantity ? `<span class="prize-meta"> · ${p.quantity}명</span>` : ""}${p.face_value_krw ? `<span class="prize-meta"> · ${won(p.face_value_krw)}</span>` : ""}</li>`).join("")}</ul></section>
+      <ul class="prize-list">${shownPrizes.map((p) => `<li><span class="prize">${esc(p.prize_name)}</span>${p.quantity ? `<span class="prize-meta"> · ${Number(p.quantity).toLocaleString("ko-KR")}명</span>` : ""}${p.face_value_krw ? `<span class="prize-meta"> · ${won(p.face_value_krw)}</span>` : ""}</li>`).join("")}</ul>${e.prizes.length > 3 ? `<button type="button" class="prize-toggle" data-prize-toggle="${e.dedupe_key}" aria-expanded="${prizesOpen}">${prizesOpen ? "간략히" : "더보기"}</button>` : ""}</section>
       <section class="section"><h4>[참여 방법 요약]</h4>
       <ol class="steps">${steps.length ? steps.map((s) => `<li>${esc(s)}</li>`).join("") : "<li>공식 페이지 참고</li>"}</ol></section>
       <div class="meta">
@@ -461,6 +465,18 @@ function render() {
           class="${me.states[e.dedupe_key] === key ? "on-" + key : ""}">${label}</button>`).join("")}</div>
     </article>`;
   }).join("") : '<div class="empty">해당하는 이벤트가 없어요</div>';
+  $("list").querySelectorAll("[data-factor-toggle]").forEach((b) => b.onclick = () => {
+    const id = b.dataset.factorToggle;
+    if (ui.expandedFactors.has(id)) ui.expandedFactors.delete(id);
+    else ui.expandedFactors.add(id);
+    render();
+  });
+  $("list").querySelectorAll("[data-prize-toggle]").forEach((b) => b.onclick = () => {
+    const id = b.dataset.prizeToggle;
+    if (ui.expandedPrizes.has(id)) ui.expandedPrizes.delete(id);
+    else ui.expandedPrizes.add(id);
+    render();
+  });
   $("list").querySelectorAll("[data-state]").forEach((b) => b.onclick = () => {
     const id = b.dataset.id;
     const event = events.find((e) => e.dedupe_key === id);

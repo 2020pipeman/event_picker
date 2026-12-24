@@ -76,12 +76,13 @@ main{max-width:760px;margin:0 auto;padding:12px 12px 36px;display:grid;gap:10px}
   text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 55%,transparent)}
 .title-link:hover{color:var(--text)}
 .title-link:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:3px}
-.badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
 .badge{display:inline-flex;align-items:center;border-radius:999px;padding:3.5px 8px;
   background:var(--accent-soft);color:var(--accent-text);font-size:11.5px;line-height:1.25;font-weight:720}
-.badge.neutral{background:var(--gray-soft);color:var(--muted)}
 .taste{display:grid;gap:5px;margin-top:10px}
 .taste .badge{justify-self:start}
+.taste-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.factor-toggle{border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:999px;padding:3px 8px;font-size:11px;font-weight:650;cursor:pointer}
+.factor-toggle:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .factor-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
 .factor-sign{width:12px;flex:0 0 auto;text-align:center;font-size:12px;font-weight:800}
 .factor-row.plus .factor-sign{color:var(--green)}
@@ -178,3 +179,6 @@ aside input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent)}
 .toast{position:fixed;z-index:50;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-8px);max-width:calc(100vw - 32px);padding:10px 14px;border-radius:999px;background:var(--text);color:var(--bg);box-shadow:var(--shadow);font-size:13px;font-weight:700;line-height:1.3;text-align:center;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .toast[hidden]{display:none}
+
+.prize-toggle{margin-top:6px;border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:650;cursor:pointer}
+.prize-toggle:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
