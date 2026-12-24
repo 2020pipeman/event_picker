@@ -334,7 +334,47 @@ function learnedFactors(e) {
 function hasTasteBasis() {
   return Boolean((me.tasteText || "").trim() || me.interests.length || me.cash.enabled
     || (me.learning.personalFeatures || []).length
-    || Object.values(me.learning.weights).some((w) => Math.abs(w.score) > 0.03));
+    || Object.values(me.learning.weights).some((w) => Math.abs(w.score) > 0.03)
+    || Object.values(me.learning.eligibility || {}).some((item) => (item?.count || 0) > 0));
+}
+const ELIGIBILITY_GENERIC_TOKENS = new Set([
+  "고객", "이용자", "보유자", "회원", "대상", "가능", "필요", "전용", "이상", "이하", "미만", "초과",
+]);
+function normalizeEligibilityText(value) {
+  return String(value || "").toLowerCase().replace(/[^0-9a-z가-힣]/g, "");
+}
+function eligibilityTokens(value) {
+  return [...new Set(String(value || "").toLowerCase()
+    .split(/[^0-9a-z가-힣]+/)
+    .map((token) => token.replace(/(이용자|보유자|고객|회원)$/, ""))
+    .filter((token) => token.length >= 2 && !ELIGIBILITY_GENERIC_TOKENS.has(token)))];
+}
+function eligibilityPenaltyFactors(e) {
+  const learned = Object.entries(me.learning.eligibility || {})
+    .filter(([, item]) => (item?.count || 0) > 0);
+  if (!learned.length) return [];
+  const eventTags = new Set((e.prerequisite_tags || []).map((tag) => String(tag).trim()).filter(Boolean));
+  const qualificationText = [e.eligibility_summary, ...(e.prerequisite_tags || []),
+    ...(e.conditions || []).flatMap((c) => [c.title, c.description])].filter(Boolean).join(" ");
+  const normalizedText = normalizeEligibilityText(qualificationText);
+  const textTokens = new Set(eligibilityTokens(qualificationText));
+  return learned.flatMap(([tag, item]) => {
+    const label = String(item.label || tag).trim();
+    if (!label) return [];
+    const exact = eventTags.has(tag) || eventTags.has(label);
+    const normalizedLabel = normalizeEligibilityText(label);
+    const included = normalizedLabel.length >= 3 && normalizedText.includes(normalizedLabel);
+    const tokens = eligibilityTokens(label);
+    const tokenMatch = tokens.length > 0 && tokens.every((token) =>
+      textTokens.has(token) || normalizedText.includes(normalizeEligibilityText(token)));
+    if (!exact && !included && !tokenMatch) return [];
+    const count = Math.max(1, Number(item.count) || 1);
+    // 참여 불가 기록이 반복될수록 감점을 키우되, 자격 제한은 취향 가중치와 분리해
+    // 일치율 계산에서만 사용한다. 텍스트로만 겹친 경우는 조금 약하게 반영한다.
+    const basePenalty = 7 + Math.min(5, (count - 1) * 1.5);
+    const matchScale = exact || included ? 1 : 0.8;
+    return [{ label: `자격 제한: ${label}`, delta: -basePenalty * matchScale }];
+  });
 }
 function tasteScore(e) {
   if (!hasTasteBasis()) return { pct: 50, positive: [], negative: [], hasBasis: false };
@@ -368,6 +408,10 @@ function tasteScore(e) {
   const learnedTotal = learned.reduce((sum, f) => sum + f.delta, 0);
   const learnedScale = Math.abs(learnedTotal) > 18 ? 18 / Math.abs(learnedTotal) : 1;
   learned.forEach((f) => add(f.label, f.delta * learnedScale));
+  const eligibilityPenalties = eligibilityPenaltyFactors(e);
+  const eligibilityTotal = eligibilityPenalties.reduce((sum, f) => sum + Math.abs(f.delta), 0);
+  const eligibilityScale = eligibilityTotal > 20 ? 20 / eligibilityTotal : 1;
+  eligibilityPenalties.forEach((f) => add(f.label, f.delta * eligibilityScale));
   const factors = [...factorMap.entries()]
     .map(([label, delta]) => ({ label, delta }))
     .filter((f) => Math.abs(f.delta) >= 0.35);
