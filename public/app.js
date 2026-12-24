@@ -4,16 +4,19 @@ const LS_KEY = "event-service-v1";
 const TABS = [["pending","검토 대기"],["joined","참여 완료"],["thinking","고민중"],
               ["not_interested","안땡김"],["cannot_join","참여 불가"]];
 const CASH_CATS = [["cash","현금"],["gift_card","상품권"],["points","포인트"],["cashback","캐시백"]];
-const DEFAULT_TASTE = "추가 지출이나 자산 이동, 신규 카드·계좌 같은 금융상품 발급, 친구 동원, 공개 SNS 게시 없이 온라인에서 짧게 끝나는 이벤트를 선호해요. 공유하면 확률이 오르는 건 기본적으로 감점하지 않고, 당첨 인원은 내 취향 순에 반영하지 않아요.";
-
 let events = [];
 let ui = { tab: "pending", search: "", sort: "taste", interestOnly: false, cashEditorOpen: false, addingInterest: false, settingsRendered: false };
 let me = load();
 function load() {
-  try { return JSON.parse(localStorage.getItem(LS_KEY)) || fresh(); } catch { return fresh(); }
+  try {
+    const saved = JSON.parse(localStorage.getItem(LS_KEY));
+    if (!saved) return fresh();
+    if (typeof saved.tasteText !== "string") saved.tasteText = "";
+    return saved;
+  } catch { return fresh(); }
 }
 function fresh() {
-  return { states: {}, interests: ["아이패드"], tasteText: DEFAULT_TASTE,
+  return { states: {}, interests: ["아이패드"], tasteText: "",
            cash: { enabled: false, min: 1000000, cats: ["cash","gift_card"] } };
 }
 function save() { localStorage.setItem(LS_KEY, JSON.stringify(me)); }
@@ -157,7 +160,7 @@ function captureSettingsDraft() {
 }
 function renderSettings() {
   captureSettingsDraft();
-  $("tasteText").value = me.tasteText;
+  $("tasteText").value = me.tasteText || "";
   $("cashEnabled").checked = me.cash.enabled;
   $("cashMin").value = formatAmount(me.cash.min);
   $("cashCats").innerHTML = CASH_CATS.map(([key, label]) =>
