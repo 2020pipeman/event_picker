@@ -77,6 +77,31 @@ def split_participation_steps(raw_steps):
     # 순서 유지 중복 제거
     return list(dict.fromkeys(actions)), list(dict.fromkeys(tags)), dropped
 
+# 공식페이지로 확인해 바로잡은 참여 방법. 원본 getstate/event-db가 아직
+# 태그형 요약이어도 매일 변환 때 되돌아가지 않도록 여기서 고정한다.
+PARTICIPATION_OVERRIDES = {
+    ("NH농협은행", "올원 연말 감사제"): [
+        "NH올원뱅크 앱에서 '올원 연말 감사제' 경품 응모",
+        "추가 이벤트 1(소문내기): NH농협은행 SNS 팔로우 후 댓글에 친구 태그",
+        "추가 이벤트 2(나에게 한마디): 나에게 보내는 격려 한마디 댓글 작성",
+    ],
+}
+
+# 실제 단계가 아니라 특징 태그만 나열한 요약. 모든 단계가 여기에 해당하면
+# 공식페이지 재확인 대상으로 남긴다(예: SNS 팔로우·댓글 / 친구 초대 / 잔고 유지).
+TAG_ONLY_STEPS = {
+    "SNS 팔로우·댓글", "SNS 팔로우", "SNS 댓글", "친구 초대", "친구 태그",
+    "잔고 유지", "구매", "상품 구매", "제품 구매", "방문", "매장 방문",
+    "오프라인 방문", "현장 방문", "현장 참여", "회원가입", "신규 회원가입",
+    "앱 설치", "공유", "댓글", "팔로우", "좋아요", "리그램", "결제", "주문",
+    "순입금", "자산 입금", "자산 이전", "계좌 개설", "카드 발급", "자동이체",
+    "상담", "견적 상담",
+}
+
+def is_tag_only_participation(steps):
+    normalized = [re.sub(r"\s+", " ", str(x)).strip(" .·/-") for x in steps if str(x).strip()]
+    return bool(normalized) and all(x in TAG_ONLY_STEPS for x in normalized)
+
 def raw_participation_steps(raw):
     """원본 참여 방법을 조건 설명보다 우선한다.
 
@@ -121,6 +146,9 @@ def normalize(raw):
     prizes.sort(key=prize_value, reverse=True)  # 1인당 경품가액 높은 순
     original_steps = raw_participation_steps(raw)
     steps, extracted_tags, dropped_rules = split_participation_steps(original_steps)
+    override = PARTICIPATION_OVERRIDES.get((scrub(raw.get("organizer") or ""), title))
+    if override:
+        steps = list(override)
     prerequisite_tags = [scrub(t) for t in
                          (raw.get("prerequisite_tags") or raw.get("prerequisiteTags") or []) if t]
     for tag in extracted_tags:
@@ -285,7 +313,8 @@ def main():
     p1 = []
     for e in events:
         audit = e.pop("_participation_audit", {})
-        if not e["participation_summary"] or not any(
+        tag_only = is_tag_only_participation(e["participation_summary"])
+        if tag_only or not e["participation_summary"] or not any(
                 ACTION_RE.search(s) for s in e["participation_summary"]):
             p1.append({
                 "organizer": e["organizer"], "title": e["title"],
@@ -294,14 +323,15 @@ def main():
                 "participation_summary": e["participation_summary"],
                 "extracted_tags": audit.get("extracted_tags", []),
                 "dropped_rules": audit.get("dropped_rules", []),
-                "reason": "행동 표현 없음 — 공식페이지 재확인 필요",
+                "reason": ("태그형 참여 방법만 있음 — 공식페이지 재확인 필요" if tag_only
+                           else "행동 표현 없음 — 공식페이지 재확인 필요"),
             })
     audit_dir = ROOT / "audit"
     audit_dir.mkdir(parents=True, exist_ok=True)
     (audit_dir / "participation-p1.json").write_text(
         json.dumps({"count": len(p1), "items": p1}, ensure_ascii=False, indent=1),
         encoding="utf-8")
-    md = ["# 참여 방법 P1 (행동 표현 없음)", "",
+    md = ["# 참여 방법 P1 (행동 표현 없음·태그형 요약)", "",
           f"총 {len(p1)}건. 임의로 참여 방법을 만들지 않았으며 공식페이지 재확인이 필요하다.", ""]
     for item in p1:
         md += [f"- **{item['organizer']} | {item['title']}**",

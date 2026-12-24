@@ -348,8 +348,7 @@ function render() {
     <article class="card${isInterest ? " has-interest-ribbon" : ""}">
       ${isInterest ? '<span class="interest-ribbon">관심경품</span>' : ""}
       <div class="card-head"><div class="card-head-text"><h3>${esc(e.organizer)}</h3>
-      <div class="title-row"><p class="title">${esc(e.title)}</p>
-      <a class="official" href="${esc(e.official_url)}" target="_blank" rel="noopener noreferrer" aria-label="공식페이지" title="공식페이지"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg></a></div></div></div>
+      <div class="title-row"><p class="title"><a class="title-link" href="${esc(e.official_url)}" target="_blank" rel="noopener noreferrer" aria-label="공식페이지: ${esc(e.title)}" title="공식페이지">${esc(e.title)}</a></p></div></div></div>
       ${taste}
       ${badges ? `<div class="badges">${badges}</div>` : ""}
       <section class="section"><h4>[경품]</h4>
