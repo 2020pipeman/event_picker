@@ -27,6 +27,79 @@ def dedupe_key(title, url):
 def prize_value(p):
     return p.get("face_value_krw") or p.get("estimated_market_value_krw") or 0
 
+# 참여 방법 요약은 행동만 남긴다. 자격·대상 문장은 사전조건 태그로 분리하고,
+# 선정·지급·제외 같은 규칙 문장은 참여 방법이 아니므로 제외한다.
+ACTION_RE = re.compile(
+    r"(참여|응모|신청|가입|구매|결제|이용|방문|댓글|팔로우|공유|작성|제출|인증|개설|입금|이체|거래|"
+    r"수강|완료|클릭|선택|투표|설문|응답|등록|예약|주문|수리|개통|송금|기부|촬영|업로드|게시|태그|"
+    r"초대|접속|로그인|확인|조회|검색|퀴즈|맞히|뽑기|돌리기|스크래치|출석|미션|체험|시청|구독|"
+    r"좋아요|저장|리그램|스토리|후기|리뷰|제안|출품|지원|상담|견적|시승|탑승|숙박|식사|교체|점검|선물|배달|"
+    r"발급|유지|동의|입력|스캔|접수|체크인|열기|사용|계약|매수|순매수|이전|주유|출고|구성|찾기|"
+    r"참석|설정|긁기|모으기|적립|전환|해지|변경|추가|친구\s*추가|게임|플레이|인증샷|댓글|댓글달기)"
+)
+ELIGIBILITY_RE = re.compile(
+    r"(만\s*대상|만\s*참여|만\s*가능|대상\s*$|대상입니다|구성원|최종\s*등록자|등록자만|재학생|졸업생|"
+    r"지원자만|회원\s*필요|회원\s*대상|고객\s*대상|보유자|보유\s*및|가입자만|신규\s*가입자|거주자|"
+    r"주소지|개인회원|법인회원|사업자|대학생|대학원생|청소년|성인|내국인|외국인|자격|"
+    r"\d{4}\s*[~\-–]\s*\d{4}년생|\d{4}년생|만?\s*\d+\s*세\s*(이상|이하)|연령|지역\s*거주|"
+    r"조건\s*충족자|실적\s*없음|참여\s*가능\s*$|대상\s*카드|대상\s*모델|대상\s*고객|대상\s*회원|이상\s*보유\s*$|보유\s*$)"
+)
+SELECTION_OR_RULE_RE = re.compile(
+    r"^(참여\s*후\s*)?(추첨|심사|선착순)?\s*(으로\s*)?선정$|^심사\s*선정$|^본선\s*발표[·\s]*평가$|"
+    r"순으로\s*선정|사람\s*중\s*추첨|명\s*추첨$|당첨\s*시|당첨자\s*부담|제세공과금|추첨\s*제외|"
+    r"당첨\s*취소|재추첨|제외될\s*수|제외\s*항목|순번제\s*지급|지급\s*예정|연회비|환불\s*불가"
+)
+
+def clean_tag(text):
+    tag = re.sub(r"\s+", " ", str(text)).strip(" .·/-")
+    tag = re.sub(r"(만\s*대상|만\s*참여\s*가능|만\s*참여|대상입니다|대상|필요|참여\s*가능)$", "", tag).strip()
+    return tag
+
+def split_participation_steps(raw_steps):
+    """(행동 단계, 사전조건 태그로 분리할 자격 문장, 제외한 규칙 문장) 반환."""
+    actions, tags, dropped = [], [], []
+    for raw_step in raw_steps:
+        step = scrub(str(raw_step)).strip()
+        if not step or step.startswith("부담"):
+            continue
+        # 한 줄에 자격과 행동이 ' / ' 또는 ';'로 붙은 경우 절 단위로 나눈다.
+        clauses = [c.strip() for c in re.split(r"\s+/\s+|;", step) if c.strip()]
+        for clause in clauses:
+            if SELECTION_OR_RULE_RE.search(clause) and not re.search(
+                    r"(댓글|팔로우|공유|구매|결제|신청|응모|작성|제출|가입|방문|참여해|참여하)", clause):
+                dropped.append(clause)
+            elif ELIGIBILITY_RE.search(clause) and not ACTION_RE.search(clause):
+                tag = clean_tag(clause)
+                if tag:
+                    tags.append(tag)
+            else:
+                actions.append(clause)
+    # 순서 유지 중복 제거
+    return list(dict.fromkeys(actions)), list(dict.fromkeys(tags)), dropped
+
+def raw_participation_steps(raw):
+    """원본 참여 방법을 조건 설명보다 우선한다.
+
+    우선순위: participation_steps > participationMethod > participation_summary
+    > conditions[].description(최후 fallback). 조건 설명에는 자격·규칙이 섞여
+    있으므로 fallback으로 쓸 때도 split_participation_steps로 걸러낸다.
+    """
+    steps = raw.get("participation_steps") or raw.get("participationSteps")
+    if isinstance(steps, str):
+        steps = steps.splitlines()
+    if steps:
+        return [s for s in steps if str(s).strip()]
+    method = raw.get("participationMethod") or raw.get("participation_method")
+    if method:
+        return [s for s in str(method).splitlines() if s.strip()]
+    summary = raw.get("participation_summary") or raw.get("participationSummary")
+    if isinstance(summary, str):
+        summary = summary.splitlines()
+    if summary:
+        return [s for s in summary if str(s).strip()]
+    return [c.get("description") or c.get("title") for c in (raw.get("conditions") or [])
+            if c.get("description") or c.get("title")]
+
 def normalize(raw):
     title = scrub(raw.get("title") or raw.get("canonical_title") or "")
     url = raw.get("official_url") or raw.get("officialUrl") or ""
@@ -46,12 +119,15 @@ def normalize(raw):
         })
     prizes = [p for p in prizes if p["prize_name"]]
     prizes.sort(key=prize_value, reverse=True)  # 1인당 경품가액 높은 순
-    steps = raw.get("participation_steps") or []
-    if not steps:  # 초기 파일은 조건 설명이 참여 방법 역할을 한다
-        steps = [c.get("description") or c.get("title") for c in (raw.get("conditions") or [])]
-        steps = [s for s in steps if s]
-    if not steps and raw.get("participationMethod"):
-        steps = [s for s in str(raw["participationMethod"]).split("\n") if s.strip()]
+    original_steps = raw_participation_steps(raw)
+    steps, extracted_tags, dropped_rules = split_participation_steps(original_steps)
+    prerequisite_tags = [scrub(t) for t in
+                         (raw.get("prerequisite_tags") or raw.get("prerequisiteTags") or []) if t]
+    for tag in extracted_tags:
+        # 기존 태그와 포함 관계면 중복으로 보지 않고 기존 구체 태그를 유지한다.
+        if not any(tag in existing or existing in tag for existing in prerequisite_tags):
+            prerequisite_tags.append(tag)
+    prerequisite_tags = list(dict.fromkeys(prerequisite_tags))
     est = raw.get("resource_estimate") or (raw.get("estimates") or [{}])[0]
     confidence = raw.get("confidence_score", raw.get("confidence", 0.5))
     return {
@@ -67,8 +143,13 @@ def normalize(raw):
         "announcement_note": scrub(raw.get("announcement_note") or raw.get("announcementNote") or ""),
         "official_url": url,
         "eligibility_summary": scrub(raw.get("eligibility_summary") or raw.get("eligibilitySummary") or ""),
-        "participation_summary": [scrub(s) for s in steps],
-        "prerequisite_tags": raw.get("prerequisite_tags") or raw.get("prerequisiteTags") or [],
+        "participation_summary": steps,
+        "prerequisite_tags": prerequisite_tags,
+        "_participation_audit": {
+            "original_steps": [scrub(str(s)) for s in original_steps],
+            "extracted_tags": extracted_tags,
+            "dropped_rules": dropped_rules,
+        },
         "max_prize_value_krw": raw.get("max_prize_value_krw") or raw.get("maxPrizeValueKrw")
             or max([prize_value(p) for p in prizes], default=None),
         "confidence_score": confidence,
@@ -199,6 +280,34 @@ def main():
         if e:
             by_key[e["dedupe_key"]] = e
     events = sorted(by_key.values(), key=lambda e: (e["deadline_at"] or "9999", e["title"]))
+    # P1: 자격·규칙을 걷어낸 뒤 행동 표현이 전혀 없는 항목. 임의로 방법을
+    # 만들지 않고 공식페이지 재확인 목록으로 남긴다.
+    p1 = []
+    for e in events:
+        audit = e.pop("_participation_audit", {})
+        if not e["participation_summary"] or not any(
+                ACTION_RE.search(s) for s in e["participation_summary"]):
+            p1.append({
+                "organizer": e["organizer"], "title": e["title"],
+                "official_url": e["official_url"],
+                "original_steps": audit.get("original_steps", []),
+                "participation_summary": e["participation_summary"],
+                "extracted_tags": audit.get("extracted_tags", []),
+                "dropped_rules": audit.get("dropped_rules", []),
+                "reason": "행동 표현 없음 — 공식페이지 재확인 필요",
+            })
+    audit_dir = ROOT / "audit"
+    audit_dir.mkdir(parents=True, exist_ok=True)
+    (audit_dir / "participation-p1.json").write_text(
+        json.dumps({"count": len(p1), "items": p1}, ensure_ascii=False, indent=1),
+        encoding="utf-8")
+    md = ["# 참여 방법 P1 (행동 표현 없음)", "",
+          f"총 {len(p1)}건. 임의로 참여 방법을 만들지 않았으며 공식페이지 재확인이 필요하다.", ""]
+    for item in p1:
+        md += [f"- **{item['organizer']} | {item['title']}**",
+               f"  - 원본: {' / '.join(item['original_steps']) or '(없음)'}",
+               f"  - 공식: {item['official_url']}"]
+    (audit_dir / "participation-p1.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     out_json = ROOT / "public/data/events.json"
     out_json.parent.mkdir(parents=True, exist_ok=True)
     out_json.write_text(json.dumps(
@@ -206,8 +315,12 @@ def main():
         ensure_ascii=False, indent=1), encoding="utf-8")
     write_seed_sql(events, ROOT / "supabase/seed.sql")
     print(f"{source}: 원본 {len(rows)}건 → 중복 제거 후 {len(events)}건")
+    print(f"  참여 방법 문장 {sum(len(e['participation_summary']) for e in events)}개, "
+          f"사전조건 태그 {sum(len(e['prerequisite_tags']) for e in events)}개"
+          f"({sum(bool(e['prerequisite_tags']) for e in events)}건), P1 {len(p1)}건")
     print(f"  {out_json}")
     print(f"  {ROOT / 'supabase/seed.sql'}")
+    print(f"  {audit_dir / 'participation-p1.md'}")
 
 if __name__ == "__main__":
     main()

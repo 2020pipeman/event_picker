@@ -16,7 +16,9 @@
    "official_url": "https://www.daangn.com/kr/business-post/%EC%83%A4%EB%B8%8C20%EB%8F%99%ED%83%842%EC%8B%A0%EB%8F%84%EC%8B%9C%EC%A0%90-%EA%B2%BD%ED%92%88%EC%9D%B4%EB%B2%A4%ED%8A%B8-%ED%95%A0%EC%9D%B8%EC%9D%B4%EB%B2%A4%ED%8A%B8-i72icptg2fmr/",
    "eligibility_summary": "전국 샤브20 매장 이용 고객. 식사 후 매장 QR 스캔·카카오톡 채널 친구추가로 응모, 1인당 1일 1회, 방문 매장·날짜 일치 영수증 확인 후 경품 지급",
    "participation_summary": [
-    "세부 응모 방법은 공식 글에 미표기"
+    "매장 방문",
+    "매장 식사",
+    "카카오채널 친구 추가"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1500000,
@@ -134,7 +136,7 @@
    "official_url": "https://www.facebook.com/1004shinan/posts/pfbid02QTyjFdKgaTMLH4fhESKmdtMUrwp9b7X54a85zhvrjVwPPJhE4Aw6hkdjEibCUc3Xl",
    "eligibility_summary": "만 18세 이상 전국 누구나, 1인 1건",
    "participation_summary": [
-    "제안서 작성 후 이메일 제출"
+    "새 이름과 제안 이유 제출"
    ],
    "prerequisite_tags": [
     "만 18세 이상"
@@ -209,7 +211,8 @@
    "official_url": "https://www.instagram.com/p/DhCTiMhAV5X/",
    "eligibility_summary": "인스타그램 이용자",
    "participation_summary": [
-    "공식 계정 팔로우와 댓글 등 참여 필요"
+    "가로세로 낱말퍼즐 정답 댓글",
+    "SNS 팔로우"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 100000,
@@ -273,9 +276,8 @@
    "official_url": "https://www.instagram.com/p/DgxqXQczt0Q/",
    "eligibility_summary": "천안 거주자",
    "participation_summary": [
-    "발표까지 팔로우 유지 권장",
-    "공식 게시물에 댓글 작성",
-    "지역 거주자 대상"
+    "SNS 팔로우",
+    "SNS 댓글"
    ],
    "prerequisite_tags": [
     "천안 거주"
@@ -346,8 +348,7 @@
    "official_url": "https://www.youtube.com/watch?v=rMoh0UF4uf0",
    "eligibility_summary": "유튜브 영상 댓글·응모 폼 제출자",
    "participation_summary": [
-    "공식 영상 댓글 작성",
-    "댓글 캡처·닉네임 제출"
+    "유튜브 댓글"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 250000,
@@ -427,8 +428,10 @@
    "official_url": "https://temppal.nexon.com/event/in-progress/3586593",
    "eligibility_summary": "이벤트 1: 넥슨닷컴 실명 인증 및 개인정보 제3자 제공 동의 완료 후 참여하기, 매일 게임 접속 시 자동 응모(주식 수령 시 SK증권 스마트금융센터 계좌 필수). 이벤트 2: SK증권 최초 신규 스마트금융센터(비대면) 계좌 개설 후 현금 입금 또는 타사 주식 입고, 2027-01-31까지 순입금액/순입고액 이상 자산 유지",
    "participation_summary": [
-    "SK증권과의 주식 지급을 위한 개인정보 제3자 제공 동의 필요",
-    "로그인한 날에만 자동 응모. 2026-12-23이 마지막 날"
+    "매일 게임 접속해 자동 응모",
+    "신규 스마트금융센터 계좌 개설",
+    "현금 입금 또는 주식 입고",
+    "2027-01-31까지 잔고 유지"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 2500000,
@@ -535,8 +538,7 @@
    "official_url": "https://www.instagram.com/p/DguIqdjkUlR/",
    "eligibility_summary": "정책소통K 국민심사 투표 참여자",
    "participation_summary": [
-    "사례 각 1개 투표 시 자동 응모",
-    "5,000명 초과 시 워치 2명·버즈4 프로 2명·아메리카노 1,000명으로 확대"
+    "사례별 1개씩 투표"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 400000,
@@ -634,7 +636,7 @@
    "official_url": "https://www.youtube.com/watch?v=PkdmrDL31mg",
    "eligibility_summary": "LG유플러스 공식 유튜브 영상 시청자 누구나",
    "participation_summary": [
-    "유튜브 댓글 참여"
+    "유튜브 댓글"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1400000,
@@ -707,8 +709,10 @@
    "official_url": "https://temppal.nexon.com/event/2026/stock",
    "eligibility_summary": "주식 추첨: SK증권 스마트금융센터 계좌 보유 필수(미보유 시 신규 개설로 수령 가능). 자산이동 혜택: SK증권 최초 신규 스마트금융센터(비대면) 고객만 대상(지점계좌 보유·기존 계좌 보유이력·법인 등 제외), 주식계좌(끝자리 02) 개설 필수, 주민등록번호 기준 1인 1계좌",
    "participation_summary": [
-    "순입금 또는 순입고 5억원 이상",
-    "2027-01-31까지 유지"
+    "계좌 개설",
+    "매일 출석 체크",
+    "순입금",
+    "2027-01-31까지 잔고 유지"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 2500000,
@@ -806,7 +810,7 @@
    "official_url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148977927",
    "eligibility_summary": "정책소통K 누리집에서 장관급·차관급 부문별 1개씩 투표한 국민 누구나",
    "participation_summary": [
-    "5,000명 초과 참여 시 워치 2명·버즈 2명·아메리카노 1,000명, 이하 시 워치 1명·아메리카노 700명"
+    "부문별 1개씩 투표"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 0,
@@ -897,7 +901,8 @@
    "official_url": "https://mkt.naver.com/reservation_unity",
    "eligibility_summary": "예약N예약 페이지에서 응모 후 대상 업체를 예약·방문 완료한 고객. 경품은 주차별로 다름",
    "participation_summary": [
-    "예약 후 실제 방문 필요"
+    "예약",
+    "오프라인 방문"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -988,8 +993,9 @@
    "official_url": "https://www.ehyundai.com/mobile/dm.do?d=D4002612473483&BS=Y",
    "eligibility_summary": "더현대 서울 지하2층 POP-UP@ICONIC B2 다이브인 팝업 구매 고객. 구매 시 럭키드로우 볼 증정(125개 한정), 구매 금액별 기프트는 한정 수량으로 조기 소진 가능",
    "participation_summary": [
-    "최소 구매금액 미명시",
-    "더현대 서울 방문 필요"
+    "더현대 서울 팝업 방문",
+    "10만원 이상 구매",
+    "럭키드로우 뽑기"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 100000,
@@ -1105,9 +1111,8 @@
    "official_url": "https://www.instagram.com/p/DgGp_8HkyEf/",
    "eligibility_summary": "공식 인스타그램 참여자",
    "participation_summary": [
-    "발표까지 팔로우 유지 권장",
-    "공식 게시물에 댓글 작성",
-    "태그·해시태그 포함 게시 필요"
+    "인스타그램 팔로우",
+    "인스타그램 댓글·좋아요·친구 태그"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 150000,
@@ -1185,7 +1190,8 @@
    "official_url": "https://www.instagram.com/p/DhEvLEbJbJe/",
    "eligibility_summary": "예스24티켓 인스타그램 팔로우 및 카카오톡 친구 추가 후 댓글로 크리스마스에 선물 받고 싶은 공연을 적은 참여자(친구 태그 시 당첨확률 상승)",
    "participation_summary": [
-    "공연명 댓글과 친구 태그"
+    "카카오채널 팔로우·친구 추가",
+    "인스타그램 댓글·친구 태그"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 100000,
@@ -1294,7 +1300,8 @@
    "official_url": "https://www.instagram.com/p/DhCKdrDk5s7/",
    "eligibility_summary": "공식 인스타그램 팔로워. 당첨 상품 배송비는 착불로 당첨자 본인 부담이며, 제주·도서산간은 추가 배송비 발생 또는 배송 불가 시 당첨 취소 가능",
    "participation_summary": [
-    "인스타그램 팔로우·리그램과 네이버 스토어 알림 필요"
+    "인스타그램 팔로우·댓글·공개 게시·좋아요",
+    "알림 설정"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 200000,
@@ -1376,7 +1383,8 @@
    "official_url": "https://www.instagram.com/p/DhCYKgBiN88/",
    "eligibility_summary": "공식 인스타그램 팔로워 중 공개 계정 이용자(비공개 계정은 추첨 제외)",
    "participation_summary": [
-    "로고·크리스마스 소품 포함 게시물과 태그·해시태그 필요"
+    "인스타그램 팔로우",
+    "인스타그램 댓글·공개 게시"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 299000,
@@ -1440,7 +1448,8 @@
    "official_url": "https://www.instagram.com/p/DgwWmIVEqTt/",
    "eligibility_summary": "인스타그램 이용자 (비공개 계정은 참여 확인이 어려울 수 있음). 당첨 시 여행 후 후기 게시 미션, 유류할증료·공항이용료 등 당첨자 부담, 항공권 유효기간 2027-01-11~2027-07-10, 양도·환불 불가",
    "participation_summary": [
-    "공식 계정 팔로우와 댓글 등 참여 필요"
+    "SNS 팔로우·댓글",
+    "당첨 시 후기 작성"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1200000,
@@ -1495,7 +1504,8 @@
    "official_url": "https://www.instagram.com/p/Dg9LEscAujs/",
    "eligibility_summary": "파세오 공식 인스타그램 이벤트 게시물에 좋아요를 누르고, 고마웠던 친구·가족을 태그해 감사 한 문장 댓글을 남긴 참여자. 공식 계정 팔로우는 선택(당첨 확률 상승 안내). 비공개 계정·조건 미충족 시 당첨 취소 및 재추첨 가능",
    "participation_summary": [
-    "팔로우·좋아요·태그 댓글 필요"
+    "SNS 좋아요",
+    "선택: SNS 팔로우·댓글"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 150000,
@@ -1559,7 +1569,9 @@
    "official_url": "https://www.instagram.com/reel/DhEffBQDxY4/",
    "eligibility_summary": "2026-12-23 17:00 한국경찰학원 파이널 문제풀이 설명회 참석자 한정",
    "participation_summary": [
-    "오프라인 설명회 참석 필요"
+    "퀴즈 정답 제출",
+    "설명회 참석",
+    "랜덤박스 뽑기"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 180000,
@@ -1641,7 +1653,8 @@
    "official_url": "https://www.instagram.com/p/DhAGgYmmmpY/",
    "eligibility_summary": "인스타그램 이용자. 해태제과 팔로우&좋아요와 댓글 참여 필요, 친구 태그 시 당첨 확률 UP",
    "participation_summary": [
-    "맛·여행지 댓글 필요"
+    "인스타그램 팔로우·댓글·좋아요·친구 태그",
+    "출석 체크"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 300000,
@@ -1714,9 +1727,7 @@
    "official_url": "https://m.smtech.go.kr/front/ifg/no/notice03_detail.do?bitmSeq=558226",
    "eligibility_summary": "대한민국 국민 누구나, 개인 또는 3인 이내 팀(팀 대표 1인 지정). 지역 중소기업 임직원도 직접 응모 가능. 소재 기업은 응모자가 직접 섭외한 전국 중소기업(서울·수도권 포함)이며 소재 기업 동의 확인서 필요(소재 기업 임직원 응모 시 재직증명서)",
    "participation_summary": [
-    "지역 중소기업 소개, 9:16, Full HD 이상, 실사/AI 부문 구분",
-    "촬영 대상 기업의 동의 확인서 제출 필요",
-    "참가 신청서 및 개인정보 제공 동의"
+    "1~2분 세로형 숏폼 영상 제작·제출"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 7000000,
@@ -1848,7 +1859,7 @@
    "official_url": "https://www.instagram.com/p/DhRR6Bmk5WQ/",
    "eligibility_summary": "법인·외국인 제외 누구나(고객·비고객), 주 1회 응모",
    "participation_summary": [
-    "2026-12-30 종가 지수에 가장 근접한 순으로 선정"
+    "주 1회 지수 종가 예측 응모"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -1930,8 +1941,7 @@
    "official_url": "https://www.foodspring.co.kr/event/2612_yearend",
    "eligibility_summary": "2026년 구매 이력이 있는 식봄 사업자 회원(사장님). 기간 내 구매한 날마다 응모권 1장",
    "participation_summary": [
-    "식봄 사업자 회원 중 2026년 구매 이력 보유자만 대상. 일반 소비자 참여 불가",
-    "구매 금액 하한은 확인되지 않음. 구매 일수 기준 응모권 지급"
+    "구매한 날마다 응모권 획득"
    ],
    "prerequisite_tags": [
     "2026년 구매 이력 있는 식봄 사업자 회원"
@@ -2013,8 +2023,8 @@
    "official_url": "https://ntonmaster.cafe24.com/article/%EC%9D%B4%EB%B2%A4%ED%8A%B8/2/378/",
    "eligibility_summary": "엔투엔바이오 공식 인스타그램 팔로워 및 자사몰 회원",
    "participation_summary": [
-    "세 단계 모두 확인된 참여자 중 무작위 추첨",
-    "참여 완료 댓글 작성에 로그인 필요"
+    "인스타그램 팔로우",
+    "인스타그램 댓글"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 100000,
@@ -2112,7 +2122,8 @@
    "official_url": "https://www.instagram.com/p/DhIop5iEfD7/",
    "eligibility_summary": "베스퍼남해 인스타그램 팔로우 후 1부지 활용 아이디어를 댓글로 남긴 참여자(작은 예산으로 실현 가능한 아이디어)",
    "participation_summary": [
-    "공식 계정 팔로우와 댓글 등 참여 필요"
+    "인스타그램 팔로우·댓글",
+    "아이디어 제안"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 250000,
@@ -2167,7 +2178,10 @@
    "official_url": "https://www.instagram.com/p/DgTkKy7gAKw/",
    "eligibility_summary": "챌릿 앱 이용자",
    "participation_summary": [
-    "200스콘당 응모 1회"
+    "앱 설치",
+    "회원가입",
+    "퀴즈 정답 제출",
+    "럭키드로우 뽑기"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 180000,
@@ -2222,7 +2236,8 @@
    "official_url": "https://www.threads.com/@swellpoolvilla/post/DhFpQMOGKAd",
    "eligibility_summary": "2027년 1월 평일 숙박 가능한 인스타그램 이용자",
    "participation_summary": [
-    "공식 Threads 안내에서 인스타그램 응모 유도"
+    "인스타그램 팔로우",
+    "인스타그램 댓글·좋아요"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 250000,
@@ -2277,7 +2292,7 @@
    "official_url": "https://www.shinsegaegroupnewsroom.com/giant-puvilla-arrives-at-shinsegae-gangnam/",
    "eligibility_summary": "신세계백화점 앱 이용자. 12월 1~24일 매일 어드벤트 캘린더 혜택을 열고 한 주 개근하면 아이폰·다이슨 등 경품에 응모 가능. 개근 기준·경품 모델·수량·발표일은 공식 보도자료에 미공시로 앱 내 공지 확인 필요. 12/23 이후 신규 시작자는 한 주 개근 충족 가능 여부를 앱에서 반드시 확인",
    "participation_summary": [
-    "매일 어드벤트 캘린더 열기 및 한 주 개근"
+    "매일 어드벤트 캘린더 열기"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 0,
@@ -2350,7 +2365,8 @@
    "official_url": "https://www.instagram.com/p/Dg6OSW_D-t0/",
    "eligibility_summary": "@arthrixon_official 팔로워 중 참여 조건 충족자(내부 기준 선정). 비공개 계정·이벤트 전용 계정은 제외될 수 있으며 당첨자 발표일까지 팔로우 유지 필요",
    "participation_summary": [
-    "팔로우 후 댓글 참여"
+    "인스타그램 팔로우",
+    "인스타그램 댓글·좋아요"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 110000,
@@ -2414,8 +2430,7 @@
    "official_url": "https://www.ilovegohyang.go.kr/featured/eventDetail.html?pages=6257",
    "eligibility_summary": "진안군에 10만원 이상 기부하고 답례품 신청을 완료한 기부자(주소지가 진안군이 아닌 사람). 학천지구 복합문화광장 구축사업 지정기부 시 당첨 확률 상승",
    "participation_summary": [
-    "본인 주민등록 주소지 외 지자체에 1회 10만원 이상 기부",
-    "주민등록 주소지 광역·기초 지자체에는 기부 불가"
+    "진안군에 10만원 이상 기부·답례품 신청"
    ],
    "prerequisite_tags": [
     "진안군 외 주소 거주"
@@ -2506,8 +2521,8 @@
    "official_url": "https://www.instagram.com/p/DhAR0hLCWYW/",
    "eligibility_summary": "온라인: 타코벨 공식 인스타그램 팔로우·좋아요·친구 태그 댓글 참여자(2026-12-16~12-20). 오프라인: 더강남점·신촌점 방문 고객(2026-12-18~12-24, 매일 11:00-14:00/17:00-20:00)",
    "participation_summary": [
-    "더강남점·신촌점, 준비수량 소진 시 조기종료",
-    "공식 채널 친구추가 인증"
+    "카카오채널 팔로우·댓글·좋아요·친구 태그·친구 추가",
+    "매장 방문"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 700000,
@@ -2632,7 +2647,8 @@
    "official_url": "https://www.instagram.com/p/DhMe9oaMKmN/",
    "eligibility_summary": "공식 게시물에 연령·지역·회원 제한 없음. 크리스마스 눈 여부 정답을 맞춘 참여자 중 추첨",
    "participation_summary": [
-    "정답을 맞춘 사람 중 추첨"
+    "SNS 팔로우",
+    "SNS 댓글"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 100000,
@@ -2696,7 +2712,8 @@
    "official_url": "https://www.instagram.com/p/DgzW7T0Eh6O/",
    "eligibility_summary": "인스타그램 이용자",
    "participation_summary": [
-    "공식 계정 팔로우와 댓글 등 참여 필요"
+    "인스타그램 팔로우",
+    "인스타그램 댓글·좋아요"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 250000,
@@ -2760,8 +2777,8 @@
    "official_url": "https://www.daangn.com/kr/business-post/%EC%96%B4%EC%8D%B8%EB%B8%94%EB%9E%91%EC%9D%B4-%EC%96%B4%EB%A5%B8%EB%93%A4%EA%BB%98-%EB%93%9C%EB%A6%AC%EB%8A%94-%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4-%EC%84%A0%EB%AC%BC-4hax47pdyx4o/",
    "eligibility_summary": "행사 기간 어썸블랑에서 상품 구매 후 영수증 응모한 고객. 영수증 1건당 5만원마다 응모권 1장",
    "participation_summary": [
-    "영수증 1건당 5만원마다 응모권 1장, 영수증 간 합산 불가, 전체 촬영 필수",
-    "최다 유효 응모권 보유 고객 선정, 동점 시 추첨"
+    "매장 방문",
+    "상품 구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1900000,
@@ -2868,7 +2885,8 @@
    "official_url": "https://www.idus.com/v2/feed/3488eeb6-44f7-434c-95cb-dbd02e3c8e9f",
    "eligibility_summary": "아이디어스에서 오름주가 작품을 1개 이상 구매한 고객 자동 응모. 주문 취소·반품 시 응모 취소",
    "participation_summary": [
-    "기간 내 작품 1개 이상 구매 시 자동 응모, 취소·반품 시 응모 취소"
+    "주문",
+    "숙박 예약"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1130000,
@@ -2923,7 +2941,8 @@
    "official_url": "https://www.instagram.com/p/DgwPtuDvkLc/",
    "eligibility_summary": "포켓CU 앱 회원. 매일 어드벤트 캘린더 오픈, 7·14·21일 누적 오픈 시 룰렛, 24일 오픈 완료 시 호텔 숙박권 등 추첨 응모 기회",
    "participation_summary": [
-    "매일 어드벤트 캘린더 참여"
+    "매일 어드벤트 캘린더 열기 (누적 7·14·21일 룰렛)",
+    "매일 룰렛 돌리기"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 0,
@@ -2996,7 +3015,7 @@
    "official_url": "https://www.instagram.com/p/DgXG1Laj5I0/",
    "eligibility_summary": "KTX매거진 독자 설문 조사의 모든 문항에 답변하고 네이버 폼을 제출한 응답자 중 14명 선정",
    "participation_summary": [
-    "온라인 설문 완료 필요"
+    "설문 모든 문항 답변"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 250000,
@@ -3069,7 +3088,10 @@
    "official_url": "https://business.realworld.to/blog/42c18b2e-ed60-81e5-9cf6-e7651bb47785",
    "eligibility_summary": "NC이스트폴(구의역) 현장 방문객 누구나 무료 참여(2026-12-11~12-25, 키트 배부·신규 접수 19:00 마감). 뽑기 추첨은 완주+SNS 인증자 대상",
    "participation_summary": [
-    "서울 구의역 NC이스트폴 현장 참여 필요"
+    "AI 방탈출 게임 완주 (약 60분)",
+    "SNS 공개 게시",
+    "완주·SNS 인증 후 뽑기 추첨",
+    "NC이스트폴 현장 방문"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 650000,
@@ -3205,8 +3227,8 @@
    "official_url": "https://www.bhc.co.kr/event/currentEvent/94",
    "eligibility_summary": "bhc 앱 7일 이상 출석하고 쿠폰 1회 이상 사용한 고객",
    "participation_summary": [
-    "누적 7일 이상",
-    "쿠폰 1회 이상 사용"
+    "출석 체크",
+    "쿠폰 사용"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 150000,
@@ -3331,7 +3353,8 @@
    "official_url": "https://www.instagram.com/p/Dg850LEj1e9/",
    "eligibility_summary": "한국지역난방공사 SNS(인스타그램 또는 페이스북) 팔로워 중 퀴즈 3문항 정답을 댓글로 남기고 팔로우·댓글 인증샷을 구글폼으로 제출한 참여자",
    "participation_summary": [
-    "결산 퀴즈 정답 댓글과 인증폼 제출 필요"
+    "인스타그램 팔로우",
+    "퀴즈 3문항 정답 댓글"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 100000,
@@ -3395,7 +3418,8 @@
    "official_url": "https://www.instagram.com/p/DhM_L3HH7vl/",
    "eligibility_summary": "인스타그램 이용자",
    "participation_summary": [
-    "공식 계정 팔로우와 댓글 등 참여 필요"
+    "선물 쌓기 게임",
+    "SNS 팔로우·댓글"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 0,
@@ -3477,7 +3501,8 @@
    "official_url": "https://www.instagram.com/reel/DhPs1lrOf_0/",
    "eligibility_summary": "메디스파연 방문 고객으로 추정되며 세부 응모 조건은 공식 게시물에 미표기",
    "participation_summary": [
-    "2026-11-17부터 응모함 운영, 고객이 이름 적은 공을 넣는 방식. 구매·시술 조건 여부는 공식 게시물에서 확인 불가"
+    "매장 방문",
+    "구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -3532,7 +3557,7 @@
    "official_url": "https://www.lego.com/ko-kr/local-news/news/2026/november/2026KRHoliday",
    "eligibility_summary": "스타필드 하남·안성 레고 크리스마스 팩토리 방문객(위시박스 응모는 트리·포토존 미션 완료자). 구매 증정은 현장 구매 고객 대상",
    "participation_summary": [
-    "모자이크 트리·포토존 미션 완료 후 스탬프 리플렛을 위시 메일박스에 제출"
+    "현장 트리·포토존 미션 완료해 스탬프 모으기"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1099900,
@@ -3614,8 +3639,8 @@
    "official_url": "https://urbanvionakr.com/support/event/999d1c9a-4f5c-4722-82b5-aef840b089b6",
    "eligibility_summary": "기간 내 어반비오나 상품 가입 완료 후 카카오톡 채널로 이벤트 신청까지 완료한 회원, 1인 1회",
    "participation_summary": [
-    "상품 가입 신청만이 아닌 가입 완료 필요, 발표 전 취소/해지 시 제외 가능",
-    "성함과 전화번호를 카카오톡 1:1 채팅으로 전송"
+    "어반비오나 회원가입",
+    "상품 가입"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -3704,7 +3729,8 @@
    "official_url": "https://www.instagram.com/p/DhE199LGIRk/",
    "eligibility_summary": "크리스마스 게임 클리어 후 스토리 공유자",
    "participation_summary": [
-    "클리어 화면 공유 필요"
+    "게임 클리어",
+    "인스타그램 스토리 공유"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 180000,
@@ -3786,7 +3812,8 @@
    "official_url": "https://www.instagram.com/p/DgfCsCwE7Mc/",
    "eligibility_summary": "1인 1회 참여. 비공개 계정은 참여 확인이 어려워 추첨 대상에서 제외될 수 있음",
    "participation_summary": [
-    "1인 1회, 비공개 계정 추첨 제외 가능, 당첨 안내 후 3일 이내 회신 없으면 당첨 취소 및 재추첨 가능"
+    "인스타그램 팔로우·스토리 공유·좋아요",
+    "선택: 인스타그램 댓글"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 339000,
@@ -3841,7 +3868,8 @@
    "official_url": "https://www.youtube.com/post/UgkxPy3BnLjHqmYzLJZKJl7LUbFmnZ4D-KIo",
    "eligibility_summary": "충청북도 공식 유튜브 이용자. 베스트 콘텐츠 댓글 및 네이버폼 작성",
    "participation_summary": [
-    "공식 유튜브 댓글과 네이버폼 모두 필요"
+    "유튜브 구독",
+    "유튜브 댓글·공개 게시"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 350000,
@@ -3905,7 +3933,8 @@
    "official_url": "https://www.instagram.com/p/DhCsyCNEowr/",
    "eligibility_summary": "코지마 공식 인스타그램 댓글 참여자 (비공개 계정·스토리 게시 불인정, 다계정 중복 시 제한). 친구 태그·팔로우는 당첨 확률 UP 요소",
    "participation_summary": [
-    "원하는 선물 번호와 대상을 댓글로 작성"
+    "인스타그램 댓글·스토리 공유",
+    "선택: 인스타그램 팔로우·친구 태그"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 100000,
@@ -3978,8 +4007,7 @@
    "official_url": "https://www.kumon.co.kr/event/kumonpackage",
    "eligibility_summary": "이벤트 페이지 '무료체험 신청하기'로 신청해 선생님과 무료체험을 완료한 유아~성인(다른 경로 신청·미완료 제외, 동일 가구/휴대폰 번호 중복은 1회 인정)",
    "participation_summary": [
-    "신청만 하고 완료하지 않으면 제외",
-    "홈페이지·앱·전화 등 다른 경로 신청은 제외"
+    "무료체험 완료"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -4068,7 +4096,8 @@
    "official_url": "https://www.instagram.com/p/DhCrRrsB4un/",
    "eligibility_summary": "베스트교육 학생, 전체 공개 인스타그램 계정으로 피드/릴스 게시 및 DM으로 수강 과목·학교/학년·이름 제출 가능자(비공개 계정·스토리만 게시 시 제외)",
    "participation_summary": [
-    "학원 관련 게시물 태그와 개인정보 DM 필요"
+    "인스타그램 팔로우·댓글·스토리 공유",
+    "강의 수강"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 180000,
@@ -4123,9 +4152,8 @@
    "official_url": "https://www.youtube.com/watch?v=O47GYu3F_wo",
    "eligibility_summary": "유튜브 구독자, 1인 1회",
    "participation_summary": [
-    "공식 채널 구독",
-    "응원·바라는 점 댓글",
-    "중복 참여 제한"
+    "유튜브 구독",
+    "유튜브 댓글·좋아요"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 100000,
@@ -4212,8 +4240,10 @@
    "official_url": "https://www.instagram.com/p/DhE9O4_zLpD/",
    "eligibility_summary": "2026-12-18~27 함평군 관내 상가에서 3만원 이상 소비한 관람객(여러 영수증 합산 가능, 온라인 영수증 제외·중복 사용 불가), 공식 SNS 팔로우 인증, 1인 1일 1회. 부스 운영일 12.18~20·12.24~27 16:00~20:30 빛의 거리 이벤트 부스 현장 참여. 순금 특별추첨은 행운소비뽑기 참여자 대상",
    "participation_summary": [
-    "온라인 영수증 제외, 중복 사용 불가, 1인 1일 1회",
-    "12.24~27 16:00~20:30 빛의 거리 부스"
+    "SNS 팔로우",
+    "현장 참여",
+    "구매",
+    "즉석 뽑기"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 650000,
@@ -4311,8 +4341,8 @@
    "official_url": "https://www.instagram.com/p/DgoN6zpk1TH/",
    "eligibility_summary": "공식 인스타그램 참여자",
    "participation_summary": [
-    "발표까지 팔로우 유지 권장",
-    "공식 게시물에 댓글 작성"
+    "SNS 팔로우",
+    "SNS 댓글"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 100000,
@@ -4410,7 +4440,7 @@
    "official_url": "https://www.instagram.com/p/DgGsqOcCjF9/",
    "eligibility_summary": "KCC 이맥스클럽에서 창호 스마트견적을 받고 응모한 고객",
    "participation_summary": [
-    "실제 계약·시공 없이 스마트견적 신청 필요"
+    "스마트견적 받기"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 100000,
@@ -4510,9 +4540,8 @@
    "official_url": "https://www.rssr.co.kr/event/lucky-draw",
    "eligibility_summary": "만 19세 이상 RSSR 회원, 본인 인증 완료 및 혜택·이벤트 소식 수신 동의",
    "participation_summary": [
-    "만 19세 이상 회원",
-    "초대받은 친구의 신규 가입 및 휴대폰 인증 완료 시 추첨권 발생",
-    "5만원 초과 경품은 경품 가액의 22% 당첨자 부담"
+    "RSSR 회원가입",
+    "친구 초대"
    ],
    "prerequisite_tags": [
     "만 19세 이상"
@@ -4592,7 +4621,9 @@
    "official_url": "https://www.instagram.com/reel/Dg6OWFgJKJo/",
    "eligibility_summary": "룰렛: 2026-12-14~12-27 행사 대상 TV쇼핑 상품 구매 고객 전원 100% 당첨. 댓글 이벤트: 구매 조건 없이 공식 인스타그램 팔로우·좋아요·댓글 참여자 중 추첨",
    "participation_summary": [
-    "2026-12-14~12-27 행사 대상 TV쇼핑 상품 구매 고객 대상"
+    "룰렛 돌리기",
+    "상품 구매",
+    "선택: SNS 팔로우·댓글·좋아요·친구 태그"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 3025000,
@@ -4710,8 +4741,7 @@
    "official_url": "https://obank.kbstar.com/quics?page=C041244&scheme=kbbank&pageid=D001352&urlparam=이벤트일련번호:353865",
    "eligibility_summary": "KB스타뱅킹 이용 고객. 주차별 1인 1회 룰렛 참여, 이전 주차 당첨자는 남은 주차 참여 불가. 2026-12-23 기준 4회차(12.21~12.27) 참여 가능",
    "participation_summary": [
-    "앱 이벤트 페이지에서 참여, 마케팅 동의 필요로 안내됨",
-    "매주 1회 참여 가능, 당첨 시 남은 주차 참여 불가"
+    "주차별 1회 룰렛 돌리기"
    ],
    "prerequisite_tags": [
     "KB스타뱅킹 이용자"
@@ -4802,7 +4832,8 @@
    "official_url": "https://www.instagram.com/p/DgJWRcDI02s/",
    "eligibility_summary": "누구나. 기후시민약속 실천을 촬영해 개인 SNS에 해시태그와 함께 게시하고 구글폼 제출",
    "participation_summary": [
-    "실천 인증 게시물 공개 필요"
+    "기후 생활 실천 참여",
+    "SNS 공개 게시"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 150000,
@@ -4875,8 +4906,8 @@
    "official_url": "https://www.instagram.com/p/DhPQG5dBJrU/",
    "eligibility_summary": "유튜브 구독·만족도 조사 참여자(발표일까지 구독 유지, 중복·부정 참여 제외)",
    "participation_summary": [
-    "공식 채널 구독",
-    "네이버폼 응답"
+    "유튜브 구독",
+    "만족도 설문 응답"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 350000,
@@ -4947,8 +4978,8 @@
    "official_url": "https://www.instagram.com/p/Dgwrs81n_6g/",
    "eligibility_summary": "2026-12-07~12-27 네추럴라이즈 제품 구매 고객(구매왕=구매 금액 TOP3, 단골왕=구매 횟수 TOP1, 댓글 행운상=구매 후 댓글 작성자 중 추첨 5명)",
    "participation_summary": [
-    "구매왕·단골왕은 구매 실적 기반",
-    "성함과 연락처 뒤 4자리를 공개 댓글에 작성"
+    "제품 구매",
+    "SNS 댓글"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 300000,
@@ -5046,8 +5077,8 @@
    "official_url": "https://www.instagram.com/p/DgewkS7PuJn/",
    "eligibility_summary": "강남아이즈 미디어 윈터페스타 넥센타이어 Zone 방문객 누구나. 단 특별상 타이어는 당첨자 본인 명의 차량에만 장착 가능하고 적합 규격이 없거나 본인 차량이 없으면 당첨자가 변경될 수 있으며, 2027년 2월 이내 지정 교환처에서 교환(제세공과금 별도)해야 함",
    "participation_summary": [
-    "강남 삼성역 행사장 방문 필요",
-    "필수 해시태그 게시 및 기간 내 유지"
+    "SNS 공개 게시",
+    "현장 방문"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 600000,
@@ -5136,9 +5167,9 @@
    "official_url": "https://www.instagram.com/p/Dg6xvBuEoh_/",
    "eligibility_summary": "기본미션: 공식 인스타그램 팔로우+연말 선물 댓글. 특별미션: 기본미션 완료+유튜브 구독+블로그 이웃추가 후 비밀메시지 조각 3개 조합 문장과 참여정보를 구글폼 제출. 비공개·이벤트용 계정, 중복 등 부정참여 시 당첨 취소 가능",
    "participation_summary": [
-    "발표까지 팔로우 유지 권장",
-    "공식 게시물에 댓글 작성",
-    "특별미션 참여 시 개인정보 입력"
+    "특별미션: 구독·블로그 이웃추가 후 비밀메시지 조각 3개 조합해 제출",
+    "인스타그램 팔로우",
+    "SNS 댓글"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 300000,
@@ -5225,7 +5256,8 @@
    "official_url": "https://www.instagram.com/p/Dgyoo9uTJSV/",
    "eligibility_summary": "이벤트 페이지 응모자",
    "participation_summary": [
-    "검색 유입 후 응모 페이지 제출"
+    "선택: 인스타그램 팔로우·친구 태그",
+    "검색 참여"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 400000,
@@ -5289,8 +5321,7 @@
    "official_url": "https://www.saramin.co.kr/zf_user/promotion/young-senior?event_idx=879",
    "eligibility_summary": "사람인 개인회원 중 기간 내 원더풀시니어 진단검사 2종 이상을 결제하고 검사를 시작한 회원(자동 응모)",
    "participation_summary": [
-    "검사 2종 이상 결제·시작 필요. 시작한 검사는 환불 불가. 단품 7,900원, 2종 패키지 10,900원, 3종 패키지 14,900원(공식 페이지 표기)",
-    "개인회원만 대상"
+    "진단검사 2종 이상 결제·검사 시작"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -5370,8 +5401,10 @@
    "official_url": "https://www.instagram.com/p/DhMdqrygf0U/",
    "eligibility_summary": "공모전 홈페이지 가입 후 투표한 누구나(사진 출품이 아닌 투표자 추첨)",
    "participation_summary": [
-    "투표용 계정 가입 필요",
-    "팔로우·댓글·태그 필요"
+    "'샤오미 사진 공모전' 검색해 응모",
+    "사진·이미지 제작·제출",
+    "투표 참여",
+    "SNS 팔로우·댓글·좋아요·친구 태그"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 150000,
@@ -5451,7 +5484,8 @@
    "official_url": "https://www.instagram.com/reel/Dg5foEiv0W5/",
    "eligibility_summary": "매장 식사 고객(소원성취 처방전 응모). 별도 댓글 이벤트는 프로필 고정 게시물 댓글 참여자",
    "participation_summary": [
-    "응모권 작성"
+    "매장 식사",
+    "SNS 댓글"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1500000,
@@ -5551,7 +5585,8 @@
    "official_url": "https://www.instagram.com/p/Dg_evlrlnRT/",
    "eligibility_summary": "인스타그램 이용자",
    "participation_summary": [
-    "공식 계정 팔로우와 댓글 등 참여 필요"
+    "인스타그램 팔로우",
+    "인스타그램 댓글·좋아요·친구 태그"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 250000,
@@ -5624,8 +5659,7 @@
    "official_url": "https://www.ilovegohyang.go.kr/featured/eventDetail.html?pages=5053",
    "eligibility_summary": "사천시에 10만원 이상 기부하고 답례품을 신청한 기부자",
    "participation_summary": [
-    "본인 주민등록 주소지 외 지자체에 1회 10만원 이상 기부",
-    "주민등록 주소지 광역·기초 지자체에는 기부 불가"
+    "사천시에 10만원 이상 기부"
    ],
    "prerequisite_tags": [
     "사천시 외 주소 거주"
@@ -5716,8 +5750,8 @@
    "official_url": "https://www.instagram.com/p/DhHGVKLGLL_/",
    "eligibility_summary": "인스타그램 스토리 업로드와 구글폼 정보 입력이 가능한 참여자(공식 캡션에 별도 자격 제한 명시 없음)",
    "participation_summary": [
-    "4:5 비율, 10MB 이하",
-    "태그와 해시태그 포함"
+    "사진·이미지 제작·제출",
+    "인스타그램 공개 게시·스토리 공유·친구 태그"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -5797,7 +5831,7 @@
    "official_url": "https://www.instagram.com/p/Dg7RAHenwNp/",
    "eligibility_summary": "홀리데이 프로모션 기간 내 이퀄리브 제품을 구매한 고객(하나만 구매해도 추첨 응모로 안내됨)",
    "participation_summary": [
-    "하나만 구매해도 응모로 안내됨. 최소 금액 미공시"
+    "상품 구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1990000,
@@ -5870,8 +5904,8 @@
    "official_url": "https://www.instagram.com/p/Dgt3nHuGMqt/",
    "eligibility_summary": "대학생·대학원생",
    "participation_summary": [
-    "겨울 말차 릴스 또는 말차 캐릭터 소개 릴스 제작",
-    "개인 인스타그램 공개 업로드, 필수 해시태그, 프로필 링크 신청"
+    "인스타그램 팔로우·공개 게시",
+    "디자인 제작·제출"
    ],
    "prerequisite_tags": [
     "대학생·대학원생"
@@ -5953,7 +5987,8 @@
    "official_url": "https://www.instagram.com/p/DgwPtoDiczQ/",
    "eligibility_summary": "읽는 사이 행사 참가자. YES24 인스타그램 팔로우, 공개 계정. 발표 2026-12-28",
    "participation_summary": [
-    "행사 후기 피드 업로드 및 태그"
+    "인스타그램 팔로우·댓글·공개 게시",
+    "리뷰 작성"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 100000,
@@ -6008,9 +6043,8 @@
    "official_url": "https://m.hanacard.co.kr/MKEVT1010M.web?EVN_SEQ=7254",
    "eligibility_summary": "하나 개인 신용/체크카드 소지 손님(하나BC·토스제휴·선불카드 제외). 매주 기본 1회+수요일(12/2·9·16·23) 추가 1회, 수요일에는 올리브영 3만원권이 다이슨 트래블 헤어드라이어로 변경(수요일 첫 참여 시 기본혜택 먼저, 이후 추가 참여로 특별혜택)",
    "participation_summary": [
-    "하나BC·토스제휴·선불카드 제외",
-    "참여 시 1원 결제 필요, 매주 최대 2회(기본 1회+수요일 추가 1회)",
-    "공식 페이지 유의사항 명시"
+    "매주 랜덤박스 뽑기",
+    "결제"
    ],
    "prerequisite_tags": [
     "하나 개인 신용·체크카드 보유"
@@ -6117,8 +6151,8 @@
    "official_url": "https://www.instagram.com/p/DhDMyERGGZd/",
    "eligibility_summary": "공식 인스타그램 참여자",
    "participation_summary": [
-    "발표까지 팔로우 유지 권장",
-    "공식 게시물에 댓글 작성"
+    "인스타그램 팔로우·댓글·좋아요",
+    "선택: 인스타그램 공개 게시"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 100000,
@@ -6198,8 +6232,8 @@
    "official_url": "https://www.instagram.com/p/DgPoPP7D_ZZ/",
    "eligibility_summary": "송도점 크리스마스 포토존에서 사진 촬영 후 공식 계정 팔로우·필수 해시태그 또는 태그로 게시한 참여자. 인스타그램 공개 계정만 참여 가능, 당첨 시 제세공과금 부담과 개인정보 제공 동의 필요",
    "participation_summary": [
-    "송현아 크리스마스 포토존에서 촬영한 사진 필요",
-    "공식 계정 팔로우 후 해시태그 또는 태그 게시, 당첨 발표 2026-12-29 DM"
+    "현장 방문",
+    "인스타그램 팔로우·공개 게시"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 2000000,
@@ -6261,8 +6295,7 @@
    "official_url": "https://www.국가유산재난안전공모전.com/summary",
    "eligibility_summary": "대한민국 국민 누구나, 개인 또는 대표자 포함 3인 이내 팀. 중복접수 불가. AI를 전적으로 활용한 작품과 무료 디자인 템플릿 작품 출품 불가",
    "participation_summary": [
-    "국가유산 재난안전 주제 창작물 제출",
-    "참가자 전원 인적사항 제출"
+    "동영상 또는 포스터 제작·제출"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 2000000,
@@ -6369,7 +6402,8 @@
    "official_url": "https://www.instagram.com/p/Dg9jvkWAbIL/",
    "eligibility_summary": "LG유플러스 공식 인스타그램 팔로워. 댓글로 퀴즈 정답(서비스명 톡톡박사) 작성",
    "participation_summary": [
-    "공개 댓글 참여 필요. 친구 태그 포함"
+    "인스타그램 팔로우·친구 태그",
+    "퀴즈 정답 댓글"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1400000,
@@ -6469,8 +6503,8 @@
    "official_url": "https://www.instagram.com/p/DhFYSNUE56i/",
    "eligibility_summary": "인스타그램 참여자, 경품은 삶겹로드 LAB 직접 수령",
    "participation_summary": [
-    "팔로우·댓글·태그",
-    "12/31까지 삶겹로드 LAB 직접 수령"
+    "인스타그램 팔로우·댓글·좋아요·친구 태그",
+    "사진·이미지 제작·제출"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 280000,
@@ -6559,7 +6593,9 @@
    "official_url": "https://www.instagram.com/p/DhFRhubEz67/",
    "eligibility_summary": "인스타그램 공개 계정 이용자. 숙박 가능 기간 2027-01-10~2027-02-04 중 월·화·수, 객실 타입 지정 불가(랜덤 배정), 숙박 후 스테이픽 태그 후기 공유",
    "participation_summary": [
-    "공식 계정 팔로우와 댓글 등 참여 필요"
+    "SNS 팔로우·댓글·공개 게시·좋아요",
+    "숙박 이용",
+    "숙박 후 후기 공유"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 120000,
@@ -6614,8 +6650,8 @@
    "official_url": "https://www.instagram.com/p/Dg6ZXvLCHH9/",
    "eligibility_summary": "@acerkr·@predatorgamingkr 두 계정 팔로우 유지 및 공개 계정 참여자",
    "participation_summary": [
-    "발표까지 팔로우 유지 권장",
-    "공식 게시물에 댓글 작성"
+    "SNS 팔로우",
+    "SNS 댓글·친구 태그"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -6695,10 +6731,9 @@
    "official_url": "https://www.deeds.co.kr/event1",
    "eligibility_summary": "누구나, 개인 참여만 가능(팀 불가). 비공개 계정·활동 이력 없는 계정·이벤트 전용 계정 제외",
    "participation_summary": [
-    "현장 방문 후 직접 촬영한 영상만 인정",
-    "필수 해시태그 3개, 공식 계정 태그 및 공동작업자 초대",
-    "30~120초 세로 영상, 신청서와 원본 영상을 이메일로 별도 제출",
-    "본인 방문 수령 필수, 대리수령 불가"
+    "현장 방문",
+    "인스타그램 공개 게시",
+    "숏폼 영상 제작·제출"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -6819,7 +6854,8 @@
    "official_url": "https://www.instagram.com/p/Dg7FP-hk-lc/",
    "eligibility_summary": "한화자산운용 인스타그램 팔로워 누구나 참여 가능(EVENT 1 댓글 퀴즈, EVENT 2 스토리 공유, 중복 참여·당첨 가능). EVENT 2는 비공개 계정 참여·당첨 제외",
    "participation_summary": [
-    "EVENT 1은 영상 시청 후 퀴즈 댓글, EVENT 2는 스토리 공유와 공식 계정 태그"
+    "인스타그램 팔로우·공개 게시·스토리 공유",
+    "영상 시청 후 퀴즈 정답 댓글"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1249000,
@@ -6901,8 +6937,8 @@
    "official_url": "https://lingerwatershop.com/product/연말감사제-링티-고창-복분자맛-에디션-5박스-보틀옵션선택/922/",
    "eligibility_summary": "링티몰 회원, 주문번호당 실결제 10만원 이상 단일 구매 시 자동 응모",
    "participation_summary": [
-    "주문번호당 실결제 10만원 이상, 여러 주문 합산 불가",
-    "회원 대상"
+    "단일 주문 10만원 이상 구매",
+    "럭키드로우 뽑기"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 10000,
@@ -6982,9 +7018,8 @@
    "official_url": "https://council.jongno.go.kr/council/bbs/BBSMSTR_000000000524/view.do?menuNo=400039&nttId=244196",
    "eligibility_summary": "지역·나이 관계없이 전 국민 누구나, 개인 또는 3인 이하 팀, 출품작 수 제한 없음(중복시상 불가). 본인 직접 창작 순수 창작물만 가능하며 생성형 AI 작품은 인정되지 않음",
    "participation_summary": [
-    "기본형 1종 + 응용형 5종 제출",
-    "캐릭터명과 설명 포함",
-    "이메일·우편·방문 접수"
+    "디자인 제작·제출",
+    "오프라인 방문"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1500000,
@@ -7080,8 +7115,7 @@
    "official_url": "https://www.kvic.or.kr/notice/kvic-notice/other-notice",
    "eligibility_summary": "대한민국 국민 누구나, 개인 또는 3인 이하 팀, 1인/팀당 1편. 만 19세 미만은 보호자 동의 필요",
    "participation_summary": [
-    "1분 내외 세로형 9:16, AI 활용 문구 3초 이상 표기, 한국벤처투자 CI 삽입, 실존 기업·인물 사용 불가",
-    "참가 신청 및 개인정보 동의"
+    "생성형 AI 숏폼 영상 제작·제출"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -7161,7 +7195,8 @@
    "official_url": "https://www.instagram.com/p/DhRgiREk5qG/",
    "eligibility_summary": "LG유플러스 공식 인스타그램 팔로워 누구나",
    "participation_summary": [
-    "공식 계정 댓글 참여"
+    "인스타그램 팔로우",
+    "인스타그램 댓글"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 170000,
@@ -7243,7 +7278,8 @@
    "official_url": "https://www.instagram.com/p/Dg61fi8n0Fc/",
    "eligibility_summary": "정수기·공기청정기·비데·매트리스 구독 후 경품 행사에 응모한 고객(전원 케어 이용권+추첨). 다이렉트 구독 고객은 구독료 3개월분 포인트, 12/15~25 크리스마스 이벤트는 전 제품 대상 응모, 풀스텐 베이직 비데 후기 작성자는 네이버페이 추첨 대상",
    "participation_summary": [
-    "정수기·공기청정기·비데·매트리스 구독 고객 대상"
+    "제품 구매",
+    "리뷰 작성"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1400000,
@@ -7361,7 +7397,8 @@
    "official_url": "https://www.youtube.com/watch?v=XeODkDEjG8k",
    "eligibility_summary": "공식 설명란에 연령·지역 제한 없음. 씨리즈 채널 구독자이며 본 영상에 댓글을 남긴 사람. 구독 확인을 위해 '내 구독 정보 모두 비공개'를 꺼야 하며, 구독 여부가 확인되지 않으면 추첨 제외",
    "participation_summary": [
-    "씨리즈 구독 확인 가능 상태와 본 영상 댓글만 인정"
+    "유튜브 구독",
+    "유튜브 댓글"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 100000,
@@ -7425,7 +7462,8 @@
    "official_url": "https://www.instagram.com/p/DgthxP6k1SH/",
    "eligibility_summary": "소상공인 지식배움터에서 강의를 한 번도 수료한 적 없는 회원(수강 이력은 무관). 해당 주차 내 AI 강의 첫 수료와 이벤트폼 제출을 모두 완료해야 주차별 추첨 대상이며, 수료 ID 기준 1회만 참여 가능",
    "participation_summary": [
-    "지식배움터 강의 수료 이력이 없는 회원이 AI 강의를 수료하고 응모폼 제출"
+    "회원가입",
+    "강의 수강"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1310000,
@@ -7507,7 +7545,7 @@
    "official_url": "https://www.instagram.com/p/DhPrpwunyz7/",
    "eligibility_summary": "프로모션 기간(2026-12-23 11:00~12-29) 내 에어부산 홈페이지·모바일을 통해 항공권을 구매하고 경품에 응모한 회원. 부가서비스 번들 할인은 프로모션 참여 노선 발권 회원 대상",
    "participation_summary": [
-    "2026-12-23~12-29 프로모션 노선 예약"
+    "항공권 구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 60000,
@@ -7607,8 +7645,8 @@
    "official_url": "https://company.coway.com/newsroom/press/1068",
    "eligibility_summary": "코웨이닷컴에서 제품군별 추천 제품을 렌탈한 고객(카테고리별 추첨), 제품 2대 이상 패키지 렌탈 고객(렌탈료 10% 할인+에어프라이어 추첨), 설문에 참여해 제품을 추천받은 코웨이닷컴 회원(메가커피 쿠폰 추첨). 월1만원·제품별 할인·타사보상·라이브방송 혜택은 대상 제품·조건별 상이",
    "participation_summary": [
-    "카테고리별 추천 제품 렌탈 고객 대상",
-    "에어프라이어 추첨은 2개 이상 패키지 렌탈 필요"
+    "제품 렌탈 계약",
+    "설문 응답"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 142000,
@@ -7751,8 +7789,8 @@
    "official_url": "https://www.instagram.com/reel/DhNLOdVtyFQ/",
    "eligibility_summary": "KREAM 공식 계정(@kream.co.kr) 팔로워. 2026 KREAM LOG 결과를 인스타그램 스토리(공개 계정)에 공유하는 이용자",
    "participation_summary": [
-    "KREAM LOG 결과 확인 필요",
-    "@kream.co.kr 태그 필수"
+    "인스타그램 팔로우",
+    "인스타그램 댓글·스토리 공유·친구 태그"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -7814,7 +7852,8 @@
    "official_url": "https://www.instagram.com/p/Dg_idHcGIYV/",
    "eligibility_summary": "양사 공식 인스타그램 팔로워 누구나",
    "participation_summary": [
-    "양 계정 팔로우와 친구 태그 필요"
+    "SNS 팔로우",
+    "SNS 댓글·친구 태그"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 250000,
@@ -7878,8 +7917,8 @@
    "official_url": "https://blog.kbsec.com/about/kb%ec%a6%9d%ea%b6%8c-11%ec%9b%94-%ec%9d%b4%eb%b2%a4%ed%8a%b8-%ed%98%9c%ed%83%9d-%eb%a7%88%ea%b0%90/",
    "eligibility_summary": "1987년 1월 1일 이후 출생 국내 거주 개인, Prime센터 위탁계좌 신청 고객",
    "participation_summary": [
-    "미성년자·법인·외국인·재외국민·임의단체 제외",
-    "최상위 구간 월 5억원 이상, 매 영업일 10만원 이상 매수 시 일간 추첨"
+    "주식 매수 10만원 이상",
+    "매일 반복 참여 가능"
    ],
    "prerequisite_tags": [
     "1987년 이후 출생"
@@ -7988,7 +8027,8 @@
    "official_url": "https://www.instagram.com/p/DgWWa0NDxNI/",
    "eligibility_summary": "마이리얼트립 응모자(항공권 구매 시 당첨 확률 상승)",
    "participation_summary": [
-    "댓글 후 DM 링크로 응모, 항공권 구매 시 확률 상승"
+    "인스타그램 팔로우·댓글·친구 태그",
+    "선택: 항공권 구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 5000000,
@@ -8070,7 +8110,8 @@
    "official_url": "https://www.instagram.com/p/DhLqtrjE4Y5/",
    "eligibility_summary": "인스타그램 이용자. 당첨 3명+동반 1인씩 총 6명, 숙박은 2027-01-05~07/01-10~14/01-19~21 중 한 구간 내 2박 이용(항공권·조식·개인경비 제외, 호텔·객실 랜덤 배정)",
    "participation_summary": [
-    "공식 계정 팔로우와 댓글 등 참여 필요"
+    "SNS 팔로우",
+    "SNS 댓글·좋아요"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 400000,
@@ -8125,7 +8166,9 @@
    "official_url": "https://www.instagram.com/p/DhPXjVJEhRi/",
    "eligibility_summary": "외교부 인스타그램(@mofa_kr) 팔로우한 이용자. 네이버 설문 참여 후 게시물에 '참여 완료' 댓글 작성. 중복·부정 참여 시 당첨 취소 가능",
    "participation_summary": [
-    "설문 후 참여 완료 댓글 필요"
+    "인스타그램 팔로우·댓글",
+    "만족도 설문 응답",
+    "작품 제작·제출"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 350000,
@@ -8198,8 +8241,8 @@
    "official_url": "https://www.instagram.com/p/Dgq_ZxjxtlC/",
    "eligibility_summary": "매장 방문 후 3만원 이상 구매 고객. 추첨 2026-12-31 14:00",
    "participation_summary": [
-    "3만원 이상 구매",
-    "천안터미널점 방문 필요"
+    "매장 방문",
+    "3만원 이상 구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 700000,
@@ -8288,8 +8331,7 @@
    "official_url": "https://www.renet-contest.com/summary",
    "eligibility_summary": "대한민국 전 국민, 영상은 개인 또는 대표자 포함 4인 이하 팀. 공단 현 재직자 제외, 생성형 AI 창작물 제외",
    "participation_summary": [
-    "MP4/AVI/MOV, 1920x1080 이상, 어구·부표 보증금제 주제",
-    "공식 홈페이지에서 접수"
+    "1분 내외 창작 영상 제작·제출"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 3000000,
@@ -8378,9 +8420,7 @@
    "official_url": "https://landkibe.or.kr",
    "eligibility_summary": "조경·건축·도시계획·산림·디자인 등 관련 분야 대학생 및 대학원생(국내 대학 재학 외국인 유학생 가능), 개인 또는 5명 이하 팀(팀 대표자 명기), 2개 이상 작품 중복 참여 불가",
    "participation_summary": [
-    "출품서, 작품설명서, 패널 파일을 ZIP으로 이메일 제출",
-    "대학생·대학원생 자격 증빙 필요",
-    "출품서에 인적사항 기재"
+    "디자인 패널·작품설명서 제작·제출"
    ],
    "prerequisite_tags": [
     "관련 분야 대학생·대학원생"
@@ -8469,8 +8509,9 @@
    "official_url": "https://scenedramas.com/competition",
    "eligibility_summary": "필요한 권리를 확보한 개인 또는 팀. AI·실사 모두 가능, 5화 이상·회당 본편 80초 이상 등록 후 신청",
    "participation_summary": [
-    "제작자 스튜디오에 작품 정보·표지 등록 후 공모전 별도 신청",
-    "회당 실제 재생시간 80초 이상"
+    "SCENE 회원가입",
+    "작품 제작·제출",
+    "SNS 공개 게시"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 3000000,
@@ -8604,8 +8645,8 @@
    "official_url": "https://www.musinsa.com/content/1580555472260433719",
    "eligibility_summary": "무신사 회원. 기간 내 참여 매장에서 무신사 체크인 1회 이상 후 응모 완료, ID당 1회",
    "participation_summary": [
-    "참여 매장 방문 필수. 구매는 필요 없는 것으로 홍보 게시물에서 확인",
-    "회원 ID당 1회만 응모 가능"
+    "매장 방문해 체크인 1회",
+    "구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1092000,
@@ -8703,8 +8744,7 @@
    "official_url": "https://www.instagram.com/p/DgpThtAkaBk/",
    "eligibility_summary": "AWW 앱 회원 로그인 후 기간(2026-12-01~12-31 23:59 결제 완료분) 내 구매 시 ID당 누적 주문금액(배송비 제외) 10만원당 자동 응모 1회. 비회원 구매 제외",
    "participation_summary": [
-    "로그인 상태에서 구매해야 응모 적립",
-    "구매액에 비례해 자동 응모 횟수 적립"
+    "누적 10만원 구매마다 응모 1회"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 2000,
@@ -8820,8 +8860,8 @@
    "official_url": "https://trip.ticketbay.co.kr/event/launch",
    "eligibility_summary": "본인 인증과 판매자(페널티) 카드 확인을 마친 만 14세 이상 티켓베이 회원. 양도 가능한 여행 상품을 등록해 검수 통과(숙박) 또는 등록 즉시 판매 시작(숙박 외)한 판매자. 판매 제한 회원 제외, 미성년자는 법정대리인 동의 등 요건 필요",
    "participation_summary": [
-    "만 14세 이상, 페널티 카드 등록 필요",
-    "직접 보유하고 양도할 수 있는 숙박·이용권 등 등록 필요. 판매 중지·삭제 상품은 추첨 제외"
+    "티켓베이 회원가입",
+    "판매 등록"
    ],
    "prerequisite_tags": [
     "만 14세 이상",
@@ -8922,7 +8962,8 @@
    "official_url": "https://www.instagram.com/p/DgtafvLySZm/",
    "eligibility_summary": "제한 공시 없음. 기존 SNS 친구도 참여 가능",
    "participation_summary": [
-    "총 103명 추첨, 기존 SNS 친구도 참여 가능"
+    "카카오채널 친구 추가",
+    "설문 응답"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 100000,
@@ -8995,7 +9036,10 @@
    "official_url": "https://blog.flasier.com/entry/%ED%94%8C%EB%9E%98%EC%A7%80%EC%96%B4-%EC%96%B4%EC%9B%8C%EC%A6%88-%ED%8C%8B%ED%8B%B0-%ED%86%B0%EB%B9%88%EB%B0%B1-%EC%8A%A4%ED%88%B4-%EC%A6%9D%EC%A0%95-%EB%AC%B4%EB%A3%8C-%EB%B0%B0%EC%86%A1-%ED%8B%B0%EC%BC%93",
    "eligibility_summary": "투표 경품은 베스트 리뷰·베스트 프렌즈 두 부문 모두 투표한 참여자 대상(인스타그램·공식몰 각 1회, 총 2회 투표 가능). 구매 혜택은 공식몰 구매자, 무료배송은 공식몰 회원·어워즈 대상 상품 한정.",
    "participation_summary": [
-    "베스트 리뷰·베스트 프렌즈 모두 투표 필요"
+    "인스타그램 댓글",
+    "리뷰 작성",
+    "투표 참여",
+    "상품 구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 200000,
@@ -9113,9 +9157,7 @@
    "official_url": "https://m.kbanknow.com/banking/k/jNxz4xQ",
    "eligibility_summary": "만 14세 이상 누구나. 내 링크로 친구가 선물 수령 성공한 배달 성공 1회 이상 6·7등, 5회 이상 4·5등, 10회 이상 1~3등 추첨 대상(상위부터 추첨·중복 불가). 미성년자는 6등 이하(5만원 이하)만 당첨 가능, 5만원 초과 경품 제세공과금 22% 당첨자 부담",
    "participation_summary": [
-    "내 공유 링크로 서로 다른 친구가 선물 수령 성공",
-    "미성년자는 5만원 이하 경품만 당첨 가능",
-    "선물 수령 및 경품 지급 조건은 앱 안내 확인"
+    "친구 선물 배달 성공 횟수별 등급 (최대 10회)"
    ],
    "prerequisite_tags": [
     "만 14세 이상"
@@ -9249,7 +9291,8 @@
    "official_url": "https://www.60chicken.co.kr/bbs/board.php?bo_table=event02&wr_id=244",
    "eligibility_summary": "60계치킨 주문 후 리뷰 작성 고객",
    "participation_summary": [
-    "주문 후 리뷰 작성 필요"
+    "주문",
+    "리뷰 작성"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 500000,
@@ -9304,7 +9347,8 @@
    "official_url": "https://www.catchtable.net/shop/ackitchen/news",
    "eligibility_summary": "AC Kitchen 점심·저녁 식사 결제 고객. 결제 고객당 스크래치 카드 1장, 경품권 유효기간 2027-01-31까지",
    "participation_summary": [
-    "결제 고객당 1장"
+    "결제",
+    "스크래치 카드 긁기"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 0,
@@ -9395,8 +9439,8 @@
    "official_url": "https://bmwexperience.bmw.co.kr/ko/campaign/07ff0cd1-7ed5-48de-ba1f-73286b19f88d",
    "eligibility_summary": "BMW Premium Selection 구매 희망 고객, 만 14세 이상. 당첨 후 3개월 이내 차량 구매 시 숙박권 증정",
    "participation_summary": [
-    "구매 예정 고객 당첨자는 3개월 내 구매 시 경품 지급",
-    "이름·성별·생년월일·통신사·휴대폰·딜러 등 제공"
+    "차량 계약·출고",
+    "구매"
    ],
    "prerequisite_tags": [
     "만 14세 이상"
@@ -9515,7 +9559,8 @@
    "official_url": "https://www.instagram.com/p/DhCwLnZh12F/",
    "eligibility_summary": "GS25에서 Google Play 기프트카드 구매 후 GS ALL 포인트 적립 고객",
    "participation_summary": [
-    "GS25 매장 구매 및 포인트 적립 또는 POR 번호 입력"
+    "기프트카드 구매 후 포인트 적립",
+    "즉석 뽑기"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 200000,
@@ -9597,10 +9642,7 @@
    "official_url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a&eventNum=1002774",
    "eligibility_summary": "KB국민 개인 체크카드 고객. 응모와 PUSH·마케팅·메시지 동의 필수. 혜택1(목표 달성 추첨)과 혜택2(추가 이용금액 상위 10등) 중복 참여 가능",
    "participation_summary": [
-    "개인 체크카드 고객 대상",
-    "응모와 PUSH·마케팅·메시지 동의 모두 필요",
-    "30만원 이상 이용하고 목표금액(11월 이용금액의 120%, 최소 30만원) 달성 시 100명 추첨 대상",
-    "행사기간 이용금액에서 기준금액을 뺀 추가 이용금액 상위 10등에게 지급. 상품권·세금·보험료 등 제외 항목 있음"
+    "카드 결제 30만원 이상"
    ],
    "prerequisite_tags": [
     "KB국민 개인 체크카드 보유"
@@ -9705,9 +9747,9 @@
    "official_url": "https://blog.kbsec.com/about/kb%ec%a6%9d%ea%b6%8c-12%ec%9b%94-%ec%9d%b4%eb%b2%a4%ed%8a%b8-%ec%b4%9d%ec%a0%95%eb%a6%ac/",
    "eligibility_summary": "KB증권 개인 연금저축 고객, 이벤트 신청 필수",
    "participation_summary": [
-    "인정 순입금 5억원 이상 시 상품권 150만원",
-    "연 1회, 이전액 2.5억원이면 인정액 5억원",
-    "2027-01-01~2027-01-31 출금·펀드 매도 시 제외"
+    "연금저축 순입금",
+    "주식 매수 300만원 이상",
+    "잔고 유지"
    ],
    "prerequisite_tags": [
     "KB증권 연금저축 계좌 보유"
@@ -9922,8 +9964,8 @@
    "official_url": "https://event.kt.com/html/event/ongoing_event_view.html?pcEvtNo=14022",
    "eligibility_summary": "2006~2008년생 KT 고객. 혜택별로 멤버십 신청, 단말 개통 후 응모, 갤럭시 개통, 다이렉트샵 특정 모델 구매 등 조건 상이",
    "participation_summary": [
-    "2006~2008년생만 참여 가능",
-    "기간 중 KT 휴대폰 개통 필요"
+    "단말 개통",
+    "구매"
    ],
    "prerequisite_tags": [
     "2006~2008년생",
@@ -10033,7 +10075,8 @@
    "official_url": "https://shop.kt.com/display/olhsPlan.do?plnDispNo=2468",
    "eligibility_summary": "KT 다이렉트샵에서 갤럭시 전 단말 주문·개통 고객(자동 응모)",
    "participation_summary": [
-    "KT 다이렉트샵 갤럭시 단말 주문·개통 필요"
+    "주문",
+    "휴대폰 개통"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 200000,
@@ -10133,8 +10176,8 @@
    "official_url": "https://www.lge.co.kr/benefits/card-discount",
    "eligibility_summary": "LGE.COM 신한카드로 LGE.COM에서 50만원 이상 제품 구매·결제하고 플러스 서비스를 신청한 고객(100만원 서비스는 결제 100만원 이상). 1인 1회 신청, 기이용자는 만기·해지 후 재가입 가능. 캐시백 지급 전 대상카드 정상 보유 필요",
    "participation_summary": [
-    "대상 카드 보유 및 정상 유지, 연회비 25,000~28,000원",
-    "50만원 이상 결제 시 10%, 100만원 캐시백 도달에는 1,000만원 결제 필요"
+    "카드 발급 또는 기존 카드 사용",
+    "50만원 이상 제품 구매"
    ],
    "prerequisite_tags": [
     "LGE.COM 신한카드 보유"
@@ -10234,9 +10277,8 @@
    "official_url": "https://m.lguplus.com/static/mb-static/app/promotion.html?fallback=link&url=/benefit-event/ongoing/82613",
    "eligibility_summary": "법정 생년월일 2006-01-01~2008-12-31인 U+ 고객 중 응모 시점 갤럭시 Z 폴더블8/S26 시리즈 사용 중(자급제 제외)",
    "participation_summary": [
-    "대상 단말 사용 중이어야 함",
-    "본인 명의 공개 SNS에 필수 해시태그와 함께 버킷리스트 결과물 업로드 후 URL 제출",
-    "Galaxy·Gemini 활용 이미지/영상/오디오 등 제작물"
+    "영상 제작·제출",
+    "SNS 공개 게시"
    ],
    "prerequisite_tags": [
     "2006~2008년생",
@@ -10363,8 +10405,9 @@
    "official_url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE01063003",
    "eligibility_summary": "LGE.COM 가전 구독 고객(첫 구독 포인트는 LGE.COM 첫 구독 고객, 다품목 포인트는 기존 구독 고객 포함; LG전자 멤버십/통합회원, 복지몰 주문 제외)",
    "participation_summary": [
-    "LGE.COM 첫 가전 구독 고객 대상",
-    "LG전자 멤버십 회원에게 포인트 지급"
+    "구독 계약",
+    "상품 가입",
+    "주문"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1374000,
@@ -10480,8 +10523,7 @@
    "official_url": "https://www.instagram.com/p/Dgepp0zIHfM/",
    "eligibility_summary": "프로필 링크 이벤트 페이지에서 퀴즈 정답과 필수 정보를 제출한 참여자",
    "participation_summary": [
-    "광고 영상 속 특정 장면의 시점을 맞혀야 응모",
-    "응모 시 개인정보 제출 필요"
+    "광고 영상 장면 시점 맞히기 퀴즈"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 3290000,
@@ -10570,8 +10612,9 @@
    "official_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid08Pf652SruniAAYZ9VWgKNNppQ1nBL6VUz4HZPq7bh9t9xxyMwzzPDeP92WfhrE5hl&id=100091496584640",
    "eligibility_summary": "나무증권 비대면 브랜드 고객. 이벤트 신청 및 마케팅 수신동의(SMS·PUSH) 필수. 순입금 인정: 신규 입금·타사 개인연금 이전·중계형 ISA 만기자금 연금납입 포함, 퇴직금 제외. 타사 개인연금 1,000만원 이상 이전 시 이전액 2배를 순입금으로 인정",
    "participation_summary": [
-    "인정 순입금액 구간별 최대 50만원",
-    "2027년 1월 1일~2월 28일 출금·출고 시 인정금액 차감"
+    "순입금",
+    "선택: 주식 이전 1,000만원 이상",
+    "일정 기간 잔고 유지"
    ],
    "prerequisite_tags": [
     "타사 국내주식 보유",
@@ -10662,10 +10705,7 @@
    "announcement_note": "",
    "official_url": "https://blog.naver.com/hanwhaasset/224506757929",
    "eligibility_summary": "증권사 무관, 계좌 유형(개인연금·퇴직연금·일반)에 맞는 대상 PLUS ETF를 자유롭게 조합해 10주 이상 보유(여러 계좌 수량 합산 가능, 계좌 유형과 맞지 않는 상품은 수량 제외), 보유내역 캡처 제출, 1인 1회",
-   "participation_summary": [
-    "계좌별 대상 상품 10주 이상 보유 인증, 계좌번호·상품명·수량 포함 캡처 제출",
-    "계좌명·계좌번호 포함 캡처를 이벤트 폼에 제출"
-   ],
+   "participation_summary": [],
    "prerequisite_tags": [
     "PLUS 월배당 ETF 10주 이상 보유"
    ],
@@ -10755,8 +10795,8 @@
    "official_url": "https://www.s-oil.com/relation/NewsView.aspx?BoardDataIndex=15630",
    "eligibility_summary": "전국 S-OIL 주유소·충전소 이용 보너스카드 회원. 퀴즈 참여 시 매일 선착순 4,000명(총 20만명)에게 모바일 주유쿠폰 5,000원권 증정(퀴즈는 1인 1회). 추가 경품 추첨은 기간 중 누적 10만원 이상 주유하고 보너스카드를 적립한 고객이 MY S-OIL 앱에서 누적 주유금액에 따라 응모",
    "participation_summary": [
-    "전국 S-OIL 주유소 및 충전소를 이용하는 보너스카드 회원 대상",
-    "이벤트 기간 중 누적 10만원 이상 주유하고 보너스카드 적립 시 추가 경품 응모 기회 제공. 누적 주유금액에 따라 응모 가능 경품이 달라질 수 있음"
+    "퀴즈 정답 제출",
+    "주유"
    ],
    "prerequisite_tags": [
     "자동차 보유"
@@ -10865,8 +10905,9 @@
    "official_url": "https://skt-event.co.kr/galaxytmas1/",
    "eligibility_summary": "갤럭시 S26·Z 폴더블8 시리즈 구매 고객 또는 신규 단골 등록 고객(둘 다 해당 시 당첨 확률 상승). 참여 대상이 아닌 경우 경품 지급 제외",
    "participation_summary": [
-    "T월드 갤럭시 S26·Z 폴더블8 구매, 또는 신규 단골 등록 중 하나",
-    "미션 힌트 확인을 위해 매장 T크루 문의 안내 등 매장 방문 연계"
+    "대상 단말 구매 또는 단골 등록",
+    "럭키드로우 뽑기",
+    "매장 방문"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 10000,
@@ -10964,8 +11005,7 @@
    "official_url": "https://www.daangn.com/kr/business-post/%EA%B0%A4%EB%9F%AD%EC%8B%9C-%EB%B6%816-%ED%94%84%EB%A1%9C-%EA%B2%BD%ED%92%88-%EB%8F%84%EC%A0%84-kzmo61t7cq1k/",
    "eligibility_summary": "SKT 세종애플점(세종특별자치시 한누리대로 253, 에스빌딩 1층) 방문 고객. 단골등록 후 갤럭시 AI 체험 시 응모 가능. 혜택별 참여 조건 및 지급 기준은 매장 확인 필요.",
    "participation_summary": [
-    "세종특별자치시 한누리대로 253, 에스빌딩 1층 SKT 세종애플점 방문이 필요해 지역 제한 성격이 강함",
-    "단골등록 후 갤럭시 AI를 직접 체험하고 응모. 혜택별 참여 조건 및 지급 기준은 매장에서 확인하라고 공지됨"
+    "매장 방문해 갤럭시 AI 체험"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 2000000,
@@ -11072,7 +11112,7 @@
    "official_url": "https://www.bworld.co.kr/benefit/event/bworld-renewal-entry",
    "eligibility_summary": "가입 여부 무관 누구나. B world AI 검색창에 'B월드 리뉴얼 궁금해' 검색 후 답변 속 링크로 응모",
    "participation_summary": [
-    "답변 속 응모 링크에서 이름·연락처 입력 및 동의"
+    "'B월드 리뉴얼 궁금해' 검색해 응모"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 2190000,
@@ -11163,8 +11203,8 @@
    "official_url": "https://www.skstoa.com/plan/planshop/detail/2026083311",
    "eligibility_summary": "메가진 행사 상품을 모바일로 구매한 SK스토아 회원(일부 상품·할인·제휴 경유 제외)",
    "participation_summary": [
-    "일부 상품 제외, 비회원·취소·반품·미입금·제휴 경유 제외",
-    "100만원 적립금은 제세공과금 22% 현금 입금 확인 후 지급"
+    "상품 구매",
+    "자산 입금"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -11226,8 +11266,7 @@
    "official_url": "https://www.ilovegohyang.go.kr/featured/eventDetail.html?pages=6219",
    "eligibility_summary": "부산 밖 주소 거주자가 부산시청에 1회 10만원 이상 기부(구청 기부 제외)",
    "participation_summary": [
-    "본인 주민등록 주소지 외 지자체에 1회 10만원 이상 기부",
-    "주민등록 주소지 광역·기초 지자체에는 기부 불가"
+    "10만원 이상 기부"
    ],
    "prerequisite_tags": [
     "부산 외 주소 거주"
@@ -11309,7 +11348,8 @@
    "official_url": "https://tvn.cjenm.com/ko/20tvN-Joy-Check-in/",
    "eligibility_summary": "12월 중 tvN 본방송 또는 TVING으로 tvN 프로그램을 시청하고 인스타그램 스토리·피드에 시청 인증을 게시한 참여자",
    "participation_summary": [
-    "필수 해시태그 #20tvN즐거움체크인 #즐거움시청체크인 #즐거움엔20tvN 사용"
+    "인스타그램 공개 게시",
+    "인스타그램 스토리 공유·친구 태그"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 0,
@@ -11391,7 +11431,8 @@
    "official_url": "https://www.instagram.com/p/DgbyrUGH_-d/",
    "eligibility_summary": "인스타그램 팔로우·댓글 참여자",
    "participation_summary": [
-    "팔로우·좋아요·태그 댓글"
+    "인스타그램 팔로우·댓글·좋아요·친구 태그",
+    "선택: 인스타그램 스토리 공유"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 100000,
@@ -11446,8 +11487,8 @@
    "official_url": "https://digital.securities.miraeasset.com/personal-pension/",
    "eligibility_summary": "개인연금 계좌 보유 개인고객(법인·당사 임직원 제외). 이벤트 신청 및 개인정보 수집·이용 동의 필수, 분기별 신청 가능하며 신청한 분기와 같은 분기에 입금 완료 필요. 지급 시까지 계좌 정상·조건 유지",
    "participation_summary": [
-    "순입금액 1.5배 인정 기준 3억원 이상 구간에서 100만원, 실제 이전 약 2억원 이상 필요",
-    "사은품 지급 시까지 계좌 정상 및 조건 유지, 출금 시 차감"
+    "자산 입금 또는 이전",
+    "일정 기간 잔고 유지"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -11581,8 +11622,8 @@
    "official_url": "https://www.shinhancard.com/pconts/html/benefit/event/2014671_2239.html",
    "eligibility_summary": "기본·여행상품권 추첨: 신한 SOL페이 '고향사랑기부'를 통해 10만원 이상 기부한 고객(쇼핑혜택 서비스 가입·약관동의 필수, 타 경로 기부 제외). 공유 이벤트 추가 룰렛 티켓: 기부 여부 무관, 2026.10.22~12.27 내 블로그·SNS·카페 공유 후 응모 완료한 고객",
    "participation_summary": [
-    "신한 SOL페이 경유 10만원 이상 기부, 쇼핑혜택 서비스 가입 필수",
-    "약관동의 필수, 타 경로 기부 제외"
+    "10만원 이상 기부",
+    "룰렛 돌리기"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -11707,8 +11748,7 @@
    "official_url": "https://www.instagram.com/p/DgXrTCHFC1t/",
    "eligibility_summary": "2026년 12월 공영홈쇼핑 구매 고객. 1회 이상 5천원·2회 이상 5만원·3회 이상 100만원 적립금 추첨, 중복 당첨 가능",
    "participation_summary": [
-    "100만원 적립금 추첨 대상은 3회 이상 구매 고객, 중복 당첨 가능",
-    "적립금은 2027-01-18 이후 지급, 유효기간 30일"
+    "3회 이상 상품 구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -11788,8 +11828,8 @@
    "official_url": "https://www.threads.com/@kuksosu/post/DgY5IybAbLF",
    "eligibility_summary": "기간 내 극소수 제품 구매 후 리뷰를 작성한 고객. 중복 응모 가능",
    "participation_summary": [
-    "구매 최소금액 미공시",
-    "구매 후 리뷰 작성 필요, 중복 응모 가능"
+    "제품 구매",
+    "리뷰 작성"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 3290000,
@@ -11878,7 +11918,8 @@
    "official_url": "https://www.instagram.com/p/DgY44ufkeqK/",
    "eligibility_summary": "극소수 제품 구매 후 리뷰 작성자",
    "participation_summary": [
-    "구매 리뷰 작성자 대상, 중복 응모 가능 안내"
+    "제품 구매",
+    "리뷰 작성"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 3290000,
@@ -11960,8 +12001,7 @@
    "official_url": "https://event.kia.com/kr/ko/kkrsp/purchase/2026/11/20261127-02-GP0065/pre?utm_medium=offline_banner&utm_campaign=consultation&utm_source=offline_banner&utm_content=VSE001",
    "eligibility_summary": "직전 3개월 이벤트 참여 이력이 없는 고객, 마케팅 수신 동의, 스토어명·직원 사번 입력 필요(기아 그룹·대리점 소속원 제외)",
    "participation_summary": [
-    "기아 스토어 방문 응모",
-    "직전 3개월 참여 이력 있으면 불가"
+    "기아 스토어 방문"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1500000,
@@ -12068,7 +12108,8 @@
    "official_url": "https://www.instagram.com/p/DhKwJiAmcFv/",
    "eligibility_summary": "매장에서 3만원 이상 식사 고객",
    "participation_summary": [
-    "3만원 이상 식사 시 응모권"
+    "3만원 이상 매장 식사",
+    "매장 방문"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 300000,
@@ -12159,8 +12200,8 @@
    "official_url": "https://www.instagram.com/p/Dg63yzjnxaE/",
    "eligibility_summary": "남스짐 당수점 회원 및 지인소개 대상자. 12월 한정 혜택(정확한 마감일·발표일 공식 캡션에 없음), 두 혜택 중복 적용 여부와 회원권 금액은 DM·전화 문의",
    "participation_summary": [
-    "지인이 등록해야 응모권 지급",
-    "수원 당수점 등록 조건"
+    "헬스장 회원권 등록 또는 친구 초대",
+    "친구 초대"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -12258,8 +12299,7 @@
    "official_url": "https://campaign2.naver.com/npay/luckyball/",
    "eligibility_summary": "네이버페이 내국인 회원. 이벤트 알림 수신 동의 시 매일 낮 12시 기본 럭키볼 1개 지급, Npay 앱에서 당첨 확인. 외국인 회원 제외로 안내됨",
    "participation_summary": [
-    "외국인 회원 제외 안내",
-    "동의 시 매일 기본 럭키볼 1개 지급"
+    "매일 럭키볼 뽑기"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -12339,8 +12379,8 @@
    "official_url": "https://www.instagram.com/p/DgfA4efOMpd/",
    "eligibility_summary": "안경 3만원 이상 구매 고객 누구나(100% 경품 추첨)",
    "participation_summary": [
-    "안경 구매 고객 대상",
-    "김해삼계점 방문 필요"
+    "매장 방문",
+    "3만원 이상 구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 550000,
@@ -12456,8 +12496,8 @@
    "official_url": "https://www.instagram.com/p/DgghxmOH7Rg/",
    "eligibility_summary": "대구신세계 공식 인스타그램(@daegu_shinsegae) 팔로우 후 친구 태그와 개점 10주년 축하 댓글을 남긴 참여자. 1·2등 경품은 대구신세계 현장 방문 수령만 가능(택배 불가), 1등 제세공과금 22% 당첨자 부담",
    "participation_summary": [
-    "공식 계정 팔로우, 친구 태그, 축하 댓글 필요",
-    "상위 경품은 매장 수령 안내가 있음"
+    "인스타그램 팔로우",
+    "인스타그램 댓글·친구 태그"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -12537,8 +12577,8 @@
    "official_url": "https://www.koreanair.com/contents/promotion/list/2026/hij2026?utm_source=mt&utm_medium=da&utm_campaign=dqd_261027_hij2026&utm_content=ko&utm_id=120249159723450278&utm_term=120249159723460278",
    "eligibility_summary": "대한항공 홈페이지·모바일에서 인천-히로시마 항공권을 구매하고 응모한 SKYPASS 회원",
    "participation_summary": [
-    "구매·응모 기간 2026-10-27~12-31, 출발 2026-12-23~2027-03-31",
-    "회원 가입 필요"
+    "SKYPASS 회원가입",
+    "항공권 구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 450000,
@@ -12609,10 +12649,7 @@
    "official_url": "https://www.hyundaicard.com/cpb/ev/CPBEV0101_06.hc?bnftWebEvntCd=R41053&searchWord=",
    "eligibility_summary": "대한항공카드 060·120·300·the First Edition2 기소지 회원 중 2026-06-01~11-30 모든 대한항공카드 결제 이력이 없고 응모한 회원. 결제 기간(2026-12-01~2027-01-31) 내 누적 40만원 이상 이용 필요",
    "participation_summary": [
-    "대한항공카드 060·120·300·the First Edition2 중 1종 기소지, 가족 회원 제외",
-    "2026-06-01~11-30 모든 대한항공카드 결제 이력 없음",
-    "결제 기간 2026-12-01~2027-01-31 내 대상 카드 누적 이용금액 40만원 이상",
-    "항공권 발권 시 유류할증료·세금·제세공과금 22% 당첨자 부담, 명의변경·연장·교환·환불 불가"
+    "대한항공카드 결제 40만원 이상"
    ],
    "prerequisite_tags": [
     "대한항공카드 기소지",
@@ -12718,8 +12755,8 @@
    "official_url": "https://www.daangn.com/kr/business-post/%EB%91%90%EB%A3%A8%EB%AF%B8%EC%97%90-%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4%EC%9D%98-%EC%9E%91%EC%9D%80-%ED%96%89%EC%9A%B4%EC%9D%B4-%EC%B0%BE%EC%95%98%EC%98%B5%EB%8B%88%EB%8B%A4-8nouk24ir9iw/",
    "eligibility_summary": "3만원 이상 구매 고객(팀당 1회), 12월 평일(이브·성탄·주말 제외)",
    "participation_summary": [
-    "3만원 이상, 팀당 1회",
-    "12월 평일, 크리스마스 이브·당일·주말 제외"
+    "3만원 이상 구매",
+    "현장 뽑기판 참여"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 100000,
@@ -12817,7 +12854,8 @@
    "official_url": "https://www.qooqoo.co.kr/bbs/board.php?bo_table=promotion&wr_id=150",
    "eligibility_summary": "쿠우쿠우 매장 방문 고객",
    "participation_summary": [
-    "매장 내 QR 참여"
+    "메시지 작성",
+    "매장 방문"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 200000,
@@ -12917,8 +12955,9 @@
    "official_url": "https://place.cashnote.kr/influence/campaigns/11919",
    "eligibility_summary": "캐시노트 플레이스 회원, 1인 1회 신청. 당첨 시 캐시드로우 경험 블로그 후기 작성 필수(미작성 시 위약금 가능)",
    "participation_summary": [
-    "응모 기간 내 체험단 신청 시 응모 완료",
-    "본문 1,000자, 이미지 15장, 동영상 1개 등 후기 미션, 미작성 시 위약금 가능"
+    "체험단 신청 응모",
+    "선택: 친구에게 공유해 당첨 확률 높이기",
+    "당첨 시 블로그 후기 작성 (본문 1,000자·이미지 15장·동영상 1개)"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -12980,7 +13019,7 @@
    "official_url": "https://www.instagram.com/p/DghFFE8ARV7/",
    "eligibility_summary": "롯데잇츠 배달·매장식사·포장으로 무신사 무진장 버거 세트를 구매한 고객. 행운권 조회는 주문 1건당 1회, 1개 ID당 1일 최대 10회",
    "participation_summary": [
-    "무신사 무진장 버거 세트 구매"
+    "매장 식사"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 0,
@@ -13035,8 +13074,8 @@
    "official_url": "https://www.instagram.com/reel/Dgo1_75tCpF/",
    "eligibility_summary": "행사 기간 내 롯데면세점 시내점(기사 기준 명동본점·월드타워점·부산점·제주점)에서 $300 이상 구매하고 상품 인도까지 완료한 내국인 고객(기사 기준). 제세공과금·유류할증료 당첨자 부담, 항공권 탑승은 2027-03-14까지 완료",
    "participation_summary": [
-    "명동본점·월드타워점·부산점·제주점, 내국인 고객 대상",
-    "면세 구매와 출국 요건은 매장 안내 확인 필요"
+    "300달러 이상 상품 구매",
+    "매장 방문"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1196718,
@@ -13116,7 +13155,7 @@
    "official_url": "https://kor.lottedfs.com/kr/event/eventDetail?evtDispNo=1056884",
    "eligibility_summary": "2026년 롯데인터넷면세점에서 1달러 이상 구매하고 2026-12-31까지 인도 완료한 고객",
    "participation_summary": [
-    "2026년 1달러 이상 구매 후 12월 31일까지 인도 완료"
+    "1달러 이상 상품 구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 350000,
@@ -13171,7 +13210,8 @@
    "official_url": "https://www.instagram.com/reel/DgzO9JLSspC/",
    "eligibility_summary": "닌텐도 스위치2 본체 구매자. 하이마트몰 이벤트 화면에서 주문번호로 응모. 총 25명 추첨, 발표 2027-01-13",
    "participation_summary": [
-    "본체 구매자 대상"
+    "선택: SNS 댓글",
+    "구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 550000,
@@ -13271,7 +13311,8 @@
    "official_url": "https://kor.renault.co.kr/discover-renault/event.jsp?t_seq=9488",
    "eligibility_summary": "행사 기간(2026-11-16~12-31) 공식 서비스 네트워크에서 유상 수리 후 마케팅 정보 활용에 동의한 고객(추첨). 무상 점검은 2021-12-31 이전 출고 차량 소유자",
    "participation_summary": [
-    "유상 수리 고객 대상 추첨"
+    "오프라인 방문",
+    "차량 정비·수리"
    ],
    "prerequisite_tags": [
     "자동차 보유"
@@ -13391,7 +13432,9 @@
    "official_url": "https://kor.renault.co.kr/discover-renault/event.jsp?t_seq=9529",
    "eligibility_summary": "그랑 콜레오스 시승 신청·완료 또는 구매 고객(단계별 추첨)",
    "participation_summary": [
-    "전시장 시승 신청·완료 필요"
+    "전시장 방문·시승",
+    "차량 계약·출고",
+    "구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 400000,
@@ -13464,7 +13507,8 @@
    "official_url": "https://kor.renault.co.kr/discover-renault/event.jsp?t_seq=9530",
    "eligibility_summary": "필랑트 시승 신청·완료 또는 구매 고객(단계별 추첨)",
    "participation_summary": [
-    "전시장 시승 신청·완료 필요"
+    "전시장 방문·시승",
+    "구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 700000,
@@ -13537,7 +13581,7 @@
    "official_url": "https://mariababy.com/post/10587",
    "eligibility_summary": "2026년 한 해 동안 마리아병원을 이용한 고객",
    "participation_summary": [
-    "마리아병원 이용 고객 대상"
+    "만족도 설문 응답"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 100000,
@@ -13592,8 +13636,9 @@
    "official_url": "https://www.bydauto.kr/brand/news-view/209",
    "eligibility_summary": "전국 38개 BYD 전시장 방문 및 시승 경험을 필수 해시태그와 함께 SNS에 공유한 고객(추첨); 방문 선착순·시승 완료 선착순 혜택 별도",
    "participation_summary": [
-    "방문 또는 시승 후기 SNS 공유",
-    "지점별 해시태그 확인 필요"
+    "BYD 전시장 방문",
+    "리뷰 작성",
+    "SNS 공개 게시"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -13700,8 +13745,8 @@
    "official_url": "https://www.daangn.com/kr/business-post/u2r2gx3b7dht/",
    "eligibility_summary": "저녁 식사 중 소주·맥주 주문 고객(병당 1회), 성인",
    "participation_summary": [
-    "저녁 소주·맥주 1병당 1회, 점심 제외",
-    "주류 주문 조건상 성인"
+    "소주·맥주 병당 응모",
+    "현장 캡슐 뽑기"
    ],
    "prerequisite_tags": [
     "만 19세 이상"
@@ -13810,7 +13855,8 @@
    "official_url": "https://www.instagram.com/p/DgetSBSH81p/",
    "eligibility_summary": "12월 한 달 동안 미스찌 공식 홈페이지 가입자 중 1건 이상 주문한 고객 자동 응모, 홈페이지 아이디 기준 랜덤 추첨(총 100명)",
    "participation_summary": [
-    "최소 구매금액 미공시"
+    "회원가입",
+    "주문"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 2500000,
@@ -13955,7 +14001,8 @@
    "official_url": "https://www.instagram.com/p/Db4Y0a3hVe-/",
    "eligibility_summary": "위례 밀리토피아호텔 웨딩·호텔 인스타그램 팔로우 후 이벤트 게시물에 팔로우 완료 댓글을 남긴 참여자. 당첨자는 2027-01-04 개별 DM 안내",
    "participation_summary": [
-    "공식 계정 팔로우와 댓글 등 참여 필요"
+    "인스타그램 팔로우",
+    "인스타그램 댓글"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 130000,
@@ -14019,8 +14066,8 @@
    "official_url": "https://www.instagram.com/p/DgfPnGyPi32/",
    "eligibility_summary": "버터샵 공식 인스타그램 팔로워, 13만 팔로워 달성 시 추첨",
    "participation_summary": [
-    "팔로워 목표 달성 조건부 추첨",
-    "스토리 공유·친구 태그는 확률 상승 요소"
+    "SNS 팔로우·댓글·좋아요",
+    "선택: SNS 스토리 공유·친구 태그"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 100000,
@@ -14100,8 +14147,9 @@
    "official_url": "https://www.belkorea-event.co.kr/",
    "eligibility_summary": "끼리·래핑카우 제품 구매 인증, 레시피 따라하기, 연말 파티 자랑 중 하나로 참여 가능. 인스타그램 응모는 전체공개 계정만 인정",
    "participation_summary": [
-    "구매 인증(품목 제한 없음), 레시피 따라하기, 연말 파티 자랑 중 하나만 골라도 참여 가능",
-    "전체공개 계정 게시물만 인정되며 필수 해시태그 누락 시 응모 불인정. 네이버폼·문자 응모는 사진만 가능"
+    "제품 구매",
+    "인스타그램 공개 게시",
+    "사진·이미지 제작·제출"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1214400,
@@ -14199,7 +14247,7 @@
    "official_url": "https://www.instagram.com/p/DghzXvZMpTu/",
    "eligibility_summary": "매장 식사 후 응모권 작성 고객",
    "participation_summary": [
-    "응모권 작성"
+    "매장 식사"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 800000,
@@ -14281,7 +14329,7 @@
    "official_url": "https://www.instagram.com/p/DghBGCnEWNN/",
    "eligibility_summary": "만 14세 이상. 뷰익 코리아 홈페이지 이벤트 페이지에서 엘렉트라 E7 견적 상담 신청을 완료하면 자동 응모, 1인 1회 당첨",
    "participation_summary": [
-    "차량 구매 없이 견적 상담 신청 완료만으로 자동 응모. 5만원 초과 경품 제세공과금 관련 조건 있음"
+    "견적 상담"
    ],
    "prerequisite_tags": [
     "만 14세 이상"
@@ -14374,8 +14422,7 @@
    "official_url": "https://www.bridgestone-korea.co.kr/content/dam/bridgestone/consumer/bst/apac/kr/newsrelease/2026/Press%20release_%EB%B8%8C%EB%A6%AC%EC%A7%80%EC%8A%A4%ED%86%A4%20%ED%8A%B8%EB%9F%AD%20%EB%B2%84%EC%8A%A4%EC%9A%A9%20%ED%83%80%EC%9D%B4%EC%96%B4%2c%207%EC%9B%94%EB%B6%80%ED%84%B0%20%EA%B5%AC%EB%A7%A4%20%EA%B3%A0%EA%B0%9D%20%EB%8C%90%EB%8C%80%EC%83%81%20%EB%A7%A4%EC%9B%94%20%ED%83%80%EC%9D%B4%EC%96%B4%20%EC%A6%9D%EC%A0%95%ED%95%98%EB%8A%94%20%27%ED%83%80%EB%98%90%27%20%ED%94%84%EB%A1%9C%EB%AA%A8%EC%85%98%20%EC%8B%A4%EC%8B%9C.pdf",
    "eligibility_summary": "트럭·버스용 상용차 타이어(TBR) 구매 고객. 타이어 1본 구매 시 해당 월 응모권 1회, 구매 영수증 결제 해당 월에만 응모 가능. 구매 타이어는 실제 차량에 장착돼 있어야 함",
    "participation_summary": [
-    "타이어 1본 구매 시 당월 응모권 1회, 영수증 결제 해당 월에만 응모 가능",
-    "제세공과금 22%와 장착비는 당첨자 부담, 당첨 타이어는 1년 이내 수령"
+    "타이어 구매"
    ],
    "prerequisite_tags": [
     "트럭·버스(상용차) 보유"
@@ -14457,8 +14504,7 @@
    "official_url": "https://www.samsung.com/sec/event/galaxy-S26/promotion/",
    "eligibility_summary": "2006-01-01~2008-12-31 출생자 중 대상 갤럭시 단말 구매·개통(첫 통화일 기준) 고객, 삼성닷컴 앱 응모 2026-11-19~2027-01-08",
    "participation_summary": [
-    "2006~2008년생 대상",
-    "대상 모델 구매·개통 필요"
+    "대상 갤럭시 단말 구매·개통"
    ],
    "prerequisite_tags": [
     "2006~2008년생"
@@ -14540,7 +14586,8 @@
    "official_url": "https://www.threads.com/@solsot_official/post/DgrZGC7kQq9",
    "eligibility_summary": "참여 매장 방문 고객, 인스타그램 공개 게시 가능자",
    "participation_summary": [
-    "공식 계정 태그와 #솔솥 #솔솥00점 #크리스마스 해시태그 필요"
+    "인스타그램 공개 게시·친구 태그",
+    "매장 방문"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 500000,
@@ -14604,8 +14651,7 @@
    "official_url": "https://corp.oliveyoung.com/ko/newsroom/editorial/365",
    "eligibility_summary": "만 14~19세 올리브 Hi-TEEN 멤버스 회원",
    "participation_summary": [
-    "만 14~19세",
-    "앱에서 카카오톡 친구 초대 링크 공유, 친구 접속 시 응모권 1장, 횟수 무제한"
+    "친구 초대 후 친구 방문"
    ],
    "prerequisite_tags": [
     "만 14~19세"
@@ -14723,8 +14769,7 @@
    "official_url": "https://news.chevrolet.co.kr/ko/chevrolet/newsroom.detail.html/Pages/news/kr/ko/2026/dec/1201_chevy_promotion_Dec.html",
    "eligibility_summary": "홈페이지 시승 신청 후 전국 전시장 방문 고객(텀블러), 시승 완료 고객(차량·상품권 추첨), 시승 후 출고 고객(순금)",
    "participation_summary": [
-    "홈페이지 시승 신청 후 전시장 방문, 트랙스 크로스오버/트레일블레이저 시승 완료",
-    "시승 신청 시 연락처 등 개인정보 제공"
+    "전시장 방문·시승"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 21990000,
@@ -14822,9 +14867,8 @@
    "official_url": "https://www.instagram.com/p/Dgq_RC0JF8_/",
    "eligibility_summary": "스타벅스 신한카드 소지 고객(신규 발급 포함). 슈퍼SOL 이벤트 페이지 응모 후 카드 결제계좌를 신한은행 계좌로 연결하고 SOL LINK 연결·급여이체 미션으로 추첨권 획득. SOL LINK는 만 19세 이상 조건 언급.",
    "participation_summary": [
-    "신규 발급 포함, 결제계좌를 신한은행 계좌로 연결 필요",
-    "SOL LINK 연결 시 추첨권 3장, 만 19세 이상 조건 언급",
-    "급여 미션 충족 시 월 추첨권 5장"
+    "스타벅스 신한카드 결제",
+    "계좌·SOL LINK 연결·월 100만원 이상 급여 입금 미션으로 추첨권 모으기"
    ],
    "prerequisite_tags": [
     "만 19세 이상"
@@ -14949,7 +14993,7 @@
    "official_url": "https://www.instagram.com/p/Dgqtv1KAIS6/",
    "eligibility_summary": "SOL 마이크론커버드콜채권혼합 ETF 1주 이상 순매수 고객",
    "participation_summary": [
-    "1주 이상 순매수 후 인증"
+    "ETF 순매수 1주 이상"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1199000,
@@ -15022,9 +15066,8 @@
    "official_url": "https://www.shinhansec.com/cms/contents/event/260922_pensionBonus_pc.html",
    "eligibility_summary": "만 19세 이상 국내 개인 고객, 이벤트 신청·마케팅 동의 필수",
    "participation_summary": [
-    "인정 순입금 5억원 이상 시 150만원(보도·비교자료 기준)",
-    "건당 1천만원 이상 타사 연금 이전·ISA 만기금액 2배 인정",
-    "2027-01-31까지 계좌 정상·순입금액 유지"
+    "연금저축 순입금",
+    "2027-01-31까지 잔고 유지"
    ],
    "prerequisite_tags": [
     "만 19세 이상"
@@ -15176,9 +15219,9 @@
    "official_url": "https://www.instagram.com/p/DgJ1vmUn6gW/",
    "eligibility_summary": "만 19세 이상 개인, 중개형 ISA 신규 개설·타사 이전 고객. 2027-01-31까지 잔고 유지 조건, 2027년 2월 말 지급 예정",
    "participation_summary": [
-    "인정 순입금 2.5억원 이상 시 현금 100만원",
-    "1천만원 이상 이전 시 2배 인정, 1.25억원 이전으로 최고 구간 가능",
-    "2027-01-31까지 유지"
+    "신규 ISA 계좌 개설 또는 ISA 자산 이전",
+    "2027-01-31까지 잔고 유지",
+    "ISA 자산 이전"
    ],
    "prerequisite_tags": [
     "만 19세 이상"
@@ -15267,8 +15310,8 @@
    "official_url": "https://www.instagram.com/p/Dg7YLCLNXoV/",
    "eligibility_summary": "예비맘 및 출산·백일·첫돌 시기 부모",
    "participation_summary": [
-    "출산·백일·첫돌 시기별 신청",
-    "회원가입 및 카카오 친구 추가 필요"
+    "아가드몰 회원가입",
+    "카카오채널 친구 추가"
    ],
    "prerequisite_tags": [
     "예비맘·영유아 부모"
@@ -15341,8 +15384,8 @@
    "official_url": "https://www.threads.com/@arme_kimchi/post/DgZhdraEfa0",
    "eligibility_summary": "아르뫼김치 자사몰 구매 고객(이전 구매 상품 포함, 전 상품 대상, 고객당 1회 응모). 발표 2027-01-07 자사몰 공지, 발송 2027-01-11",
    "participation_summary": [
-    "구매 후 포토리뷰 작성",
-    "사진 포함 리뷰 작성"
+    "상품 구매",
+    "리뷰 작성"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 100000,
@@ -15422,8 +15465,9 @@
    "official_url": "https://www.instagram.com/p/DgE0QJCkoqZ/",
    "eligibility_summary": "EVENT 01은 기간 내 양산도 또는 화담장어 방문·식사 고객(서로 다른 영수증으로 중복 응모 가능), EVENT 02는 영수증 없이 인스타그램 참여자 누구나. 두 이벤트 모두 참여 가능",
    "participation_summary": [
-    "결제 영수증 촬영 후 매장 내 QR코드로 응모, 영수증별 중복 응모 가능",
-    "최소 결제액 공고에 명시 없음"
+    "매장 방문",
+    "매장 식사",
+    "인스타그램 팔로우·댓글"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -15512,8 +15556,7 @@
    "official_url": "https://www.instagram.com/p/DgMu_kRH1Zt/",
    "eligibility_summary": "부산은행 모바일뱅킹 금융혜택정보알림(PUSH·LMS) 동의 고객. 앱에서 매일 출석체크해 출석 횟수 구간(1·4·8·12·16·20회) 경품 칸 도착 시 자동 응모되며 중복 당첨 불가.",
    "participation_summary": [
-    "부산은행 모바일뱅킹 이용자 중 PUSH/LMS 수신 동의 고객 대상",
-    "2026-12-23 신규 참여자는 12-31까지 최대 9일만 출석 가능해 12·16·20회 항공권 구간 도달이 불가능할 수 있음. 기존 참여자 기준 유효"
+    "매일 출석 체크"
    ],
    "prerequisite_tags": [
     "부산은행 모바일뱅킹 이용자"
@@ -15622,7 +15665,8 @@
    "official_url": "https://www.instagram.com/p/Dg6GOdAE0sR/",
    "eligibility_summary": "2026년 12월 내 에어서울 제주 왕복 탑승을 완료하고 인증한 고객, 선착순 총 5명",
    "participation_summary": [
-    "프로모션 2026-12-10~12-31, 여행 완료 조건"
+    "항공권 구매",
+    "선착순 마감 전 참여"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 150000,
@@ -15695,7 +15739,8 @@
    "official_url": "https://www.instagram.com/p/DhCye0Kzybl/",
    "eligibility_summary": "엔카 공식 인스타그램 팔로워 누구나",
    "participation_summary": [
-    "공식 계정 팔로우 필요"
+    "인스타그램 팔로우",
+    "인스타그램 댓글·좋아요·친구 태그"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 129000,
@@ -15768,8 +15813,10 @@
    "official_url": "https://www.mbest.co.kr/Pub_event/event/00000241/",
    "eligibility_summary": "추천인: 엘리하이 키즈·엘리하이·엠베스트 종합반/특목반 수강 중이거나 최근 6개월 이내 종합반/특목반/단과 강좌 유료 결제 이력 있는 회원. 피추천인: 이벤트 링크로 신규가입 후 학습기 무료체험 진행자(PC형 제외) 또는 종합반/특목반 12개월 이상 신규가입 학생 회원",
    "participation_summary": [
-    "종합반/특목반 수강 또는 최근 6개월 유료 결제 이력 필요",
-    "종합반 신규 가입 추천 최소 5명, 최다 추천자 선정"
+    "친구 초대",
+    "친구 초대 또는 결제",
+    "신규 회원가입",
+    "강의 수강"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 300000,
@@ -15885,7 +15932,8 @@
    "official_url": "https://www.threads.com/@yeomong_seoul/post/DhMdGUEGBDT",
    "eligibility_summary": "여몽 식사 고객, 1인 1회",
    "participation_summary": [
-    "1인 1회 도전"
+    "12.25초 타이머 맞히기 게임",
+    "추가 단계 없이 한 번으로 참여 완료"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 100000,
@@ -15940,9 +15988,10 @@
    "official_url": "https://www.kiwoom.com/e/wm/event/evtUserEC260073View",
    "eligibility_summary": "연금저축 고객, 이벤트 신청 필수. 임직원·법인·재외국민·외국인 제외. 혜택 지급 시 연금저축계좌와 비대면 종합계좌 모두 보유 필요(종합계좌는 2026-12-31까지 개설 완료)",
    "participation_summary": [
-    "순입금 구간별 지원금, 일정 금액 이상 순입금 시 500만원·300만원 추첨. 타사이전·만기ISA 전환 2배 인정",
-    "잔고유지기간까지 순입금액 유지",
-    "지급 시점에 연금저축계좌 및 비대면 종합계좌 모두 보유"
+    "연금저축 순입금",
+    "잔고 유지",
+    "ETF 순매수",
+    "종합계좌 개설"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 5000000,
@@ -16056,7 +16105,9 @@
    "official_url": "https://www.instagram.com/p/DgtsxdCJ1U-/",
    "eligibility_summary": "열무맨션 인스타그램 팔로우 후 참여완료 댓글을 남긴 참여자. 숙박권 양도 불가, 숙박 불가 시 재선정, 숙박 후 리뷰 작성 필수 및 제공 콘텐츠 마케팅 활용 동의 필요",
    "participation_summary": [
-    "공식 계정 팔로우와 댓글 등 참여 필요"
+    "SNS 팔로우·댓글",
+    "숙박 이용",
+    "리뷰 작성"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 150000,
@@ -16111,7 +16162,9 @@
    "official_url": "https://www.instagram.com/p/Dg_-rkDEWMS/",
    "eligibility_summary": "기간 중 영주시에 1회 10만원 이상 기부하고 답례품 주문을 완료한 사람",
    "participation_summary": [
-    "영주시 외 주소지, 순번제 지급"
+    "기부 또는 오프라인 방문",
+    "주문",
+    "10만원 이상 기부"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 40000,
@@ -16184,8 +16237,10 @@
    "official_url": "https://www.instagram.com/p/DgZqCmCE9FD/",
    "eligibility_summary": "영풍문고 회원. 매일 체크인, 도서 구매·리뷰 등으로 응모권을 모아 원하는 경품에 응모",
    "participation_summary": [
-    "온라인몰과 전국 매장에서 참여",
-    "매장 구매 고객은 회원 적립 시 결제 금액 1만원당 응모권 1매"
+    "매장 방문해 체크인 1회",
+    "도서 구매",
+    "리뷰 작성",
+    "테스트 참여"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -16319,8 +16374,9 @@
    "official_url": "https://www.instagram.com/p/DgqxiTFgnDm/",
    "eligibility_summary": "NH올원뱅크 이용 고객, 만 14세 이상, 앱에서 경품 응모",
    "participation_summary": [
-    "앱 응모, 계좌 유지 등 세부 조건은 앱 안내 확인",
-    "공식 게시물 약관 슬라이드 기준"
+    "SNS 팔로우·댓글",
+    "친구 초대",
+    "잔고 유지"
    ],
    "prerequisite_tags": [
     "만 14세 이상",
@@ -16448,7 +16504,10 @@
    "official_url": "https://www.instagram.com/p/Dgz5Yg7SKoP/",
    "eligibility_summary": "이벤트 기간 내 올웨이즈샤브 매장 방문·식사 후 방문 매장 네이버 플레이스에 영수증 또는 결제내역 인증이 완료된 리뷰를 작성한 고객. 결제 영수증 1건당 1회, 동일인 중복 참여 불가",
    "participation_summary": [
-    "영수증 인증·리뷰 캡처 제출"
+    "매장 방문",
+    "매장 식사",
+    "매장 방문 또는 게임 플레이 또는 영수증 리뷰 작성 또는 결제",
+    "사진·이미지 제작·제출"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 600000,
@@ -16575,7 +16634,8 @@
    "official_url": "https://www.instagram.com/p/DhCZdPgSuqe/",
    "eligibility_summary": "우체국 창구에서 월 5,000원 이상 요금제 신규 가입 후 2027년 1월까지 유지한 고객(오프라인 추첨) 또는 인터넷우체국 온라인 전용 요금제 신규 가입자(선착순 500명)",
    "participation_summary": [
-    "월 5,000원 이상 요금제 신규 가입 필요"
+    "오프라인 방문",
+    "요금제 가입"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1800000,
@@ -16657,7 +16717,8 @@
    "official_url": "https://www.instagram.com/p/Dgr9mQutTLm/",
    "eligibility_summary": "공식 인스타그램 팔로워(비공개·유령·이벤트 전용 헌터 계정 제외, 발표 시점까지 팔로우 유지, 중복 참여 불가)",
    "participation_summary": [
-    "친구 태그 시 당첨 확률 상승 안내"
+    "SNS 팔로우",
+    "SNS 댓글·좋아요"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 100000,
@@ -16730,8 +16791,8 @@
    "official_url": "https://www.instagram.com/p/DgZZQrBkhNu/",
    "eligibility_summary": "2026년 12월 전국 150여 개 워크업 오프라인 매장에서 상품을 구매한 고객(최소 구매금액 조건 없음). 영수증 촬영·등록 시 골드바 추첨과 커피쿠폰 행사에 자동 응모",
    "participation_summary": [
-    "상품 구매 후 영수증·QR 응모",
-    "하남점 방문 필요"
+    "매장 방문",
+    "상품 구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 700000,
@@ -16802,7 +16863,8 @@
    "official_url": "https://www.instagram.com/p/DgYu0oYEyCw/",
    "eligibility_summary": "워크업 오프라인 매장 구매 고객",
    "participation_summary": [
-    "구매 영수증 인증 필요"
+    "매장 방문",
+    "7만원 이상 상품 구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 600000,
@@ -16884,9 +16946,7 @@
    "official_url": "https://solgit.shinhan.com/sc26110269.html",
    "eligibility_summary": "2026년 10월 기준 신한은행 급여이체 실적이 없는 고객(계속드림 시즌2 참여자 제외). 슈퍼SOL 앱 응모 후 2026년 11월과 12월 두 달 연속 월 합산 100만원 이상 급여 인정 입금 시 갤럭시 Z폴드8·맥북 에어 추첨 자동 응모. 2026-12-23 기준 11월 실적을 이미 채운 고객만 최고 경품 대상이 될 수 있음",
    "participation_summary": [
-    "본인 명의 신한은행 입출금 계좌로 월 합산 100만원 이상, 신한 간 이체는 급여코드, 타행 이체는 급여·월급 문구 필요",
-    "최고 경품 추첨은 두 달 연속 급여 조건 충족자 대상",
-    "2026년 10월 신한은행 급여이체 실적 없음, 계속드림 시즌2 참여자 제외"
+    "자산 입금 100만원 이상"
    ],
    "prerequisite_tags": [
     "급여 수령 중인 재직자"
@@ -16975,8 +17035,7 @@
    "official_url": "https://www.instagram.com/p/DgZSSKcHjkG/",
    "eligibility_summary": "2026-12-01~12-31 광고형 스탠다드 또는 프리미엄 12개월 이용권을 신규 구매하고 이벤트에 응모한 이용자",
    "participation_summary": [
-    "광고형 스탠다드 49,900원 또는 프리미엄 99,000원 12개월권 신규 구매자만 응모 가능, 자동갱신 조건 확인 필요",
-    "연간 이용권 구매가 전제라 중도 해지 시 환불 조건 확인 필요"
+    "12개월 이용권 신규 구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1500000,
@@ -17047,7 +17106,8 @@
    "official_url": "https://www.instagram.com/p/DgoNB5Fk72n/",
    "eligibility_summary": "공식 인스타그램 팔로워",
    "participation_summary": [
-    "공식 계정 팔로우와 친구 태그 필요"
+    "SNS 팔로우·댓글·좋아요·친구 태그",
+    "선택: SNS 공개 게시·스토리 공유"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 597200,
@@ -17111,7 +17171,8 @@
    "official_url": "https://www.instagram.com/reel/Dgg8FoOTotk/",
    "eligibility_summary": "2026-12-01~12-31 이브자리에서 10만원 이상 구매 후 포스터 QR로 응모하고 구매 영수증을 첨부한 고객",
    "participation_summary": [
-    "응모 전 최소 구매금액 충족 필요"
+    "매장 방문",
+    "10만원 이상 구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 100000,
@@ -17202,8 +17263,8 @@
    "official_url": "https://www.eyagi.co.kr/shop/board/evt_notice_view.php?no=621",
    "eligibility_summary": "이야기모바일 후불요금제 가입자. 추천받은 친구가 기간 내 개통 완료한 횟수가 가장 많은 1명",
    "participation_summary": [
-    "선불요금제 제외, 후불요금제 가입자만 참여",
-    "추천받은 사람의 개통 완료 횟수 기준 순위 경쟁"
+    "요금제 가입",
+    "친구 추천해 개통 실적 경쟁"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -17274,8 +17335,8 @@
    "official_url": "https://iloom-desk-run.com/",
    "eligibility_summary": "인스타그램 공개 계정 보유자. AI 영상을 만들어 @iloom_official 사진 태그와 #지금책상쓰러갑니다 해시태그로 피드/릴스에 공개 게시한 SNS 공유 이벤트 참여자 중에서 당첨자 선정. 공식 계정 팔로우 시 당첨 확률 상승 안내",
    "participation_summary": [
-    "공개 계정으로 태그·해시태그 게시 필요, 공식 계정 팔로우 시 당첨 확률 상승 안내",
-    "AI 영상 합성을 위해 본인 사진 업로드 필요"
+    "인스타그램 댓글",
+    "인스타그램 공개 게시"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1050000,
@@ -17346,8 +17407,7 @@
    "official_url": "https://m.eugenefn.com/ev11r.do?msgId=521478&topFlag=0&boardId=24&pageNo=1",
    "eligibility_summary": "디지털 종합계좌 고객(1인 1계좌), 이벤트 신청 필수, 2026-10-01~12-31 국내주식·원화 순입고와 거래금액 조건 동시 충족. 삼성전자·SK하이닉스·현대차 순입고는 2배 인정",
    "participation_summary": [
-    "삼성전자·SK하이닉스·현대차 순입고 2배 인정",
-    "거래 500만원·5천만원·5억원 구간별 혜택 차등"
+    "주식 이전"
    ],
    "prerequisite_tags": [
     "유진투자증권 디지털 종합계좌 보유"
@@ -17564,8 +17624,8 @@
    "official_url": "https://www.instagram.com/reel/DgzRLa8Ok1h/",
    "eligibility_summary": "2026-11-01~2026-12-31 전국 전자랜드 매장에서 1만원 이상 구매 시 경품 자동 응모(총 380명 추첨). 통신비 할인은 가전+휴대폰 동시구매, 김치냉장고 보상판매는 구형 반납 후 새 제품 구매 조건",
    "participation_summary": [
-    "1만원 이상 구매 필요",
-    "직영점 구매 한정"
+    "매장 방문",
+    "1만원 이상 제품 구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 300000,
@@ -17708,8 +17768,8 @@
    "official_url": "https://www.daangn.com/kr/business-post/2026-%EC%97%B0%EB%A7%90-%EA%B3%A0%EA%B0%9D-%EA%B0%AC%EC%82%AC-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EC%A3%BC%EC%9D%98%EA%B3%B5-%EC%B0%BE%EC%8A%B5%EB%8B%88%EB%8B%A4-qo89wb6uuged/",
    "eligibility_summary": "전북특별자치도 거주자, 당근 비즈프로필 단골 맺기 완료자",
    "participation_summary": [
-    "전북특별자치도 내 주거용 욕실 1곳 대상",
-    "당근 비즈프로필 단골 맺기 및 인증 필요"
+    "알림 설정",
+    "SNS 댓글"
    ],
    "prerequisite_tags": [
     "전북특별자치도 거주"
@@ -17773,8 +17833,7 @@
    "official_url": "https://ksnt.or.kr/UploadData/Editor/BBS1/202609/345A2A5A391040B4928981494E315C18.pdf",
    "eligibility_summary": "전 국민, 개인 또는 팀(5인 이내)",
    "participation_summary": [
-    "비파괴검사기술 주제 MP4와 참가신청서를 이메일 제출",
-    "인적사항 기재 신청서 첨부"
+    "영상 제작·제출"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -17845,8 +17904,7 @@
    "official_url": "https://linkareer.com/activity/371829",
    "eligibility_summary": "디자인에 관심 있는 누구나, 개인 및 팀",
    "participation_summary": [
-    "A3 풀패턴 JPEG, 우양산·파우치 도안 적용 JPEG, 작품 설명서 PDF 제출",
-    "온라인 접수 및 저작재산권 양도 동의"
+    "우양산 패턴 디자인 제작·제출"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -17917,8 +17975,8 @@
    "official_url": "https://www.genesis.com/kr/ko/support/genesis-events/detail/0614.html",
    "eligibility_summary": "Electrified G80·Electrified GV70·GV60 Magma·GV60를 구매하는 개인/개인사업자. 2026.8.1~12.31 기간 내 계약·출고 완료(추첨은 출고 및 마일리지 적립 신청 완료) 필요, 차량 주계약자와 스카이패스 회원 명의 일치",
    "participation_summary": [
-    "2026-12-31까지 대상 차종 출고 완료",
-    "계약 거점에서 마일리지 적립 신청서 작성, 명의 일치, 개인정보 제3자 제공 동의"
+    "차량 계약·출고",
+    "구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1164400,
@@ -17998,8 +18056,8 @@
    "official_url": "https://www.ilovegohyang.go.kr/featured/eventDetail.html?pages=6123",
    "eligibility_summary": "제주도청에 고향사랑기부하고 SMS 수신 동의한 기부자, 1인 1회",
    "participation_summary": [
-    "본인 주민등록 주소지 외 지자체에 1회 10만원 이상 기부",
-    "주민등록 주소지 광역·기초 지자체에는 기부 불가"
+    "10만원 이상 기부",
+    "주문"
    ],
    "prerequisite_tags": [
     "제주 외 주소 거주"
@@ -18072,7 +18130,8 @@
    "official_url": "https://www.instagram.com/reel/DghnLCGSA4u/",
    "eligibility_summary": "공식 인스타그램 팔로워",
    "participation_summary": [
-    "공식 계정 팔로우와 댓글·태그 필요"
+    "인스타그램 팔로우",
+    "인스타그램 댓글·좋아요"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 100000,
@@ -18136,8 +18195,7 @@
    "official_url": "https://www.shinhancard.com/pconts/html/benefit/event/2015041_2239.html",
    "eligibility_summary": "개인 체크카드 이용 고객, 응모 필수. 혜택1은 2026년 10~11월 또는 2026년 1~11월 체크카드 미사용자, 혜택2는 개인 체크카드 이용 고객. 혜택1·2 중 하나만 참여 가능, 당첨 선정·지급 시점까지 유효한 개인 체크카드 소지 필요",
    "participation_summary": [
-    "당첨자 선정 및 지급 시점까지 유효한 개인 체크카드 소지",
-    "이벤트 기간 체크카드 누적 5만원 이상 이용 후 복권 선택"
+    "카드 결제 5만원 이상"
    ],
    "prerequisite_tags": [
     "신한 개인 체크카드 보유"
@@ -18228,7 +18286,8 @@
    "official_url": "https://www.shinhancard.com/pconts/html/benefit/event/2014978_2239.html",
    "eligibility_summary": "응모기간 내 응모 및 아파트 관리비/도시가스/전화요금/전기요금 자동납부 신규 신청 후 납부한 신한 개인 신용카드 고객. 최근 6개월(2026-06-01 이후) 각 항목 납부 이력 및 생활요금 납부 이벤트 수혜 이력이 없어야 하며 신한BC/체크/법인/기프트/가족/선불카드 제외",
    "participation_summary": [
-    "항목별 5,000원 이상 결제"
+    "생활요금 자동납부 신규 등록·납부",
+    "결제 5,000원 이상"
    ],
    "prerequisite_tags": [
     "신한 개인신용카드 보유"
@@ -18312,9 +18371,10 @@
    "official_url": "https://www.kiwoom.com/e/m/common/event/VIngEventView",
    "eligibility_summary": "중개형 ISA 고객(신규·타사이전·만기재가입·기존 포함, 혜택별 대상 상이), 이벤트 신청 필수. 현금 500만원·삼성전자 추첨은 타사이전·만기재가입 후 2,000만원 이상 순입금 및 2027-01-31까지 잔고 유지 고객 대상. 임직원·법인·재외국민·외국인 제외로 보도됨(공식 본문 미확인)",
    "participation_summary": [
-    "2,000만원 이상 순입금 시 추첨, 타사 이전 구간별 현금 최대 100만원 별도",
-    "2027-01-31까지 순입금 잔고 유지",
-    "신규·타사이전·만기재가입 포함, 지급 시점 계좌 보유"
+    "신규 ISA 계좌 개설 또는 ISA 순입금",
+    "순매수 100만원 이상",
+    "2027-01-31까지 잔고 유지",
+    "ISA 자산 이전"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 5000000,
@@ -18446,8 +18506,9 @@
    "official_url": "https://www.instagram.com/p/Dg9qD2Wn931/",
    "eligibility_summary": "카드고릴라 공식 인스타그램(@cardgorilla_official) 팔로우 후 게시물에 2027년 소원·행운 댓글 작성. 발표 시점까지 팔로우 유지 필요. 친구 태그·공유는 선택(당첨 확률 상승 안내)",
    "participation_summary": [
-    "팔로우 유지와 소원 댓글 필수, 친구 태그·공유 선택",
-    "5만원 초과 경품 제세공과금 22% 당첨자 부담"
+    "인스타그램 팔로우·댓글",
+    "선택: 인스타그램 친구 태그",
+    "선택: 공유해 당첨 확률 높이기"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 580000,
@@ -18545,8 +18606,10 @@
    "official_url": "https://www.instagram.com/p/DgZGN_HEtvs/",
    "eligibility_summary": "참여 매장 또는 앱에서 음료 1잔 이상 구매하고 도깨비의세계 회원가입·캐릭터 생성을 완료한 고객. 영수증 1건당 1회 응모, 응모 횟수 제한 없음(경품 조기 종료 가능)",
    "participation_summary": [
-    "음료 1잔 이상",
-    "도깨비의세계 회원가입·캐릭터 생성 필요"
+    "음료 1잔 이상 구매",
+    "게임 회원가입·캐릭터 생성",
+    "게임 플레이",
+    "설문 응답"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 500000,
@@ -18653,8 +18716,8 @@
    "official_url": "https://m.kcar.com/bd/evntdtl?evntNo=EV20260040",
    "eligibility_summary": "케이카닷컴에서 대상 친환경 신차 9종(전기차 EV3·EV4·BYD 씨라이언7·돌핀, 하이브리드 쏘렌토·니로·싼타페·쏘나타·아반떼) 장기렌트 상담 완료 또는 계약 체결 고객. 한정 물량 선착순, 차종별 소진 시 조기 마감",
    "participation_summary": [
-    "대상 EV·하이브리드 9개 차종 장기렌트 계약 필요",
-    "즉시 출고 한정 수량 선착순"
+    "장기렌트 계약",
+    "선착순 마감 전 참여"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 100000,
@@ -18725,7 +18788,8 @@
    "official_url": "https://www.instagram.com/p/Dg4i2s4ERNM/",
    "eligibility_summary": "2026-12-10~12-31 코지마 제주갤러리에서 노바X(NOVA X) 안마의자를 구매한 고객(캐러셀 이미지는 구매·렌탈로 안내, 본문은 구매 시로 표기). 준비 수량 소진 시 조기 종료 가능",
    "participation_summary": [
-    "대상 안마의자 구매 또는 렌탈 계약 필요"
+    "오프라인 방문",
+    "구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 398000,
@@ -18780,8 +18844,8 @@
    "official_url": "https://tirebank.com/marketing/event/view/19314",
    "eligibility_summary": "전국 타이어뱅크 매장에서 타이어 2본 이상 교체한 고객",
    "participation_summary": [
-    "타이어 2본 이상 교체 필요",
-    "전국 매장 방문 필요"
+    "타이어 2본 이상 교체",
+    "타이어뱅크 매장 방문"
    ],
    "prerequisite_tags": [
     "자동차 보유"
@@ -18863,9 +18927,9 @@
    "official_url": "https://www.instagram.com/p/DguHgpDFihx/",
    "eligibility_summary": "부산·경남 지역 거주자 및 지역 대학생. 순수 창작물만 가능, 생성형 AI 활용 제작물 제출 불가",
    "participation_summary": [
-    "지역 거주자 또는 지역 소재 대학생만 참여 가능",
-    "홈페이지 회원가입 후 신청서와 작품 제출",
-    "디자인 파일 또는 3분 내외 창작곡 제출, 생성형 AI 제외"
+    "진에어 회원가입",
+    "SNS 공개 게시",
+    "디자인 제작·제출"
    ],
    "prerequisite_tags": [
     "지역 거주",
@@ -18964,7 +19028,9 @@
    "official_url": "https://www.instagram.com/p/Dg88xvhRQrK/",
    "eligibility_summary": "공식 인스타그램 팔로워·웹게임 참여자",
    "participation_summary": [
-    "결과 캡처 댓글 필요"
+    "SNS 팔로우·댓글",
+    "웹게임 클리어",
+    "선택: SNS 친구 태그"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 150000,
@@ -19037,8 +19103,7 @@
    "official_url": "https://www.instagram.com/p/DgW_RpQkoWv/",
    "eligibility_summary": "2026-12-01~12-31 기간 내 지오하우스(광주·전주·순천 전시장, 제주 시승센터)에서 폭스바겐 차량을 출고한 고객, 자동 응모",
    "participation_summary": [
-    "기간 내 지오하우스 거점에서 폭스바겐 신차 출고 완료",
-    "광주·전주·순천 전시장 및 제주 시승센터 출고 고객만 대상"
+    "차량 계약·출고"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 2000000,
@@ -19127,7 +19192,9 @@
    "official_url": "https://www.polestar.com/kr/news/winter-holiday-retail-activation-campaign-2026",
    "eligibility_summary": "제주를 제외한 전국 8개 폴스타 스페이스 방문 고객(생수), 시승 완료 고객(초콜릿), 2026년 12월 중 폴스타 3 또는 폴스타 4 신규 계약 및 출고 고객(구매 추첨)",
    "participation_summary": [
-    "12월 중 폴스타 3/4 신규 계약 및 출고 필요"
+    "전시장 방문·시승",
+    "차량 계약·출고",
+    "구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1200000,
@@ -19227,8 +19294,7 @@
    "official_url": "https://m.koreainvestment.com/main/customer/notice/Event.jsp?gubun=i&cmd=TF04gb010002&num=6794",
    "eligibility_summary": "타사 채권 이전 고객 및 특판채권 청약 고객",
    "participation_summary": [
-    "이전금액 구간별 상품권 최대 200만원",
-    "1억원 이상 청약 시 금액별 응모권"
+    "자산 이전"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 2000000,
@@ -19299,7 +19365,7 @@
    "official_url": "https://www.instagram.com/p/DhNBJbknUve/",
    "eligibility_summary": "한진트래블 공식 인스타그램 프로필 링크를 통해 카드 짝 맞추기·시크릿 코드 응모에 참여하는 이용자(별도 자격 제한은 공식 게시물에 명시 없음)",
    "participation_summary": [
-    "공식 게시물의 프로필 링크 접속 후 참여하는 방식"
+    "카드 짝 맞추기 게임·시크릿 코드 응모"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1100000,
@@ -19372,8 +19438,9 @@
    "official_url": "https://www.instagram.com/p/DgY9bpukpCQ/",
    "eligibility_summary": "기간 내 한촌설렁탕 매장(일부 매장 제외)에서 멤버십 가입 후 식사하고 결제 시 멤버십을 적립한 고객. 적립 시 자동 응모, 한촌 한상세트 구매 시 응모권 2장",
    "participation_summary": [
-    "기간 내 식사 후 멤버십 적립 고객 대상",
-    "공식 게시물에 일일 응모 제한과 제세공과금 관련 유의사항 표기"
+    "코드로 멤버십 가입",
+    "매장 방문",
+    "매장 식사"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 3500000,
@@ -19489,9 +19556,7 @@
    "official_url": "https://m.wooricard.com/dcmw/mobile/totSearch.do?gubn=01&mGubn=M&searchTerm=%EC%9C%84%EB%B9%84%ED%8A%B8%EB%9E%98%EB%B8%94%20J%20%EC%B2%B4%ED%81%AC%EC%B9%B4%EB%93%9C",
    "eligibility_summary": "위비트래블 체크카드 또는 위비트래블J 체크카드 보유 고객 중 직전 3개월(2026-09-01~11-30) 해당 카드 결제 이력이 없는 고객. 응모 필수, 대상 카드 동시 소지 시 중복 수혜 불가, 예산 소진 시 조기종료, 이벤트1 구간 캐시백은 가장 높은 구간 1회만 지급되고 이벤트2와 중복 불가, 지급 전 탈회·해지 시 제외",
    "participation_summary": [
-    "위비트래블 체크카드 또는 위비트래블J 체크카드 보유, 동시 소지 시 중복 수혜 불가",
-    "2026.9.1~11.30 동안 해당 카드 결제 이력이 없어야 함",
-    "이벤트2 추첨 조건. 해외 일시불 승인 금액 기준, 한국시간 적용"
+    "트래블 체크카드 결제 150만원 이상"
    ],
    "prerequisite_tags": [
     "위비트래블·위비트래블J 체크카드 보유",
@@ -19581,8 +19646,7 @@
    "official_url": "https://www.hyundai.com/kr/ko/event/event-hyundai-k-sale-festa-202611.html",
    "eligibility_summary": "현대자동차 전시장 방문 후 응모한 고객(1등 추첨은 12월 출고 고객 한정)",
    "participation_summary": [
-    "전시장 방문 응모 필요",
-    "1등은 12월 중 현대차 출고 고객 중에서 추첨"
+    "전시장 방문"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1200000,
@@ -19671,8 +19735,7 @@
    "official_url": "https://www.instagram.com/reel/Deg4vcTvLZO/",
    "eligibility_summary": "현대차증권 중개형 ISA 고객, MTS '내일'에서 이벤트 신청 필수. 신규 고객은 순입금 구간별 사은품, 신규·기존 구분 없이 2026년 연간 납입한도 2천만원(기존 납입금 포함) 충족 시 경품 추첨",
    "participation_summary": [
-    "기존 납입금 포함 2천만원 채우면 추첨 대상",
-    "MTS에서 이벤트 신청"
+    "순입금"
    ],
    "prerequisite_tags": [
     "현대차증권 중개형 ISA 보유"
@@ -19808,7 +19871,8 @@
    "official_url": "https://www.hotellackyae.com/design/subpage/community.php?table=UT1668479985&mode=view&id=171&page=1",
    "eligibility_summary": "호텔락희광양 투숙 고객. 투숙 후 프런트 데스크 크리스마스 트리 앞 소원카드에 새해 소망 작성",
    "participation_summary": [
-    "호텔 로비에서 소원카드 작성"
+    "호텔 숙박 이용",
+    "호텔 방문"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 0,
@@ -19890,9 +19954,8 @@
    "official_url": "https://www.instagram.com/p/DhPizJEkreX/",
    "eligibility_summary": "평창관광문화재단 SNS(인스타그램·유튜브·카카오톡 채널) 중 2개 이상 팔로우하고 네이버폼으로 캡처본·수령 정보를 제출한 참여자(1인 1회 당첨 제한, 다중계정·부정 참여 제외)",
    "participation_summary": [
-    "발표까지 팔로우 유지 권장",
-    "공식 게시물에 댓글 작성",
-    "희망 숙박일 2주 전 예약, 공휴일 전일 및 공휴일 사용 불가, 이용기한은 상품 지급 시 별도 표기(기간 경과 시 환불 불가)"
+    "인스타그램 팔로우",
+    "인스타그램 댓글"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 150000,
@@ -19961,7 +20024,9 @@
    "official_url": "https://www.instagram.com/p/DhRkZWujsL8/",
    "eligibility_summary": "이벤트 기간 내 월간 페이백 PREMIUM(응모권 1장) 또는 MAX(응모권 3장)를 페이백 챌린지로 결제한 고객. STANDARD·일반 멤버십·연간 이용권 제외, 기존 유료 회원은 기존 멤버십 종료 후 참여 가능, 멤버십 1개월 유지 필요(발송 전 환불·해지 시 제외).",
    "participation_summary": [
-    "일반 멤버십 결제는 제외, 페이백 챌린지 결제만 인정"
+    "결제",
+    "강의 수강",
+    "일반 멤버십 가입"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 180000,
@@ -20043,8 +20108,7 @@
    "official_url": "https://www.lguplus.com/benefit-event/ongoing/82643?login_link=S",
    "eligibility_summary": "EVENT 01: 응모 시점에 갤럭시 Z 폴더블8 시리즈·S26 시리즈·S25 엣지 사용 중인 고객(기간 내 대상 단말 개통 고객 포함). EVENT 02: EVENT 01 참여 + 기간 내 U+ 매장에서 갤럭시 Z Fold8 Ultra/Fold8/Flip8 개통 고객",
    "participation_summary": [
-    "U+ 매장 방문 체험 필요",
-    "갤럭시 Z 폴드8/플립8·S26·S25 엣지 등 대상 기종 개통 시 추첨 대상(2차 자료 기준)"
+    "매장 방문"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 3000000,
@@ -20151,7 +20215,8 @@
    "official_url": "https://lunatalk.chat/b/v/notice/581",
    "eligibility_summary": "루나톡 이용자. 전체 공개 작품 채팅으로 글자를 수집해 뽑기권으로 교환한 뒤 기존 선물 뽑기 또는 RTX 5080 특별 추첨 중 선택(분배 가능, 뽑기권 수만큼 중복 응모). 기존 특상 당첨자는 특별추첨 제외, RTX 5080 1인 최대 1대, 제세공과금 당사 부담",
    "participation_summary": [
-    "채팅으로 글자 수집 필요, 유료 채팅 여부에 따라 비용 발생 가능"
+    "채팅으로 글자 모아 뽑기권 교환",
+    "선물 뽑기"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 3029990,
@@ -20260,9 +20325,8 @@
    "official_url": "https://www.instagram.com/p/DgrbUtDPzwy/",
    "eligibility_summary": "페이스사인 등록 후 Npay 커넥트 단말 설치 매장에서 결제수단과 관계없이 페이스사인으로 결제하면 자동 응모. 매주 추첨(총 5주), 주차별 결제금액이 클수록 당첨 확률 상승, 전 기간 1인 1회 당첨",
    "participation_summary": [
-    "페이스사인 얼굴 등록 필수",
-    "커넥트 단말 매장에서 페이스사인 결제 시 자동 응모, 주간 결제액에 비례해 확률 상승",
-    "Npay 커넥트 단말 보유 매장 방문 필요"
+    "결제",
+    "매장 방문"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -20349,7 +20413,8 @@
    "official_url": "https://www.instagram.com/p/DgeHyp0SrPH/",
    "eligibility_summary": "라움클린 공식 인스타그램 팔로워",
    "participation_summary": [
-    "친구 태그는 추가 응모 요소"
+    "SNS 팔로우·좋아요",
+    "선택: SNS 댓글·친구 태그"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 100000,
@@ -20422,7 +20487,9 @@
    "official_url": "https://m.megastudy.net/mobile/smart/event/2026/m_1201_nw35610/main.asp",
    "eligibility_summary": "2026-12-01 이후 가입한 신규 회원(뽑기). 친구 추천 혜택은 예비고1·2·3(2009~2011년생) 신규 회원만 해당",
    "participation_summary": [
-    "2026-12-01 이후 신규 가입자만 대상"
+    "신규 회원가입",
+    "선물 뽑기",
+    "친구 초대"
    ],
    "prerequisite_tags": [
     "2009~2011년생"
@@ -20560,7 +20627,8 @@
    "official_url": "https://www.instagram.com/p/DhJ7GtACLT8/",
    "eligibility_summary": "인스타그램 이용자",
    "participation_summary": [
-    "공식 계정 팔로우와 댓글 등 참여 필요"
+    "인스타그램 팔로우·댓글",
+    "메시지 작성"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 150000,
@@ -20615,8 +20683,8 @@
    "official_url": "https://www.instagram.com/p/DgiVaiEksmF/",
    "eligibility_summary": "학동본점에서 200만원 이상 구매한 고객. 현장 개봉·당첨권 확인, 당첨 사은품 당일 즉시 지급, 준비 사은품 소진 시 조기 종료",
    "participation_summary": [
-    "200만원 이상 구매 필요",
-    "학동본점 한정"
+    "매장 방문",
+    "200만원 이상 구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 400000,
@@ -20705,8 +20773,8 @@
    "official_url": "https://www.instagram.com/p/Dg10EPhEcg3/",
    "eligibility_summary": "신도림테크노마트 구매 고객. 본 행사 2026-12-11~12-27, 경품 응모 2026-12-11~2027-01-04(12-22 정기휴점 제외). '신' 부문 5만원 이상, '테' 부문 5,000원 이상 구매 영수증 합산 응모",
    "participation_summary": [
-    "신 부문 5만원 이상 / 테 부문 5,000원 이상",
-    "신도림테크노마트 방문 필요"
+    "5만원 이상 구매",
+    "매장 방문"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 34000000,
@@ -20831,7 +20899,8 @@
    "official_url": "https://www.instagram.com/p/DhR1k7bo91S/",
    "eligibility_summary": "인스타그램 이용자. 댓글 참여는 @hallimresort_official 계정 이벤트 게시물에서만 인정(트리피카 본 게시물 댓글 불인정)",
    "participation_summary": [
-    "두 계정 팔로우와 댓글 필요"
+    "SNS 팔로우",
+    "SNS 댓글·좋아요"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 0,
@@ -20886,8 +20955,7 @@
    "official_url": "https://jaemisupil.com/board_qtxR89/94988",
    "eligibility_summary": "미등단자·신인, 연령 제한 없음. 시 5편 또는 수필 2편, 미발표 창작품",
    "participation_summary": [
-    "한글 hwp 파일 1개로 이메일 또는 콘테스트코리아 접수",
-    "응모 작품 맨 앞장에 기입"
+    "시 5편 또는 수필 2편 제출"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 2000000,
@@ -20958,7 +21026,7 @@
    "official_url": "https://www.instagram.com/p/DhSCrYbo4A4/",
    "eligibility_summary": "코레일 회원만 참여 가능. 타고 싶은 관광열차와 이유를 100자 이내 댓글로 남기고 네이버폼에 참여 정보를 입력해야 응모 완료",
    "participation_summary": [
-    "1인 1회 응모, 개인정보 동의 필요"
+    "인스타그램 댓글"
    ],
    "prerequisite_tags": [
     "만 14세 이상"
@@ -21015,7 +21083,7 @@
    "official_url": "https://www.megastudy.net/teacher_v2/t_promotion/202612_pr/1209_soc_cj/main.asp",
    "eligibility_summary": "최적 선생님과 수능 통합사회 공부할 적자(적쌤 제자) 누구나. 중복 참여 가능, ID당 1회만 당첨 가능.",
    "participation_summary": [
-    "성의 없는 내용은 제외될 수 있음"
+    "SNS 댓글"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 650000,
@@ -21097,7 +21165,8 @@
    "official_url": "https://www.instagram.com/p/DhO7uNUEgao/",
    "eligibility_summary": "대성마이맥 회원 누구나 BIG 래플 응모 가능(신규 가입 100% 간식·음료 혜택은 중3~고2 중심)",
    "participation_summary": [
-    "회원만 래플 응모 가능"
+    "대성마이맥 회원가입",
+    "매일 출석 체크"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -21296,8 +21365,10 @@
    "official_url": "https://www.instagram.com/p/DhFTuf1Ea_R/",
    "eligibility_summary": "2026-12-19~2027-01-03 전국 베이비하우스 매장에서 카시트를 구매하고 2027-01-06까지 영수증 이미지를 구글폼으로 제출한 고객",
    "participation_summary": [
-    "2026-12-19~2027-01-03 전국 베이비하우스 매장에서 카시트 구매 필요, 최소 금액은 공식 게시물에 미표기",
-    "2027-01-06까지 구글폼에 영수증 이미지 제출, 당첨자는 2027-01-20 발표·개별 연락"
+    "매장 방문",
+    "구매",
+    "사진·이미지 제작·제출",
+    "SNS 공개 게시"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1490000,
@@ -21359,7 +21430,8 @@
    "official_url": "https://www.instagram.com/p/DgoJbFmgd9G/",
    "eligibility_summary": "공식 계정 팔로워 누구나(정시 응원 댓글 참여자)",
    "participation_summary": [
-    "공식 계정 팔로우와 좋아요·리포스트 필요"
+    "인스타그램 팔로우·댓글·좋아요",
+    "메시지 작성"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 650000,
@@ -21432,9 +21504,8 @@
    "official_url": "https://www.lguplus.com/benefit-event/lifecare/home/81609",
    "eligibility_summary": "기간 내 상담 신청하고 인터넷+IPTV 신규 가입한 임직원 본인 고객, 2027-01-22까지 설치 완료 필요",
    "participation_summary": [
-    "임직원 본인 인터넷+IPTV 신규 가입 대상",
-    "추천 요금제 월 36,330원부터 안내, 약정 조건 확인 필요",
-    "2027-01-22까지 인터넷 설치 완료"
+    "견적 상담",
+    "신규 회원가입"
    ],
    "prerequisite_tags": [
     "LG유플러스 임직원"
@@ -21559,9 +21630,9 @@
    "official_url": "https://www.shinhancard.com/pconts/html/benefit/event/2015112_2239.html",
    "eligibility_summary": "이벤트 기간 VISA 대상 체크카드로 누적 5천원 이상 이용한 고객. 미션 개수별 등급 추첨. 단 미션2(2026.12.14~12.20 건당 1천원 이상 이용)는 기준일(12.23)에 이미 종료되어, 그 기간에 참여하지 않은 사람은 미션 3개 완성이 불가",
    "participation_summary": [
-    "나라사랑·Hey Young·SOL트립앤샵·카카오페이 신한 라이언/춘식이·Point Plan·주거래·DEEP DREAM·On·Way·LG트윈스 체크 등 대상 카드",
-    "이벤트 기간 대상 카드 누적 5천원 이상 이용",
-    "미션 3개 1등, 2개 2등, 1개 3·4등 추첨. 미션2 기간 종료로 신규 참여자는 최대 미션 2개까지 가능"
+    "VISA 체크카드 결제 5천원 이상",
+    "퀴즈 정답 제출",
+    "미션 3개 완료 개수별 등급 추첨 (지금 시작하면 최대 2개)"
    ],
    "prerequisite_tags": [
     "신한 VISA 체크카드 보유"
@@ -21686,7 +21757,7 @@
    "official_url": "https://www.instagram.com/p/DhAJvTKsnUg/",
    "eligibility_summary": "국립공주대학교 구성원 전체(학부생, 대학원생, 교원, 직원, 조교)",
    "participation_summary": [
-    "공주대학교 구성원만 대상"
+    "만족도 설문 응답"
    ],
    "prerequisite_tags": [
     "국립공주대학교 구성원"
@@ -21761,7 +21832,8 @@
    "official_url": "https://www.instagram.com/p/DgroB1HyM2z/",
    "eligibility_summary": "누구나. nodam.kr/plus에서 '나만의 금연구독 플러스 찾기' 테스트 후 이름·연락처를 등록하면 응모 완료. 결과 카드를 @nosmokingkorea 태그해 인스타그램에 게시하면 당첨 확률 상승(선택)",
    "participation_summary": [
-    "공유 시 당첨 확률 상승 안내"
+    "테스트 참여",
+    "선택: 공유해 당첨 확률 높이기"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 0,
@@ -21834,9 +21906,7 @@
    "official_url": "https://www.melon.com/event/detail.htm?eventId=38262&category=100065&keyword=&pageIndex=1",
    "eligibility_summary": "멜론 아티스트 레코드 페이지에서 최애 아티스트 레코드를 X(공개 계정)에 필수 해시태그와 함께 공유한 참여자, 1인 1회 응모",
    "participation_summary": [
-    "비공개 계정 게시물은 응모로 인정되지 않음",
-    "참여자 경품 추첨은 1인 1회 기준",
-    "5만원 초과 경품의 제세공과금은 당첨자 부담으로 안내됨"
+    "SNS 공개 게시"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 2400000,
@@ -21941,8 +22011,8 @@
    "official_url": "https://www.instagram.com/p/DgrWC67Oz4I/",
    "eligibility_summary": "이마트 천안점에서 5만원 이상 구매한 고객(5만원 이상 응모권 1장, 10만원 이상 2장, 일 최대 2장). 추첨 2027-01-09 14:00",
    "participation_summary": [
-    "5만원 이상 구매",
-    "천안점 방문 필요"
+    "매장 방문",
+    "5만원 이상 구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 800000,
@@ -22049,8 +22119,8 @@
    "official_url": "https://www.instagram.com/reel/DgzVBFuTZJM/",
    "eligibility_summary": "군산 매장 또는 홈페이지에서 가구 구매 고객. 구매금액 50만원당 추첨권 1장",
    "participation_summary": [
-    "매장·홈페이지 구매 모두 해당",
-    "원거리 고객은 홈페이지 이벤트로 참여 가능"
+    "매장 방문 또는 구매",
+    "구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 2800000,
@@ -22148,8 +22218,7 @@
    "official_url": "https://www.melon.com/event/detail.htm?eventId=38245&category=100065&keyword=&pageIndex=1",
    "eligibility_summary": "멜론 이용권 보유 회원. 아티스트별 연말결산 콘텐츠 확인+공유 미션으로 스탬프를 1개 이상 모으면 응모 완료, 스탬프가 많을수록 당첨 확률 상승",
    "participation_summary": [
-    "이용권 보유 회원만 콘텐츠 확인·공유 시 스탬프 획득 가능",
-    "확인+공유 두 미션을 모두 해야 스탬프 1개 지급, 아티스트 7팀 순차 공개"
+    "연말결산 콘텐츠 확인·공유 미션으로 스탬프 모으기 (아티스트 7팀, 많을수록 확률 상승)"
    ],
    "prerequisite_tags": [
     "멜론 이용권 보유"
@@ -22231,8 +22300,8 @@
    "official_url": "https://www.instagram.com/p/DhE7dEhMjPy/",
    "eligibility_summary": "기간(2026-12-18~2027-01-10) 내 착한메뉴 3종 중 1개 이상 구매 후 영수증으로 응모한 고객. 유의사항·제외 가맹점은 고정 댓글 확인 필요",
    "participation_summary": [
-    "토마토마라탕·사천훠궈마라탕·마라비빔 중 1개 이상 구매 필요. 최소 금액은 메뉴 가격 기준",
-    "서로 다른 영수증으로 중복 응모 가능"
+    "구매",
+    "SNS 공개 게시"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 3290000,
@@ -22339,8 +22408,9 @@
    "official_url": "https://www.instagram.com/p/DghHqDNCHDk/",
    "eligibility_summary": "필리핀항공 한국 공식 인스타그램 팔로우 및 카카오톡 채널 추가 가능자 (한국 거주 요건은 공식 캡션에서 미확인)",
    "participation_summary": [
-    "공식 계정 팔로우와 친구 태그 댓글 필요",
-    "공식 카카오톡 채널 친구 추가 후 응모 양식 제출"
+    "인스타그램 팔로우·댓글·친구 태그",
+    "오프라인 방문",
+    "카카오채널 친구 추가"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1200000,
@@ -22411,10 +22481,8 @@
    "official_url": "https://www.genrank.com/ko-kr/contest",
    "eligibility_summary": "만 14세 이상 국내 거주자, 개인 또는 2~4인 팀. 개발 트랙·영상 트랙 동시 참가 가능, 미성년 수상자는 법정대리인 동의서 제출",
    "participation_summary": [
-    "미성년 수상자는 법정대리인 동의서 제출",
-    "참가 등록 시 Google 로그인 및 휴대전화 인증",
-    "영상 트랙은 공개 업로드+원본 링크, 개발 트랙은 배포 주소+GitHub 공개 저장소+시연 영상 제출",
-    "영상/시연 영상 공개 업로드, 해시태그 등 출처 표기"
+    "앱·서비스 개발·배포",
+    "SNS 공개 게시"
    ],
    "prerequisite_tags": [
     "만 14세 이상"
@@ -22555,8 +22623,8 @@
    "official_url": "https://www.instagram.com/p/Dg87BG2JiQP/",
    "eligibility_summary": "누구나, 개인 또는 최대 3인 팀",
    "participation_summary": [
-    "세로 1분 이내 또는 가로 30초 이내 AI 영상, 로고 포함",
-    "@wanggeon_curry 태그, 필수 해시태그, 구글폼 제출"
+    "영상 제작·제출",
+    "SNS 공개 게시·친구 태그"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -22636,7 +22704,10 @@
    "official_url": "https://www.instagram.com/p/DgZO50KkiEj/",
    "eligibility_summary": "앱 이용자(설문 포인트로 응모권 구매)",
    "participation_summary": [
-    "꿀템 1,000P·득템 1,200P·인생템 2,000P로 안내됨"
+    "설문 응답",
+    "출석 체크",
+    "친구 초대",
+    "즉석 뽑기"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1100000,
@@ -22727,8 +22798,8 @@
    "official_url": "https://overwatch.nexon.com/event/s6-gate",
    "eligibility_summary": "오버워치 이용자(계정당 1회 참여). 위도우메이커의 정보 교환소 교환·경품 응모는 넥슨 PC방 접속 시에만 가능(품목 확인은 어디서나 가능), 허드슨의 정보 교환소는 PC방 여부와 무관",
    "participation_summary": [
-    "RTX 5080 응모는 PC방 전용 정보 교환소에서만 가능. PC방 이용료 별도",
-    "비밀 상자 1회 응모에 60 DP 필요. DP 획득 속도는 플레이 방식에 따라 다름"
+    "럭키드로우 뽑기",
+    "게임 플레이로 DP 모아 PC방에서 응모"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 30000,
@@ -22844,7 +22915,8 @@
    "official_url": "https://www.megastudy.net/teacher_v2/t_promotion/202612_pr/1215_khs_jyr/main.asp",
    "eligibility_summary": "메가스터디 회원",
    "participation_summary": [
-    "메가스터디 회원 댓글 참여"
+    "메시지 작성",
+    "SNS 댓글"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 200000,
@@ -22917,8 +22989,8 @@
    "official_url": "https://www.instagram.com/p/Dg6TGM4ymVI/",
    "eligibility_summary": "중앙대학교의료원 인스타그램 팔로워, 기존 팔로워도 참여 가능",
    "participation_summary": [
-    "팔로우 화면 캡처와 구글폼 제출 필요",
-    "1·2등 경품은 제세공과금 발생 안내 있음"
+    "인스타그램 팔로우",
+    "선택: 유튜브 구독"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 400000,
@@ -22998,9 +23070,8 @@
    "official_url": "https://sangjufestival.com",
    "eligibility_summary": "만 19세 이상 전 국민, 개인·팀·법인·단체 참가 가능(법인·기관·단체는 사업자등록증 등 증빙 제출 필수)",
    "participation_summary": [
-    "성인만 참여 가능",
-    "A4 30쪽 이내 제안서와 3쪽 요약본, 본선 진출 시 온라인 투표와 PPT 발표평가",
-    "참가 신청 및 서약서 등 제출"
+    "제안서 작성·제출",
+    "투표 참여"
    ],
    "prerequisite_tags": [
     "만 19세 이상"
@@ -23098,8 +23169,9 @@
    "official_url": "https://www.instagram.com/p/Dg2u45-Bk6b/",
    "eligibility_summary": "대한민국 거주 만 19세 이상, 1인 1회 응모",
    "participation_summary": [
-    "Mixtape 가입 후 테이프를 보내고 캡처를 DM으로 제출해야 하며, 캡처에서 이름·연락처·링크를 가려야 한다",
-    "대한민국 거주 만 19세 이상, 1인 1회 응모 (프리티켓 요약 기준)"
+    "회원가입",
+    "메시지 작성",
+    "인스타그램 팔로우"
    ],
    "prerequisite_tags": [
     "만 19세 이상"
@@ -23172,7 +23244,8 @@
    "official_url": "https://www.instagram.com/p/DhPt0YMmNoQ/",
    "eligibility_summary": "마이리얼트립(@myrealtrip)과 하와이 관광청 한국 공식 계정(@gohawaiikr)을 팔로우하고 사연 댓글을 남긴 인스타그램 이용자. 팔로우 미확인 시 당첨 취소 가능",
    "participation_summary": [
-    "두 계정 팔로우와 댓글 필요"
+    "SNS 팔로우·댓글",
+    "선택: SNS 스토리 공유"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 2500000,
@@ -23227,7 +23300,8 @@
    "official_url": "https://www.instagram.com/p/Dg-c9nePMPW/",
    "eligibility_summary": "공식 인스타그램 팔로워",
    "participation_summary": [
-    "친구 태그 시 추가 응모 기회"
+    "SNS 팔로우",
+    "SNS 댓글·좋아요"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 100000,
@@ -23300,8 +23374,7 @@
    "official_url": "https://www.chest-contest.co.kr/",
    "eligibility_summary": "사회문제 해결에 관심 있는 국민 누구나, 개인·5인 이내 팀·기관·단체 신청 가능",
    "participation_summary": [
-    "A4 2매 분량 제안서를 공모 홈페이지로 제출",
-    "제안서와 함께 동의서 제출"
+    "제안서 작성·제출"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 2000000,
@@ -23381,8 +23454,8 @@
    "official_url": "https://www.saramin.co.kr/zf_user/promotion/attend-promo",
    "eligibility_summary": "사람인 개인회원, 앱에서 매일 출석체크. 20일 이상 출석 시 최고 경품 추첨 대상",
    "participation_summary": [
-    "회원정보에 휴대폰·이메일 등록 필요, 탈퇴 시 제외",
-    "기간 내 20일 이상 출석체크해야 최고 경품 대상"
+    "회원가입",
+    "매일 출석 체크"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1990000,
@@ -23480,8 +23553,7 @@
    "official_url": "https://www.instagram.com/p/Dg6L8GjSeLI/",
    "eligibility_summary": "전국 대학(원) 재학생 및 휴학생(마감일 기준), 1인 1편",
    "participation_summary": [
-    "20초 내외 AI 제작 영상 온라인 접수",
-    "대학(원) 재학·휴학 증빙 가능자"
+    "영상 제작·제출"
    ],
    "prerequisite_tags": [
     "대학생·대학원생"
@@ -23563,7 +23635,9 @@
    "official_url": "https://kancho-event.com",
    "eligibility_summary": "칸쵸 이벤트 제품에서 악당 캐릭터 10종을 모두 찾아 제품 패키지 QR 또는 인스타그램 필수 해시태그 인증으로 응모한 소비자 중 추첨",
    "participation_summary": [
-    "악당 10종 수집 필요, 중복 출현으로 구매 수량 편차 큼"
+    "이벤트 제품에서 찾기",
+    "인스타그램 공개 게시",
+    "제품 구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1292295,
@@ -23654,7 +23728,7 @@
    "official_url": "https://www.instagram.com/p/DhMj3TFEV3g/",
    "eligibility_summary": "구매 없이 참여 가능. 휴롬 메가페스타 기획전 제품으로 합산 100만원 이하 장바구니를 구성해 응모폼으로 응모",
    "participation_summary": [
-    "총 100만원 이하로 장바구니를 구성하고 캡처와 선택 이유 제출. 실제 구매 불필요"
+    "합산 100만원 이하 장바구니 구성"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -23727,8 +23801,9 @@
    "official_url": "https://www.instagram.com/p/DgepoEikrwf/",
    "eligibility_summary": "만 19세 이상 KB차차차 정회원 및 마케팅 수신 동의 고객",
    "participation_summary": [
-    "만 19세 이상 회원 대상",
-    "KB차차차 회원 필요"
+    "투표 참여",
+    "친구에게 공유",
+    "고객 회원가입"
    ],
    "prerequisite_tags": [
     "만 19세 이상"
@@ -23819,8 +23894,10 @@
    "official_url": "https://m.megastudy.net/event/2025/1119_mc33096/main.asp",
    "eligibility_summary": "메가클럽 멤버십 멤버. 선착순 GS25 상품권은 2026-12-17 이후 신규 가입 멤버, 아이패드 래플은 신규·기존 멤버 중 메가패스 수강생, 활동 이벤트는 신규·기존 멤버 대상",
    "participation_summary": [
-    "멤버십 가입 필요",
-    "아이패드 래플은 메가패스 수강생 한정"
+    "메가클럽 멤버십 가입",
+    "강의 수강",
+    "쿠폰 사용",
+    "신규 회원가입"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 650000,
@@ -23918,7 +23995,8 @@
    "official_url": "https://www.instagram.com/p/DhO0vRKkm10/",
    "eligibility_summary": "렌트리 로그인 후 메시지 수신 동의 시 응모권 지급, 원하는 경품에 응모권 투입. 인스타그램 팔로우·댓글 등으로 추가 응모권 가능",
    "participation_summary": [
-    "로그인 및 메시지 수신 동의 시 응모권 1장"
+    "선택: 인스타그램 팔로우·댓글",
+    "선택: 견적 상담"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1046490,
@@ -24000,8 +24078,8 @@
    "official_url": "https://www.instagram.com/p/DhRmsvBmEnx/",
    "eligibility_summary": "다방 앱 이용자. 가상 카드 뽑기는 누구나(미당첨 시 1일 1회 재참여), 월세 지원금 추첨은 기간 내 다방페이-월세카드결제 서비스를 최초로 등록한 회원 대상",
    "participation_summary": [
-    "100만원 경품 추첨은 월세 카드결제 서비스 최초 등록 회원만 대상. 실제 월세 납부 계약과 카드 등록이 전제이며 이용 수수료 3.3%가 붙는다",
-    "이벤트는 다방 앱에서 진행"
+    "월세 카드결제",
+    "매일 반복 참여 가능"
    ],
    "prerequisite_tags": [
     "월세 임대차 계약"
@@ -24101,7 +24179,9 @@
    "official_url": "https://www.instagram.com/p/DhEyAWDk-Fd/",
    "eligibility_summary": "인스타그램 이용자. 최소 참여 인원 100명 미충족 시 취소 가능. 당첨 시 2027년 1월 이후 이용, 세부 숙소·객실은 당첨 후 안내. 숙박 후 영수증 리뷰 1건과 숙소 사진 15~20장을 이용 종료 후 7일 이내 제출해야 함",
    "participation_summary": [
-    "공식 계정 팔로우와 댓글 등 참여 필요"
+    "인스타그램 팔로우·댓글·좋아요",
+    "숙박 이용",
+    "사진·이미지 제작·제출"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 0,
@@ -24156,8 +24236,8 @@
    "official_url": "https://news.coupang.com/archives/69418/",
    "eligibility_summary": "쿠팡 와우카드(Visa 국내외 겸용) 보유 고객. 쿠팡 앱 행사 페이지에서 참여 신청 후 1만원 결제마다 응모권 1장(쿠팡·쿠팡이츠·쿠팡플레이)/3장(일반 가맹점)/5장(온누리상품권 가맹 소상공인 매장) 지급",
    "participation_summary": [
-    "1만원 결제마다 응모권 1~5장(가맹점 유형별 차등)",
-    "와우카드 발급 및 유지 필요"
+    "쿠팡 와우카드 1만원 결제마다 응모권 (가맹점별 1~5장)",
+    "게임 플레이"
    ],
    "prerequisite_tags": [
     "쿠팡 와우카드 보유",
@@ -24231,8 +24311,8 @@
    "official_url": "https://junior.mbest.co.kr/pub_event/event/00000876/",
    "eligibility_summary": "엘리하이 회원(무료체험 회원 포함)",
    "participation_summary": [
-    "무료체험 회원 포함",
-    "공유 URL이 많을수록 당첨 확률 상승"
+    "선택: 공유해 당첨 확률 높이기",
+    "무료체험 신청"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 700000,
@@ -24294,8 +24374,8 @@
    "official_url": "https://www.instagram.com/p/DhHMi0SBXV2/",
    "eligibility_summary": "매장에서 금 매입·매도 후 응모한 고객",
    "participation_summary": [
-    "매입·매도 고객 대상",
-    "이름·전화번호 응모"
+    "매장 방문",
+    "이름 제안"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 180000,
@@ -24375,8 +24455,8 @@
    "official_url": "https://www.kriss.re.kr/board.es?mid=a10503000000&bid=0002&list_no=63973&act=view",
    "eligibility_summary": "대한민국 국민 누구나, 개인 또는 팀 참가 가능(대표자 명의 접수)",
    "participation_summary": [
-    "일상을 숫자와 단위로 측정해 소개하는 영상, 이메일 접수",
-    "신청서·작품설명서와 영상 파일 제출"
+    "숏폼 영상 제작·제출",
+    "오프라인 방문"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -24456,9 +24536,7 @@
    "official_url": "https://survey.keis.or.kr/madang/notice/Read.jsp?ntt_id=6130",
    "eligibility_summary": "전문가 부문: 교수·연구위원·연구원 등(대학원생 공동연구 가능). 학생 부문: 국내외 대학·대학원 재학생·휴학생(수료·졸업예정 포함), 학술대회 개최일 기준 학생 신분, 교수 공동연구 시 학생 부문 불가",
    "participation_summary": [
-    "청년패널·고령화연구패널 등 자료 활용 논문",
-    "A4 2매 이내 계획서와 이력서 이메일 제출, 이후 논문 제출과 학술대회 발표",
-    "연락처 포함 이력서 첨부"
+    "연구계획서·논문 제출"
    ],
    "prerequisite_tags": [
     "대학·대학원 재학생·휴학생"
@@ -24556,8 +24634,10 @@
    "official_url": "https://www.instagram.com/p/DhMWm0WE4FR/",
    "eligibility_summary": "본 이벤트: KB증권 M-able에서 국내주식을 타사에서 이전(순입고)하는 고객, 자산유지 2027-02-26까지 순입고 금액의 80% 이상. 코스피 응원 혜택은 시작일 대비 코스피 상승 시에만 추첨 진행. 댓글 퀴즈는 인스타그램 댓글 참여자(친구 태그 시 우선 선정).",
    "participation_summary": [
-    "순입고 금액 구간별 최대 300만원, 자산유지 80% 완화 안내",
-    "2027년 2월 26일까지 유지"
+    "주식 이전",
+    "2027-02-26까지 잔고 유지",
+    "인스타그램 댓글·친구 태그",
+    "퀴즈 정답 제출"
    ],
    "prerequisite_tags": [
     "타사 국내주식 보유"
@@ -24648,9 +24728,8 @@
    "official_url": "https://www.instagram.com/p/DhEj2Q5nwTt/",
    "eligibility_summary": "원도심 문화의거리 영수증 제출자(그 주 합계 10만원 경품추첨, 그날 합계 3만원 매일 선물뽑기) 및 시크릿 윈터랜드·의림지 게임 이벤트 참여자(영수증 불필요)",
    "participation_summary": [
-    "주간 추첨 조건",
-    "일일 선물 추첨 조건",
-    "현장 방문 필요"
+    "매일 선물 뽑기",
+    "현장 참여"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 700000,
@@ -24782,8 +24861,7 @@
    "official_url": "https://www.instagram.com/p/DhMYAynAgNL/",
    "eligibility_summary": "전국 대학생 및 대학원생(휴학생 포함)",
    "participation_summary": [
-    "바스룸티슈·미용티슈·키친타월 등 최대 3개 품목 패키지 디자인 제출",
-    "대학·대학원 재학 또는 휴학"
+    "디자인 제작·제출"
    ],
    "prerequisite_tags": [
     "대학생·대학원생"
@@ -24883,9 +24961,9 @@
    "official_url": "https://www.gomlab.com/contest/detail?id=994",
    "eligibility_summary": "도리당 매장·포장·배달 이용 고객 누구나, 1인 3작품까지",
    "participation_summary": [
-    "매장·포장·배달 이용 고객 대상",
-    "사진·숏폼·AI 영상 공개 게시 또는 배달앱 사진 리뷰, 카카오채널로 접수",
-    "게시물을 결과 발표일까지 공개 상태 유지"
+    "영상 제작·제출",
+    "카카오채널 공개 게시·친구 추가",
+    "리뷰 작성"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 2000000,
@@ -24981,7 +25059,8 @@
    "official_url": "https://www.instagram.com/p/DhFLBV4Sj17/",
    "eligibility_summary": "이벤트 기간(2026-12-22~2027-01-31) 내 신규 등록 수강생. 등록 과정 및 결제 금액에 따라 제공 경품이 다르며 경품별 세부 지급·이용 조건은 별도 안내",
    "participation_summary": [
-    "신규 등록자 대상 성격, 세부 조건은 공식 문의 필요"
+    "결제",
+    "강의 수강"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 0,
@@ -25063,8 +25142,8 @@
    "official_url": "https://troaming-event.co.kr/mytrip",
    "eligibility_summary": "만 14세 이상 SKT 고객. 여행 국가·출발일·동행 유형 등록 후 2026-12-11~2027-03-31 여행 기간에 바로(baro) 로밍 이용 시 월별 추첨 자동 응모",
    "participation_summary": [
-    "만 14세 이상 SKT 고객",
-    "2027-03-31까지 바로 로밍 이용 시 추첨 대상"
+    "여행 일정 등록",
+    "요금제 이용"
    ],
    "prerequisite_tags": [
     "만 14세 이상",
@@ -25147,8 +25226,8 @@
    "official_url": "https://liftinnovations.cc/zmergency/preorder/terms/versions/2026-11-05",
    "eligibility_summary": "만 14세 이상 대한민국 거주자",
    "participation_summary": [
-    "대한민국 거주자만 대상",
-    "서버에 플레이 완료 기록 접수 필요"
+    "게임 플레이 완료",
+    "게임 회원가입"
    ],
    "prerequisite_tags": [
     "만 14세 이상"
@@ -25221,7 +25300,7 @@
    "official_url": "https://www.instagram.com/p/Dg97LS3EzhY/",
    "eligibility_summary": "공식 홈페이지에서 예약(2026-12-15~2027-01-31)하고 2027-01-01~01-31 투숙한 고객. 투숙 시 자동 응모, 1박당 응모권 1개",
    "participation_summary": [
-    "예약 2026-12-15~2027-01-31, 숙박 2027년 1월"
+    "호텔 숙박 이용"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 180000,
@@ -25294,8 +25373,8 @@
    "official_url": "https://www.youtube.com/watch?v=T4TqVNJmXpc",
    "eligibility_summary": "유튜브 채널 구독자",
    "participation_summary": [
-    "댓글과 구글폼 모두 완료해야 응모",
-    "2027년 2월 숙박, 금·토·공휴일 체크인 제한"
+    "SNS 구독·댓글·좋아요",
+    "출석 체크"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 150000,
@@ -25357,7 +25436,7 @@
    "official_url": "https://www.daangn.com/kr/business-post/%EC%9D%BC%EC%9A%94%EC%9D%BC-%EC%98%A4%ED%94%88-%EC%83%88%EB%B2%BD5%EC%8B%9C-%EA%B0%9C%EC%9E%A5-3-1%EA%B0%9C%EC%9B%94-19-9%EB%A7%8C-it411w6qhop9/",
    "eligibility_summary": "2026-12-01~2027-01-31 라이즈짐 초월(경기 광주시 초월읍) 등록 회원",
    "participation_summary": [
-    "이벤트 기간 등록 회원 대상. 알뜰 회원권 3개월 13.9만원부터, 연말 특가 올인원 3+1개월 19.9만원(VAT 별도)"
+    "헬스장 회원권 등록"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -25412,8 +25491,9 @@
    "official_url": "https://www.millie.co.kr/v4/event/happy-book-year?book=6112076&letter=f9lme9mp",
    "eligibility_summary": "EVENT01 디지털 굿즈는 누구나, EVENT02 이북리더기 추첨은 공식 계정을 팔로우한 만 14세 이상 밀리의서재 회원(공개 계정 필요)",
    "participation_summary": [
-    "밀리의서재 회원만 응모",
-    "공식 계정 팔로우 필수"
+    "소원 메시지 작성",
+    "친구에게 공유",
+    "인스타그램 팔로우·공개 게시·스토리 공유"
    ],
    "prerequisite_tags": [
     "만 14세 이상"
@@ -25495,8 +25575,8 @@
    "official_url": "https://www.onestopsamsungpop.co.kr/event/pension-irp/",
    "eligibility_summary": "이벤트1(IRP)·이벤트2(연금저축)는 2026년 10월 말 기준 해당 계좌 잔고 10만원 미만 또는 정상계좌 미보유 고객. 이벤트3(연금저축 이전)은 이벤트2 대상 중 연금저축 200만원 이상 순입금 고객. DC 혜택은 DC 계좌 신규 개설 고객(신청·SMS 마케팅 동의·지급시점까지 정상계좌 유지). 혜택은 조건 충족 시 중복 지급 가능하나 IRP+DC는 2027년 누적 3만원 한도.",
    "participation_summary": [
-    "1천만원 이상 3천만원 미만 5만원, 이후 3천만원당 10만원 추가, 1.8억원 이상 최대 60만원",
-    "이전 혜택은 연금저축 순입금 200만원 이상 등 선행 조건 안내"
+    "연금저축 순입금",
+    "일정 기간 잔고 유지"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 600000,
@@ -25639,8 +25719,8 @@
    "official_url": "https://www.onestopsamsungpop.co.kr/event/isa/",
    "eligibility_summary": "삼성증권 중개형 ISA 만기자금을 만기일로부터 60일 이내(의무보유기간 3년 경과 후 해지한 경우 해지일로부터 60일 이내)에 연금저축 또는 IRP로 100만원 이상 전환하고, 이벤트 신청·마케팅 수신에 동의해 경품 지급 시점까지 신청·동의·정상계좌를 유지한 고객. IRP 경품은 2027년 삼성증권 특별이익이 0원인 고객만 대상(연간 누적 3만원 한도)",
    "participation_summary": [
-    "연금저축/IRP 전환금액에 따라 응모권 차등, 최소 전환 100만원 안내",
-    "경품 지급 시까지 신청과 마케팅 동의 및 정상계좌 유지"
+    "연금 자산 이전 100만원 이상",
+    "선택: ISA 계좌 개설"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 2300000,
@@ -25738,7 +25818,7 @@
    "official_url": "https://www.shinhancard.com/pconts/html/benefit/event/2015037_2239.html",
    "eligibility_summary": "마케팅 전체 동의 및 카드 사용 이력 조건 충족 후 응모",
    "participation_summary": [
-    "응모 후 10만원 이상 사용"
+    "Hi-Point Plan+ 카드 결제 10만원 이상"
    ],
    "prerequisite_tags": [
     "신한 Hi-Point Plan+ 카드 보유"
@@ -25840,7 +25920,8 @@
    "official_url": "https://www.instagram.com/p/DhMnGHpDwRI/",
    "eligibility_summary": "공개 인스타그램 계정 이용자. 워커힐 공식 계정(@walkerhillhotel) 팔로우+게시물 좋아요, 워커힐에서 경험한 2027년 첫 순간을 사진/영상으로 필수 해시태그 #워커힐호텔 #2027워커힐과 함께 개인 피드에 업로드(참여 완료 댓글 시 당첨 확률 UP, 비공개 계정 불가)",
    "participation_summary": [
-    "공식 계정 팔로우와 댓글 등 참여 필요"
+    "인스타그램 팔로우",
+    "인스타그램 댓글·공개 게시·좋아요"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 350000,
@@ -25913,7 +25994,7 @@
    "official_url": "https://ax.kt.com/eeumcube",
    "eligibility_summary": "지원 셋톱박스(지니TV 3/4/A/A2 등)를 사용하는 지니TV 고객",
    "participation_summary": [
-    "지원 셋톱박스 사용 지니TV 고객 한정"
+    "지니TV 음성 질문 체험"
    ],
    "prerequisite_tags": [
     "KT 지니TV 가입고객"
@@ -25997,9 +26078,7 @@
    "official_url": "https://m.alba.co.kr/event/2026/Evt_721",
    "eligibility_summary": "고3 회원(2008년생) 또는 2027학년도 수능 수험생, 휴대폰 인증 회원. 이력서 작성 후 앱에서 응모",
    "participation_summary": [
-    "2008년생 고3 또는 2027학년도 수능 수험생",
-    "응모 기간 내 알바천국 통해 지원한 알바에서 4주 이상 근무, 1회 월급 50만원 이상이어야 인정",
-    "학생증/수험표, 근로계약서, 통장 내역, 신분증, 통장 사본 제출"
+    "구직 지원·근무"
    ],
    "prerequisite_tags": [
     "고3·2027학년도 수능 수험생"
@@ -26070,8 +26149,8 @@
    "official_url": "https://www.instagram.com/p/DgM3k-Wkidz/",
    "eligibility_summary": "개인 SNS(X·인스타그램) 전체공개 계정 보유자. EVENT1은 칸쵸 호빵 속 이름 사진, EVENT2는 문예 작품을 필수 해시태그와 함께 게시. @lottewellfood 팔로우 필요(미팔로우 시 당첨 확인 어려움), 발표일까지 전체공개 유지, 국내 배송만 가능",
    "participation_summary": [
-    "칸쵸 호빵 구매",
-    "필수 해시태그 게시"
+    "인스타그램 팔로우·공개 게시",
+    "제품 구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 100000,
@@ -26187,8 +26266,10 @@
    "official_url": "https://www.instagram.com/p/DhCEVvsPRcL/",
    "eligibility_summary": "핵밥 신메뉴 주문 후 네이버 영수증 리뷰 작성 고객(스크래치 카드 방식, 세부 조건은 공식 게시물 이미지 기준)",
    "participation_summary": [
-    "신메뉴 주문이 전제",
-    "영수증 리뷰 작성 필요"
+    "신메뉴 주문",
+    "영수증 리뷰 작성",
+    "스크래치 카드 긁기",
+    "사진·이미지 제작·제출"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 3290000,
@@ -26268,7 +26349,8 @@
    "official_url": "https://www.lguplus.com/benefit-event/ongoing/80",
    "eligibility_summary": "U+공식온라인스토어에서 가입 상담 신청 또는 온라인 가입으로 인터넷+IPTV에 가입하고 2027-02-26까지 설치 완료한 고객(본 추첨 자동 응모, 기간 2026-12-14~2027-02-01). 추가 상품권 10만원 추첨은 2026-12-01~12-31 본 이벤트 페이지 통해 인터넷+IPTV 신규 가입 완료한 고객 중 1,000명",
    "participation_summary": [
-    "U+인터넷 신규 가입·설치 필요"
+    "신규 회원가입 또는 견적 상담",
+    "견적 상담"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1120000,
@@ -26404,9 +26486,9 @@
    "official_url": "https://ra.speakingmax.com/DA/landing/nc2368/index.html?_NC=2368",
    "eligibility_summary": "돈버는학습 가입자 중 이벤트 기간 내 누적 14일 이상 학습한 사람(연속 학습 불필요)이 스페셜 추첨에 자동 응모",
    "participation_summary": [
-    "스피킹맥스·맥스AI 이용 신청 시 함께 구매하는 유료 서비스이며 월 이용료가 발생하는 24개월 렌탈 상품으로 안내됨. 정확한 총 계약금액은 상담을 통해 정해져 공식 페이지에 미표기",
-    "이벤트 기간 내 누적 14일 이상 학습 시 자동 응모, 연속 학습 불필요",
-    "제세공과금 22%는 당첨자 본인 부담이며 별도 납부 후 경품 수령"
+    "견적 상담",
+    "강의 수강",
+    "항공권 구매"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1300000,
@@ -26520,8 +26602,8 @@
    "official_url": "https://store.emart.com/news/notice_view.do?seq=72615",
    "eligibility_summary": "이마트 통영점에서 이마트앱 포인트 적립 및 5만원 이상 구매 고객. 1일 1회, 당일 영수증만 인정, 미성년자 응모 불가. 추첨 2027-02-11 15:00",
    "participation_summary": [
-    "5만원 이상 구매, 합산 불가",
-    "통영점 방문 필요"
+    "5만원 이상 구매",
+    "매장 방문"
    ],
    "prerequisite_tags": [
     "만 19세 이상"
@@ -26621,9 +26703,8 @@
    "official_url": "https://www.instagram.com/p/DhFeJ9tkzbc/",
    "eligibility_summary": "더앤리조트 공식 인스타그램 계정을 팔로우하고 이벤트 게시물에 퀴즈 정답 댓글을 남긴 응모자 중 추첨",
    "participation_summary": [
-    "더앤리조트 공식 인스타그램 계정 팔로우",
-    "공식 게시물에 댓글 작성",
-    "이벤트 게시물에 퀴즈 정답 댓글 작성"
+    "인스타그램 팔로우",
+    "퀴즈 정답 댓글"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 0,
@@ -26728,7 +26809,7 @@
    "official_url": "https://www.seowon.ac.kr/bbs/seowon/44/95522/artclView.do",
    "eligibility_summary": "2027학년도 서원대학교 수시·정시 지원자 전체",
    "participation_summary": [
-    "2027학년도 수시·정시 지원자만 참여"
+    "수시·정시 원서접수"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 650000,
@@ -26828,8 +26909,8 @@
    "official_url": "https://www.kosin.ac.kr/myw/index.php?pCode=MN9000040&mode=view&idx=47185",
    "eligibility_summary": "고신대학교 2027학년도 수시모집 지원자 중 최종 등록자",
    "participation_summary": [
-    "2027학년도 최종 등록자만 대상",
-    "회원가입 후 테스트 3종 완료"
+    "진학정보 회원가입",
+    "테스트 3종 완료"
    ],
    "prerequisite_tags": [
     "고신대학교 최종 등록자"
@@ -26893,9 +26974,9 @@
    "official_url": "https://securities.miraeasset.com/mw/mki/mki7000/v01.do?cs_ecis_id=202612006&mod=S",
    "eligibility_summary": "중개형 ISA 보유 고객(다이렉트·영업점 모두), 이벤트 신청 필수, 국내 거주 개인(법인·당사 임직원·재외국민·외국인 제외). 이벤트 기간 중 타사 이전 이력자, 해지 후 재개설자 제외. 혜택 간 중복 지급 불가",
    "participation_summary": [
-    "혜택2(500만원 이상 순입금) 충족 시 10g·1돈 추첨 대상",
-    "타사 ISA 이전 금액 2배 인정",
-    "2027-03-31까지 유지"
+    "자산 입금",
+    "ISA 계좌 개설 또는 ISA 순입금",
+    "2027-03-31까지 잔고 유지"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1558900,
@@ -27045,9 +27126,7 @@
    "official_url": "https://www.dbifc.co.kr/fec/fecInfo/handbook",
    "eligibility_summary": "개인 1명 또는 2인 1팀. 국내외 대학생(2026년 2학기 기준 재학·휴학·수료·졸업유예 가능) 및 국내외 대학원생(석사과정 또는 석박사 통합과정 4학기까지). 신청서 접수 2026-12-01~2027-02-28, 응모작 접수 2027-02-01~02-28",
    "participation_summary": [
-    "학적 자격 요건 충족 필요",
-    "신청서 선접수 후 응모작 제출의 2단계 구조",
-    "신청서 인적사항 제출"
+    "연구계획서·논문 제출"
    ],
    "prerequisite_tags": [
     "대학생·대학원생"
@@ -27163,8 +27242,7 @@
    "official_url": "https://www.instagram.com/p/DhE8pKWj-lu/",
    "eligibility_summary": "NH올원뱅크 또는 개인스마트뱅킹으로 건당 미화 500달러 상당액 이상 해외송금한 개인 고객. 송금 후 앱에서 이벤트 응모하며 거래 횟수가 많을수록 당첨 확률 상승",
    "participation_summary": [
-    "건당 미화 500달러 상당액 이상 해외송금",
-    "NH올원뱅크 또는 개인스마트뱅킹 개인 고객"
+    "건당 500달러 이상 해외송금"
    ],
    "prerequisite_tags": [
     "NH농협은행 모바일뱅킹 이용자"
@@ -27255,8 +27333,10 @@
    "official_url": "https://www.instagram.com/reel/Dggi2leSHVd/",
    "eligibility_summary": "롯데하이마트 주요 50개 매장에서 G304 럭키박스(32,900원, 총 3,000개 한정, 2026년 12월 판매·소진 시 종료)를 구매한 고객. PS5 Pro 추첨은 2027-02-28까지 QR 구매 인증 응모자 대상",
    "participation_summary": [
-    "32,900원 럭키박스 구매 필요",
-    "전국 50개 매장 한정"
+    "매장 방문",
+    "구매",
+    "스크래치 카드 긁기",
+    "SNS 공개 게시"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1290000,
@@ -27381,8 +27461,8 @@
    "official_url": "https://sw.jj.ac.kr/sw/community/notice.do?mode=view&articleNo=537993",
    "eligibility_summary": "전주대학교 구성원",
    "participation_summary": [
-    "전주대학교 구성원만 대상",
-    "수강 후 후기 제출 필요"
+    "강의 수강",
+    "리뷰 작성"
    ],
    "prerequisite_tags": [
     "전주대학교 구성원"
@@ -27482,9 +27562,8 @@
    "official_url": "https://etcimg.kbsec.com/html/design/20261112140216/notice.html",
    "eligibility_summary": "KB증권 중개형ISA 고객. 이벤트 신청 필수, 개인(신용)정보 선택동의 필요. 개인 입금 순입금(입금-출금) 구간별 백화점 상품권 최대 40만원과 타증권사·은행 ISA 이전 구간별 백화점 상품권 최대 100만원은 중복 지급되며, 합산 140만원은 개인 입금 5,000만원 이상(40만원 구간)과 은행 ISA 이전 1억원 이상(100만원 구간)을 동시에 충족할 때만 가능하다. 신규 고객 10만원 이상 순입금 시 백화점 상품권 2만원, 미거래 중개형ISA 보유 고객 신청 시 주식쿠폰 10만원, 추첨 총 2,027명 별도. 2027-03-01~03-31 잔고 유지 필요, 기간 중 해지 시 제외(만기 해지 예외)",
    "participation_summary": [
-    "개인 입금 순입금(입금-출금) 100만원 이상부터 구간별 백화점 상품권 1만~40만원, 타증권사·은행 ISA 이전 100만원 이상부터 구간별 백화점 상품권 3만~100만원(같은 구간이면 은행 이전이 더 큼). 두 혜택은 중복 지급되며, 합산 140만원은 개인 입금 5,000만원 이상과 은행 ISA 이전 1억원 이상을 동시에 충족할 때만 가능하다",
-    "2027-03-01~03-31 잔고 유지. 기간 중 해지 시 혜택 제외(만기 해지 예외), 혜택 지급 2027-04-27~04-30",
-    "이벤트 신청 필수, 개인(신용)정보 선택동의 필요. 백화점 상품권은 롯데·현대·신세계 중 선택하며 미선택 시 신세계 상품권 지급"
+    "자산 입금 또는 이전",
+    "일정 기간 잔고 유지"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1500000,
@@ -27841,10 +27920,10 @@
    "official_url": "https://kakaobankcontent.com/services/campaigns/2612-travel",
    "eligibility_summary": "만 17세 이상 내국인 카카오뱅크 고객(원화통장·외화통장 보유, 트래블 체크카드 1인 1장). 랜덤 달러·해외여행보험 할인 쿠폰·친구에게 공유하기 경품 추첨은 각각 다른 혜택으로 조건 충족 시 중복 수령 가능",
    "participation_summary": [
-    "만 17세 이상 카카오뱅크 고객",
-    "여행 지원금은 본인 명의 카카오뱅크 대표 원화 입출금계좌로 2027-03-15 이후 순차 입금",
-    "내 공유 링크로 친구가 최초 방문할 때마다 응모권 1장, 동일인 중복 방문 제외",
-    "기타소득 신고 및 제세공과금 처리를 위해 동의한 고객만 공유 참여 가능"
+    "트래블 체크카드 발급",
+    "신규 외화통장 개설",
+    "트래블 체크카드 결제",
+    "친구에게 공유"
    ],
    "prerequisite_tags": [
     "만 17세 이상"
@@ -27958,7 +28037,7 @@
    "official_url": "https://www.shinsegaegroupnewsroom.com/w-concept-opens-holiday-gift-shop/",
    "eligibility_summary": "공식 뉴스룸에 응모 자격 미공시. 온라인 W홀리데이 기획전 래플로 100여 명 추첨 안내만 있음",
    "participation_summary": [
-    "W컨셉 회원 참여 추정"
+    "온라인 기획전 래플 응모"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 250000,
@@ -28031,8 +28110,8 @@
    "official_url": "https://www.ilovegohyang.go.kr/featured/eventDetail.html?pages=5955",
    "eligibility_summary": "2026-11-10부터 숙박권 소진 시까지 부여군에 10만원 이상 고향사랑기부한 기부자(주민등록 주소지 지자체 기부 불가). 기부 순번이 100의 배수인 기부자 중 선착순 50명 선정",
    "participation_summary": [
-    "본인 주민등록 주소지 외 지자체에 1회 10만원 이상 기부",
-    "주민등록 주소지 광역·기초 지자체에는 기부 불가"
+    "10만원 이상 기부",
+    "선착순 마감 전 참여"
    ],
    "prerequisite_tags": [
     "부여군 외 주소 거주"

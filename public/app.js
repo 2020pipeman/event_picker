@@ -16,7 +16,7 @@ function load() {
   } catch { return fresh(); }
 }
 function fresh() {
-  return { states: {}, interests: ["아이패드"], tasteText: "",
+  return { states: {}, interests: [], tasteText: "",
            cash: { enabled: false, min: 1000000, cats: ["cash","gift_card"] } };
 }
 function save() { localStorage.setItem(LS_KEY, JSON.stringify(me)); }
@@ -69,7 +69,7 @@ function tasteScore(e) {
 function factorRow(factors, sign) {
   if (!factors.length) return "";
   const shown = factors.slice(0, 3).map((f) =>
-    `<span class="factor-chip">${esc(f.label)} <b>${f.delta > 0 ? "+" : "−"}${Math.abs(f.delta)}</b></span>`).join("");
+    `<span class="factor-chip">${esc(f.label)}</span>`).join("");
   const rest = factors.length > 3 ? `<span class="factor-chip more">+${factors.length - 3}개</span>` : "";
   return `<div class="factor-row ${sign}"><span class="factor-sign" aria-hidden="true">${sign === "plus" ? "+" : "−"}</span>${shown}${rest}</div>`;
 }
