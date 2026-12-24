@@ -428,6 +428,10 @@ function render() {
     (b.e.max_prize_value_krw || 0) - (a.e.max_prize_value_krw || 0));
   if (ui.sort === "deadline") list.sort((a, b) =>
     String(a.e.deadline_at).localeCompare(String(b.e.deadline_at)));
+  if (ui.sort === "latest") list.sort((a, b) =>
+    String(b.e.added_at || "").localeCompare(String(a.e.added_at || ""))
+    || String(a.e.deadline_at || "9999").localeCompare(String(b.e.deadline_at || "9999"))
+    || String(a.e.title).localeCompare(String(b.e.title), "ko"));
   $("count").hidden = !hasInterestSetting();
   $("count").textContent = `목록 ${list.length}건`;
   $("list").innerHTML = list.length ? list.slice(0, 100).map(({ e, t }) => {

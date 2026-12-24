@@ -9,7 +9,7 @@
   python3 scripts/convert_seed.py --from-event-db ~/workspace/event-db
   python3 scripts/convert_seed.py --from-getstate ./getstate-export.json
 """
-import argparse, hashlib, json, pathlib, re, sys
+import argparse, datetime, hashlib, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
@@ -218,7 +218,61 @@ def raw_participation_steps(raw):
     return [c.get("description") or c.get("title") for c in (raw.get("conditions") or [])
             if c.get("description") or c.get("title")]
 
-def normalize(raw):
+
+def added_at(raw, key):
+    """DB 추가일: 원본 created/added/imported가 있으면 쓰고, 없으면
+    dedupe_key에 박힌 날짜(kr-YYYYMMDD-, kr-all-YYYYMMDD- 등)를 쓴다."""
+    for field in ("added_at", "addedAt", "created_at", "createdAt",
+                  "imported_at", "importedAt"):
+        value = raw.get(field)
+        if value:
+            return str(value)
+    m = re.search(r"(20\d{2})(\d{2})(\d{2})", key or "")
+    if m:
+        try:
+            return datetime.date(int(m.group(1)), int(m.group(2)),
+                                 int(m.group(3))).isoformat()
+        except ValueError:
+            return None
+    return None
+
+
+# dedupe_key에 날짜가 없는 초기 건의 추가일 (event-db 파일 기준 확인).
+ADDED_AT_OVERRIDES = {
+    "sinan-1004-name-2026": "2026-12-23",
+    "emart-ai-cart-2026": "2026-12-23",
+    "byd-merry-christmas-2026": "2026-12-23",
+    "shinhan-utility-autopay-2026": "2026-12-23",
+    "shinhan-hi-point-iphone-duo-2027": "2026-12-23",
+    # 2026-12-24 매일 업데이트 신규 4건 (events_daily_2026-12-24.json)
+    "import-e04ce90e8590a17d": "2026-12-24",
+    "import-4ee285a3636d7635": "2026-12-24",
+    "import-2ef3a8acd7f80a5a": "2026-12-24",
+    "import-8cd72f48bf19ec78": "2026-12-24",
+}
+
+def daily_added_dates():
+    """events_daily_YYYY-MM-DD.json 제목 -> 추가일. 이후 매일 업데이트분도
+    dedupe_key에 날짜가 없어도 최신순에 반영되게 한다."""
+    dates = {}
+    event_db = ROOT.parent / "event-db"
+    if event_db.is_dir():
+        for f in sorted(event_db.glob("events_daily_*.json")):
+            m = re.search(r"(\d{4}-\d{2}-\d{2})", f.name)
+            if not m:
+                continue
+            try:
+                rows = json.loads(f.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if isinstance(rows, dict):
+                rows = rows.get("events", [])
+            for row in rows:
+                if isinstance(row, dict) and row.get("title"):
+                    dates[row["title"].strip()] = m.group(1)
+    return dates
+
+def normalize(raw, daily_dates=None):
     title = scrub(raw.get("title") or raw.get("canonical_title") or "")
     url = raw.get("official_url") or raw.get("officialUrl") or ""
     if not title or not url:
@@ -251,8 +305,11 @@ def normalize(raw):
     prerequisite_tags = list(dict.fromkeys(prerequisite_tags))
     est = raw.get("resource_estimate") or (raw.get("estimates") or [{}])[0]
     confidence = raw.get("confidence_score", raw.get("confidence", 0.5))
+    key = raw.get("dedupe_key") or raw.get("dedupeKey") or dedupe_key(title, url)
     return {
-        "dedupe_key": raw.get("dedupe_key") or raw.get("dedupeKey") or dedupe_key(title, url),
+        "dedupe_key": key,
+        "added_at": added_at(raw, key) or ADDED_AT_OVERRIDES.get(key)
+            or (daily_dates or {}).get(title),
         "title": title,
         "organizer": scrub(raw.get("organizer") or ""),
         "category": raw.get("category"),
@@ -355,18 +412,19 @@ def write_seed_sql(events, out):
         lines.append(
             "insert into public.events (dedupe_key,title,organizer,category,event_type,start_at,deadline_at,"
             "deadline_precision,announcement_at,announcement_note,official_url,eligibility_summary,"
-            "participation_summary,prerequisite_tags,max_prize_value_krw,confidence_score,needs_detail_check) values ("
+            "participation_summary,prerequisite_tags,max_prize_value_krw,confidence_score,needs_detail_check,created_at) values ("
             + ",".join([sql_str(e["dedupe_key"]), sql_str(e["title"]), sql_str(e["organizer"]),
                         sql_str(e["category"]), sql_str(e["event_type"]), sql_str(e["start_at"]),
                         sql_str(e["deadline_at"]), sql_str(e["deadline_precision"]), sql_str(e["announcement_at"]),
                         sql_str(e["announcement_note"]), sql_str(e["official_url"]), sql_str(e["eligibility_summary"]),
                         sql_array(e["participation_summary"]), sql_array(e["prerequisite_tags"]),
                         sql_str(e["max_prize_value_krw"]), sql_str(e["confidence_score"]),
-                        sql_str(e["needs_detail_check"])])
+                        sql_str(e["needs_detail_check"]),
+                        sql_str(e.get("added_at")) + "::timestamptz"])
             + ") on conflict (dedupe_key) do update set title=excluded.title, deadline_at=excluded.deadline_at,"
               "announcement_at=excluded.announcement_at, participation_summary=excluded.participation_summary,"
               "max_prize_value_krw=excluded.max_prize_value_krw, needs_detail_check=excluded.needs_detail_check,"
-              "updated_at=now();")
+              "created_at=coalesce(excluded.created_at, events.created_at), updated_at=now();")
         lines.append(
             "delete from public.prizes where event_id = (select id from public.events where dedupe_key = "
             + sql_str(e["dedupe_key"]) + ");")
@@ -396,8 +454,9 @@ def main():
     else:
         sys.exit("--from-event-db 또는 --from-getstate 중 하나가 필요하다")
     by_key = {}
+    daily_dates = daily_added_dates()
     for raw in rows:
-        e = normalize(raw)
+        e = normalize(raw, daily_dates)
         if e:
             by_key[e["dedupe_key"]] = e
     events = sorted(by_key.values(), key=lambda e: (e["deadline_at"] or "9999", e["title"]))
