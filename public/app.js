@@ -10,7 +10,8 @@ let me = load();
 let settingsDraft = null;
 ui.sort = hasTasteBasis() ? "taste" : "prize";
 function emptyLearning() {
-  return { version: 1, weights: {}, eligibility: {}, snapshots: {}, tasteAutoText: "" };
+  return { version: 1, weights: {}, eligibility: {}, snapshots: {}, tasteAutoText: "",
+           personalFeatures: [] };
 }
 function normalizeProfile(saved) {
   const base = fresh();
@@ -28,6 +29,10 @@ function normalizeProfile(saved) {
   learning.eligibility = learning.eligibility && typeof learning.eligibility === "object" ? learning.eligibility : {};
   learning.snapshots = learning.snapshots && typeof learning.snapshots === "object" ? learning.snapshots : {};
   if (typeof learning.tasteAutoText !== "string") learning.tasteAutoText = "";
+  learning.personalFeatures = Array.isArray(learning.personalFeatures)
+    ? learning.personalFeatures.filter((f) => f && f.key && f.label
+        && Array.isArray(f.keywords) && f.keywords.length)
+    : [];
   saved.learning = learning;
   return saved;
 }
@@ -85,6 +90,73 @@ function cashMatch(e) {
 const featureCache = new Map();
 const PRIZE_TYPE_LABELS = { cash: "현금 경품", gift_card: "상품권 경품", points: "포인트 경품",
   cashback: "캐시백 경품", product: "실물 경품", travel: "여행 경품", other: "기타 경품" };
+// 새 특징 자동 추가: 내 취향 문장에서 기존 고정 특징으로 설명되지 않는
+// 관점을 개인 특징으로 만들어 프로필에 저장한다. 이후 이벤트 텍스트에
+// 해당 키워드가 있으면 일치율 근거와 분류 누적 학습에 함께 반영된다.
+const KNOWN_FEATURE_TOKENS = new Set([
+  "온라인", "짧게", "끝나는", "추가", "지출", "자산", "이동", "잔고", "유지", "신규", "계좌",
+  "카드", "발급", "공개", "sns", "게시", "오프라인", "방문", "친구", "초대", "공유", "댓글",
+  "팔로우", "구독", "퀴즈", "설문", "투표", "구매", "결제", "앱", "설치", "회원가입", "가입",
+  "인증", "제출", "반복", "개인정보", "금융", "경품", "이벤트", "참여", "선호", "관심", "부담",
+  "현금", "상품권", "포인트", "캐시백", "실물", "여행", "기타", "자격", "제한", "분류", "완료",
+  "고민중", "안땡김", "불가", "있을", "수", "있어요", "없어요", "관련", "경우", "정도", "방식",
+  "것", "때", "등", "및", "또는", "그리고", "하지만", "너무", "정말", "조금", "많이", "자주",
+  "항상", "기본", "기본적으로", "대체로", "주로", "특히", "가능하면", "되도록", "원해요",
+  "좋아요", "싫어요", "선호해요", "피하고", "싶어요", "하고", "싶다", "좋다", "싫다", "피한다",
+  "좋아", "끝나", "부담스러울", "어려워요", "어렵다", "힘들어요", "귀찮아요", "불편해요", "제외", "말고",
+]);
+const TASTE_NEGATIVE_RE = /(싫|피하|부담|어렵|힘들|귀찮|불편|제외|말고|안\s*하|하지\s*않|없으면|없는\s*(것|참여|이벤트)|원하지\s*않)/;
+const TASTE_POSITIVE_RE = /(좋|선호|관심|원해|하고\s*싶|즐기|자주|많이)/;
+function cleanTasteToken(token) {
+  let t = String(token || "").toLowerCase().replace(/^[^0-9a-z가-힣]+|[^0-9a-z가-힣]+$/g, "");
+  t = t.replace(/(을|를|이|가|은|는|에|에서|으로|로|와|과|도|만|의|에게|한테|부터|까지)$/, "");
+  t = t.replace(/(해요|합니다|했어요|이에요|예요|입니다|싶어요|좋아요|싫어요|선호해요)$/, "");
+  return t;
+}
+function extractPersonalFeatures(text) {
+  const found = new Map();
+  const sentences = String(text || "").split(/[\n.!?。;]+/).map((s) => s.trim()).filter(Boolean);
+  sentences.forEach((sentence) => {
+    const polarity = TASTE_NEGATIVE_RE.test(sentence) ? -1
+      : TASTE_POSITIVE_RE.test(sentence) ? 1 : 0;
+    if (!polarity) return;
+    const quoted = [...sentence.matchAll(/['"“]([^'"”]{2,30})['"”]/g)].map((m) => m[1].trim());
+    const tokens = quoted.length ? quoted
+      : sentence.split(/[\s,·/()[\]]+/).map(cleanTasteToken);
+    tokens.forEach((raw) => {
+      const token = cleanTasteToken(raw);
+      if (token.length < 2 || KNOWN_FEATURE_TOKENS.has(token)) return;
+      if (/^\d+$/.test(token)) return;
+      const key = `personal:${token}`;
+      if (!found.has(key)) {
+        found.set(key, { key, label: token, keywords: [token], polarity,
+                         source: "tasteText" });
+      }
+    });
+  });
+  return [...found.values()];
+}
+function syncPersonalFeatures(text = me.tasteText) {
+  const next = extractPersonalFeatures(text);
+  const before = JSON.stringify(me.learning.personalFeatures || []);
+  const now = new Date().toISOString();
+  const previous = new Map((me.learning.personalFeatures || []).map((f) => [f.key, f]));
+  me.learning.personalFeatures = next.map((f) => ({
+    ...f,
+    createdAt: previous.get(f.key)?.createdAt || now,
+    updatedAt: now,
+  }));
+  if (JSON.stringify(me.learning.personalFeatures) !== before) featureCache.clear();
+  return me.learning.personalFeatures;
+}
+function eventSearchText(e) {
+  return [e.organizer, e.title, e.category, e.eligibility_summary,
+    ...(e.participation_summary || []), ...(e.prerequisite_tags || []),
+    ...(e.conditions || []).flatMap((c) => [c.title, c.description]),
+    ...(e.prizes || []).map((p) => p.prize_name),
+    ...(e.feature_candidates || []).flatMap((f) => [f.label, ...(f.keywords || [])]),
+  ].filter(Boolean).join(" ").toLowerCase();
+}
 function canonicalFeatures(e) {
   if (featureCache.has(e.dedupe_key)) return featureCache.get(e.dedupe_key);
   const r = e.resource_estimate || {};
@@ -128,8 +200,24 @@ function canonicalFeatures(e) {
   [...new Set((e.prizes || []).map((p) => p.prize_type).filter(Boolean))].forEach((type) =>
     add(`prize_type:${type}`, PRIZE_TYPE_LABELS[type] || `${type} 경품`, "prize", 0.68));
   if (e.organizer) add(`organizer:${e.organizer}`, `${e.organizer} 이벤트`, "organizer", 0.42);
-  featureCache.set(e.dedupe_key, out);
-  return out;
+  // 데이터 변환 단계에서 반복 키워드로 추출된 특징 후보도 학습 대상이다.
+  (e.feature_candidates || []).forEach((candidate) => {
+    if (!candidate?.key || !candidate?.label) return;
+    out.push({ key: candidate.key, label: candidate.label, kind: "candidate",
+               scale: 0.6, keywords: candidate.keywords || [candidate.label] });
+  });
+  const haystack = eventSearchText(e);
+  (me.learning.personalFeatures || []).forEach((feature) => {
+    if ((feature.keywords || []).some((k) => k && haystack.includes(String(k).toLowerCase()))) {
+      out.push({ key: feature.key, label: feature.label, kind: "personal",
+                 scale: 0.82, polarity: feature.polarity || 1,
+                 keywords: feature.keywords });
+    }
+  });
+  // 같은 key가 후보와 개인 특징으로 겹치면 개인 특징을 우선한다.
+  const deduped = [...new Map(out.map((f) => [f.key, f])).values()];
+  featureCache.set(e.dedupe_key, deduped);
+  return deduped;
 }
 const STATE_SIGNALS = {
   joined: { signal: 1, evidence: 1 },
@@ -245,6 +333,7 @@ function learnedFactors(e) {
 // 공유 시 확률 상승은 기본 감점 0이다.
 function hasTasteBasis() {
   return Boolean((me.tasteText || "").trim() || me.interests.length || me.cash.enabled
+    || (me.learning.personalFeatures || []).length
     || Object.values(me.learning.weights).some((w) => Math.abs(w.score) > 0.03));
 }
 function tasteScore(e) {
@@ -271,6 +360,10 @@ function tasteScore(e) {
     add("온라인에서 짧게 끝나는 참여", 6);
   if (tasteText.includes("추가 지출 없는 참여") && !r.upfront_spend_krw) add("추가 지출 없는 참여", 4);
   if (tasteText.includes("공개 SNS 게시가 없는 참여") && !r.sns_public_required) add("공개 SNS 게시가 없는 참여", 4);
+  // 개인 특징은 취향 문장에서 직접 도출된 관점이라 근거로 바로 반영한다.
+  canonicalFeatures(e)
+    .filter((f) => f.kind === "personal")
+    .forEach((f) => add(f.label, (f.polarity || 1) * 8));
   const learned = learnedFactors(e);
   const learnedTotal = learned.reduce((sum, f) => sum + f.delta, 0);
   const learnedScale = Math.abs(learnedTotal) > 18 ? 18 / Math.abs(learnedTotal) : 1;
@@ -512,6 +605,7 @@ $("saveSettings").onclick = () => {
   me.interests = [...draft.interests];
   me.cash = { enabled: draft.cash.enabled, min: draft.cash.min, cats: [...draft.cash.cats] };
   me.learning.tasteAutoText = draft.tasteAutoText;
+  syncPersonalFeatures(me.tasteText);
   settingsDraft = null;
   ui.settingsRendered = false;
   ui.cashEditorOpen = false;
@@ -521,6 +615,7 @@ $("saveSettings").onclick = () => {
 };
 fetch("./data/events.json").then((r) => r.json()).then((d) => {
   events = d.events;
+  syncPersonalFeatures(me.tasteText);
   reconcileLearningSnapshots();
   render();
 });

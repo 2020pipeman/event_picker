@@ -23,6 +23,8 @@ DEPLOY_PATHS = [
     "supabase/seed.sql",
     "audit/participation-p1.json",
     "audit/participation-p1.md",
+    "audit/feature-candidates.json",
+    "audit/feature-candidates.md",
 ]
 
 

@@ -102,6 +102,95 @@ def is_tag_only_participation(steps):
     normalized = [re.sub(r"\s+", " ", str(x)).strip(" .·/-") for x in steps if str(x).strip()]
     return bool(normalized) and all(x in TAG_ONLY_STEPS for x in normalized)
 
+# 새 특징 자동 추가: 기존 고정 특징(온라인/지출/방문/SNS/친구 초대 등)으로
+# 설명되지 않는 반복 키워드·조건을 특징 후보로 추출한다. 후보는 events.json의
+# feature_candidates로 포함돼 프론트 누적 학습 대상이 되고, 전체 목록은
+# audit/feature-candidates.*에 남는다.
+KNOWN_FEATURE_TOKENS = {
+    "온라인", "짧게", "끝나는", "추가", "지출", "자산", "이동", "잔고", "유지", "신규", "계좌",
+    "카드", "발급", "공개", "sns", "게시", "오프라인", "방문", "친구", "초대", "공유", "댓글",
+    "팔로우", "구독", "퀴즈", "설문", "투표", "구매", "결제", "앱", "설치", "회원가입", "가입",
+    "인증", "제출", "반복", "개인정보", "금융", "경품", "이벤트", "참여", "응모", "신청", "작성",
+    "이용", "확인", "선택", "등록", "완료", "필요", "대상", "고객", "회원", "공식", "페이지",
+    "안내", "세부", "방법", "조건", "기준", "이상", "이하", "이내", "기간", "동안", "경우",
+    "관련", "통해", "위해", "대한", "있는", "없는", "있으면", "없으면", "또는", "및", "등",
+    "것", "수", "때", "후", "전", "중", "내", "외", "각", "총", "최대", "최소", "매일", "매주",
+    "추첨", "선정", "당첨", "지급", "발표", "마감", "시작", "종료", "진행", "제공", "가능",
+    "불가", "제외", "포함", "해당", "기타", "일반", "특별", "본인", "개인", "정보", "동의",
+    "로그인", "접속", "클릭", "입력", "조회", "검색", "좋아요", "리그램", "스토리", "태그",
+    "후기", "리뷰", "상담", "견적", "주문", "예약", "개설", "입금", "이체", "거래", "송금",
+    "기부", "촬영", "업로드", "수강", "체험", "시청", "미션", "출석", "게임", "플레이",
+    "계정", "필수", "참여자", "누구나", "이용자", "게시물", "중복", "제한", "당첨자", "1인",
+    "전원", "모든", "각종", "다양한", "함께", "바로", "지금", "오늘", "내일", "올해", "연말",
+    "크리스마스", "선물", "증정", "혜택", "할인", "쿠폰", "무료", "유료", "금액", "만원",
+}
+TOKEN_RE = re.compile(r"[0-9A-Za-z가-힣]{2,}")
+PARTICLE_RE = re.compile(r"(을|를|이|가|은|는|에|에서|으로|로|와|과|도|만|의|에게|한테|부터|까지)$")
+ENDING_RE = re.compile(r"(해요|합니다|했어요|이에요|예요|입니다|하고|하여|하면|해서|하기|한다|된다|되는|있는|없는)$")
+
+def clean_feature_token(token):
+    t = PARTICLE_RE.sub("", str(token).lower())
+    t = ENDING_RE.sub("", t)
+    return PARTICLE_RE.sub("", t)
+
+def event_candidate_tokens(event):
+    texts = [
+        *(event.get("participation_summary") or []),
+        event.get("eligibility_summary") or "",
+        *(event.get("prerequisite_tags") or []),
+        *[f"{c.get('title') or ''} {c.get('description') or ''}"
+          for c in (event.get("conditions") or [])],
+    ]
+    tokens = set()
+    for text in texts:
+        for raw in TOKEN_RE.findall(str(text)):
+            token = clean_feature_token(raw)
+            if len(token) < 2 or token in KNOWN_FEATURE_TOKENS:
+                continue
+            if token.isdigit() or re.fullmatch(r"\d+(원|명|세|년|월|일|개|회|만원|억원)?", token):
+                continue
+            tokens.add(token)
+    return tokens
+
+def attach_feature_candidates(events, min_event_count=3, max_per_event=8):
+    """반복 등장하는 미설명 키워드를 특징 후보로 붙이고 전체 목록을 반환한다."""
+    from collections import Counter, defaultdict
+    df = Counter()
+    examples = defaultdict(list)
+    per_event = []
+    for event in events:
+        tokens = event_candidate_tokens(event)
+        per_event.append(tokens)
+        for token in tokens:
+            df[token] += 1
+            if len(examples[token]) < 5:
+                examples[token].append({
+                    "organizer": event.get("organizer") or "",
+                    "title": event.get("title") or "",
+                    "official_url": event.get("official_url") or "",
+                })
+    candidates = {
+        token: {
+            "key": f"candidate:{token}",
+            "label": token,
+            "keywords": [token],
+            "event_count": count,
+            "source": "auto",
+            "examples": examples[token],
+        }
+        for token, count in df.items() if count >= min_event_count
+    }
+    for event, tokens in zip(events, per_event):
+        ranked = sorted(
+            (candidates[t] for t in tokens if t in candidates),
+            key=lambda c: (-c["event_count"], c["label"]),
+        )[:max_per_event]
+        event["feature_candidates"] = [
+            {k: c[k] for k in ("key", "label", "keywords", "event_count", "source")}
+            for c in ranked
+        ]
+    return sorted(candidates.values(), key=lambda c: (-c["event_count"], c["label"]))
+
 def raw_participation_steps(raw):
     """원본 참여 방법을 조건 설명보다 우선한다.
 
@@ -167,7 +256,7 @@ def normalize(raw):
         "start_at": raw.get("start_at") or raw.get("startAt"),
         "deadline_at": raw.get("deadline_at") or raw.get("deadlineAt"),
         "deadline_precision": raw.get("deadline_precision") or raw.get("deadlinePrecision") or "day",
-        "announcement_at": raw.get("announcement_date") or raw.get("announcementAt"),
+        "announcement_at": raw.get("announcement_date") or raw.get("announcement_at") or raw.get("announcementAt"),
         "announcement_note": scrub(raw.get("announcement_note") or raw.get("announcementNote") or ""),
         "official_url": url,
         "eligibility_summary": scrub(raw.get("eligibility_summary") or raw.get("eligibilitySummary") or ""),
@@ -184,22 +273,22 @@ def normalize(raw):
         "needs_detail_check": bool(confidence is not None and confidence <= 0.5),
         "prizes": prizes,
         "conditions": [
-            {"condition_type": c.get("type") or c.get("conditionType") or "other",
+            {"condition_type": c.get("type") or c.get("condition_type") or c.get("conditionType") or "other",
              "title": scrub(c.get("title") or ""), "description": scrub(c.get("description") or ""),
              "numeric_value": c.get("numeric_value", c.get("numericValue")),
              "numeric_unit": c.get("numeric_unit", c.get("numericUnit"))}
             for c in (raw.get("conditions") or [])],
         "resource_estimate": {
-            "minutes_min": est.get("estimated_minutes_min", est.get("minutesMin")),
-            "minutes_max": est.get("estimated_minutes_max", est.get("minutesMax")),
+            "minutes_min": est.get("estimated_minutes_min", est.get("minutes_min", est.get("minutesMin"))),
+            "minutes_max": est.get("estimated_minutes_max", est.get("minutes_max", est.get("minutesMax"))),
             "upfront_spend_krw": est.get("upfront_spend_krw", est.get("upfrontSpendKrw", 0)) or 0,
             "locked_amount_krw": est.get("locked_amount_krw", est.get("lockedAmountKrw", 0)) or 0,
             "locked_days": est.get("locked_days", est.get("lockedDays", 0)) or 0,
-            "visit_required": bool(est.get("travel_required", est.get("travelRequired", False))),
+            "visit_required": bool(est.get("travel_required", est.get("visit_required", est.get("travelRequired", False)))),
             "sns_public_required": bool(est.get("sns_public_required", est.get("snsRequired", False))),
             "new_account_required": bool(est.get("new_account_required", est.get("newAccountRequired", False))),
             "new_card_required": bool(est.get("new_card_required", est.get("newCardRequired", False))),
-            "repeat_required": bool(est.get("recurring_obligation", est.get("recurringObligation", False))),
+            "repeat_required": bool(est.get("recurring_obligation", est.get("repeat_required", est.get("recurringObligation", False)))),
             "privacy_level": est.get("privacy_level", est.get("privacyLevel", 0)) or 0,
             "assumptions": scrub(est.get("assumptions") or est.get("note") or ""),
         },
@@ -308,6 +397,7 @@ def main():
         if e:
             by_key[e["dedupe_key"]] = e
     events = sorted(by_key.values(), key=lambda e: (e["deadline_at"] or "9999", e["title"]))
+    feature_candidates = attach_feature_candidates(events)
     # P1: 자격·규칙을 걷어낸 뒤 행동 표현이 전혀 없는 항목. 임의로 방법을
     # 만들지 않고 공식페이지 재확인 목록으로 남긴다.
     p1 = []
@@ -338,6 +428,21 @@ def main():
                f"  - 원본: {' / '.join(item['original_steps']) or '(없음)'}",
                f"  - 공식: {item['official_url']}"]
     (audit_dir / "participation-p1.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    (audit_dir / "feature-candidates.json").write_text(
+        json.dumps({"count": len(feature_candidates),
+                    "min_event_count": 3,
+                    "items": feature_candidates}, ensure_ascii=False, indent=1),
+        encoding="utf-8")
+    fc_md = ["# 자동 추출 특징 후보", "",
+             f"총 {len(feature_candidates)}종. 기존 고정 특징으로 설명되지 않고 "
+             "3개 이상 이벤트에 반복 등장한 키워드·조건이다. "
+             "각 이벤트의 feature_candidates로 포함돼 누적 학습 대상이 된다.", ""]
+    for item in feature_candidates:
+        fc_md.append(f"- **{item['label']}** ({item['event_count']}건)")
+        for ex in item["examples"][:3]:
+            fc_md.append(f"  - {ex['organizer']} | {ex['title']}")
+    (audit_dir / "feature-candidates.md").write_text(
+        "\n".join(fc_md) + "\n", encoding="utf-8")
     out_json = ROOT / "public/data/events.json"
     out_json.parent.mkdir(parents=True, exist_ok=True)
     out_json.write_text(json.dumps(
@@ -350,7 +455,10 @@ def main():
           f"({sum(bool(e['prerequisite_tags']) for e in events)}건), P1 {len(p1)}건")
     print(f"  {out_json}")
     print(f"  {ROOT / 'supabase/seed.sql'}")
+    print(f"  특징 후보 {len(feature_candidates)}종, "
+          f"후보가 붙은 이벤트 {sum(bool(e['feature_candidates']) for e in events)}건")
     print(f"  {audit_dir / 'participation-p1.md'}")
+    print(f"  {audit_dir / 'feature-candidates.md'}")
 
 if __name__ == "__main__":
     main()

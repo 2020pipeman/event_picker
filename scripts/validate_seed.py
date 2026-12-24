@@ -31,6 +31,18 @@ for e in events:
         warnings.append(
             f"태그형 참여 방법 검수 필요: {e['organizer']} | {e['title']} "
             f"({' / '.join(e['participation_summary'])})")
+    candidates = e.get("feature_candidates") or []
+    if not isinstance(candidates, list):
+        errors.append(f"feature_candidates 형식 오류: {e['title']}")
+    else:
+        cand_keys = [c.get("key") for c in candidates if isinstance(c, dict)]
+        if len(cand_keys) != len(set(cand_keys)):
+            errors.append(f"feature_candidates 중복: {e['title']}")
+        for c in candidates:
+            if not isinstance(c, dict) or not c.get("key") or not c.get("label") \
+                    or not c.get("keywords"):
+                errors.append(f"feature_candidates 항목 오류: {e['title']}")
+                break
 blob = json.dumps(events, ensure_ascii=False)
 if re.search(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", blob):
     errors.append("이메일 주소 잔존")
