@@ -2,27 +2,39 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e11" media="(prefers-color-scheme: dark)">
 <title>이벤트 서비스</title>
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <header>
-  <div class="tabs" id="tabs"></div>
-  <div class="toolbar">
-    <input id="search" type="search" placeholder="제목·주최·경품 검색">
-    <select id="sort">
-      <option value="taste">정렬: 내 취향 순</option>
-      <option value="prize">정렬: 경품 큰 순</option>
-      <option value="deadline">정렬: 마감 임박 순</option>
-    </select>
-    <label class="toggle"><input type="checkbox" id="interestOnly"> 내 관심 경품만 보기</label>
-    <button id="openSettings" type="button">내 취향 설정</button>
+  <div class="header-inner">
+    <nav class="tabs" id="tabs" aria-label="참여 상태"></nav>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="search" type="search" placeholder="제목·주최·경품 검색" aria-label="제목·주최·경품 검색">
+      </div>
+      <div class="select-wrap">
+        <select id="sort" aria-label="정렬">
+          <option value="taste">정렬: 내 취향 순</option>
+          <option value="prize">정렬: 경품 큰 순</option>
+          <option value="deadline">정렬: 마감 임박 순</option>
+        </select>
+      </div>
+    </div>
+    <div class="toolbar-row">
+      <label class="toggle"><input type="checkbox" id="interestOnly"><span class="switch" aria-hidden="true"></span>내 관심 경품만 보기</label>
+      <span id="count" class="count" aria-live="polite"></span>
+      <button id="openSettings" type="button">내 취향 설정</button>
+    </div>
   </div>
-  <p id="count" class="count"></p>
 </header>
 <main id="list"></main>
-<aside id="panel" hidden>
+<div class="scrim" id="scrim" hidden></div>
+<aside id="panel" hidden aria-label="내 취향 설정">
   <button id="closeSettings" type="button">닫기</button>
   <h2>내 취향</h2>
   <p class="hint">지금까지 분류하신 내용을 바탕으로 업데이트 됩니다. 직접 수정할 수도 있습니다</p>

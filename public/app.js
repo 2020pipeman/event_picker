@@ -74,7 +74,7 @@ function visible(e) {
 function renderTabs() {
   $("tabs").innerHTML = TABS.map(([key, label]) => {
     const n = events.filter((e) => (me.states[e.dedupe_key] || "pending") === key).length;
-    return `<button data-tab="${key}" class="${ui.tab === key ? "active" : ""}">${label} ${n}</button>`;
+    return `<button data-tab="${key}" class="${ui.tab === key ? "active" : ""}" aria-pressed="${ui.tab === key}">${label} <b>${n}</b></button>`;
   }).join("");
   $("tabs").querySelectorAll("button").forEach((b) =>
     b.onclick = () => { ui.tab = b.dataset.tab; render(); });
@@ -89,27 +89,34 @@ function render() {
   if (ui.sort === "deadline") list.sort((a, b) =>
     String(a.e.deadline_at).localeCompare(String(b.e.deadline_at)));
   $("count").textContent = `${list.length}건`;
-  $("list").innerHTML = list.slice(0, 100).map(({ e, t }) => `
+  $("list").innerHTML = list.length ? list.slice(0, 100).map(({ e, t }) => {
+    const badges = [
+      interestMatch(e) || cashMatch(e) ? '<span class="badge">관심 경품</span>' : "",
+      t.pct >= 65 && t.reasons.length
+        ? `<span class="badge">내 취향 일치율 ${t.pct}% ${esc(t.reasons.join(" · "))}</span>` : "",
+      e.needs_detail_check ? '<span class="badge neutral">상세 내용 직접 확인 필요</span>' : "",
+    ].join("");
+    const steps = e.participation_summary.filter((s) => !/^\s*부담\s*[:：]/.test(s));
+    return `
     <article class="card">
-      <h3>${esc(e.organizer)}</h3>
-      <p class="title">${esc(e.title)}</p>
-      ${interestMatch(e) || cashMatch(e) ? '<span class="badge">관심 경품</span>' : ""}
-      ${t.pct >= 65 && t.reasons.length
-        ? `<div><span class="badge">내 취향 일치율 ${t.pct}% ${esc(t.reasons.join(" · "))}</span></div>` : ""}
-      ${e.needs_detail_check ? '<div><span class="badge">상세 내용 직접 확인 필요</span></div>' : ""}
-      <h4>[경품]</h4>
-      <ul>${e.prizes.map((p) => `<li><span class="prize">${esc(p.prize_name)}</span>
-        ${p.quantity ? ` · ${p.quantity}명` : ""} ${won(p.face_value_krw)}</li>`).join("")}</ul>
-      <h4>[참여 방법 요약]</h4>
-      <ol>${e.participation_summary.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
-      <p class="meta">[마감일] ${esc((e.deadline_at || "미확인").slice(0, 10))}<br>
-      [발표일] ${esc((e.announcement_at || "미확인").slice(0, 10))}</p>
+      <div class="card-head"><div><h3>${esc(e.organizer)}</h3>
+      <p class="title">${esc(e.title)}</p></div></div>
+      ${badges ? `<div class="badges">${badges}</div>` : ""}
+      <section class="section"><h4>[경품]</h4>
+      <ul class="prize-list">${e.prizes.map((p) => `<li><span class="prize">${esc(p.prize_name)}</span>${p.quantity ? `<span class="prize-meta"> · ${p.quantity}명</span>` : ""}${p.face_value_krw ? `<span class="prize-meta"> · ${won(p.face_value_krw)}</span>` : ""}</li>`).join("")}</ul></section>
+      <section class="section"><h4>[참여 방법 요약]</h4>
+      <ol class="steps">${steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></section>
+      <div class="meta">
+        <div><span>[마감일]</span><strong>${esc((e.deadline_at || "미확인").slice(0, 10))}</strong></div>
+        <div><span>[발표일]</span><strong>${esc((e.announcement_at || "미확인").slice(0, 10))}</strong></div>
+      </div>
       <div class="tags">${e.prerequisite_tags.map((t2) => `<span>${esc(t2)}</span>`).join("")}</div>
       <div class="states">${TABS.slice(1).map(([key, label]) =>
-        `<button data-state="${key}" data-id="${e.dedupe_key}"
+        `<button data-state="${key}" data-id="${e.dedupe_key}" aria-pressed="${me.states[e.dedupe_key] === key}"
           class="${me.states[e.dedupe_key] === key ? "on-" + key : ""}">${label}</button>`).join("")}</div>
       <a class="official" href="${esc(e.official_url)}" target="_blank" rel="noopener">공식페이지</a>
-    </article>`).join("");
+    </article>`;
+  }).join("") : '<div class="empty">해당하는 이벤트가 없어요</div>';
   $("list").querySelectorAll("[data-state]").forEach((b) => b.onclick = () => {
     const id = b.dataset.id;
     if (me.states[id] === b.dataset.state) delete me.states[id];
@@ -132,8 +139,10 @@ function renderSettings() {
 $("search").oninput = (ev) => { ui.search = ev.target.value.trim(); render(); };
 $("sort").onchange = (ev) => { ui.sort = ev.target.value; render(); };
 $("interestOnly").onchange = (ev) => { ui.interestOnly = ev.target.checked; render(); };
-$("openSettings").onclick = () => { renderSettings(); $("panel").hidden = false; };
-$("closeSettings").onclick = () => { $("panel").hidden = true; };
+function setPanel(open) { $("panel").hidden = !open; $("scrim").hidden = !open; }
+$("openSettings").onclick = () => { renderSettings(); setPanel(true); };
+$("closeSettings").onclick = () => setPanel(false);
+$("scrim").onclick = () => setPanel(false);
 $("interestForm").onsubmit = (ev) => {
   ev.preventDefault();
   const v = $("interestInput").value.trim();
@@ -145,6 +154,6 @@ $("saveSettings").onclick = () => {
   me.cash.enabled = $("cashEnabled").checked;
   me.cash.min = Number($("cashMin").value) || null;
   me.cash.cats = [...document.querySelectorAll("[data-cat]:checked")].map((c) => c.dataset.cat);
-  save(); $("panel").hidden = true; render();
+  save(); setPanel(false); render();
 };
 fetch("./data/events.json").then((r) => r.json()).then((d) => { events = d.events; render(); });
