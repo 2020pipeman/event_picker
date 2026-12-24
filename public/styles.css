@@ -66,14 +66,30 @@ main{max-width:760px;margin:0 auto;padding:12px 12px 36px;display:grid;gap:10px}
   transform:rotate(45deg);background:var(--accent);color:#fff;text-align:center;
   font-size:11px;line-height:1.25;font-weight:800;letter-spacing:.02em;pointer-events:none;
   box-shadow:0 2px 7px rgba(0,0,0,.16)}
-.card.has-interest-ribbon .card-head{padding-right:52px}
+.card.has-interest-ribbon .card-head{padding-right:58px}
 .card-head{display:flex;align-items:flex-start;gap:10px}
+.card-head-text{flex:1;min-width:0}
 .card h3{margin:0;font-size:15.5px;line-height:1.3;font-weight:760;letter-spacing:-.025em}
-.card .title{color:var(--muted);font-size:13px;line-height:1.4;margin:2px 0 0}
+.title-row{display:flex;align-items:flex-start;gap:6px;margin-top:2px}
+.card .title{flex:1;min-width:0;color:var(--muted);font-size:13px;line-height:1.4;margin:0}
 .badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
 .badge{display:inline-flex;align-items:center;border-radius:999px;padding:3.5px 8px;
   background:var(--accent-soft);color:var(--accent-text);font-size:11.5px;line-height:1.25;font-weight:720}
 .badge.neutral{background:var(--gray-soft);color:var(--muted)}
+.taste{display:grid;gap:5px;margin-top:10px}
+.taste .badge{justify-self:start}
+.factor-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.factor-sign{width:12px;flex:0 0 auto;text-align:center;font-size:12px;font-weight:800}
+.factor-row.plus .factor-sign{color:var(--green)}
+.factor-row.minus .factor-sign{color:#d64545}
+.factor-chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2.5px 7px;
+  font-size:11px;line-height:1.3;font-weight:620}
+.factor-chip b{font-weight:800;font-variant-numeric:tabular-nums}
+.factor-row.plus .factor-chip{background:var(--green-soft);color:var(--green)}
+.factor-row.minus .factor-chip{background:#fdecec;color:#c23b3b}
+.factor-chip.more{opacity:.75}
+@media(prefers-color-scheme:dark){.factor-row.minus .factor-chip{background:#3d1d1d;color:#ff9a9a}
+  .factor-row.minus .factor-sign{color:#ff9a9a}}
 .section{margin-top:13px}
 .card h4{margin:0 0 6px;font-size:11px;line-height:1.3;font-weight:750;letter-spacing:.015em;color:var(--muted)}
 .card ul,.card ol{margin:0;padding:0;list-style:none;display:grid;gap:3px}
@@ -103,10 +119,11 @@ main{max-width:760px;margin:0 auto;padding:12px 12px 36px;display:grid;gap:10px}
 .states button.on-thinking{background:var(--gray-soft);border-color:transparent;color:var(--text)}
 .states button.on-not_interested,.states button.on-cannot_join{
   background:var(--orange-soft);border-color:transparent;color:var(--accent-text)}
-.official{display:inline-flex;align-items:center;gap:3px;margin-top:11px;color:var(--muted);
-  font-size:12.5px;font-weight:600;text-decoration:none}
-.official::after{content:"↗";font-size:11px}
-.official:hover{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.official{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;margin:-5px -4px -5px 0;border-radius:9px;color:var(--muted);
+  text-decoration:none;transition:.15s}
+.official:hover{background:var(--surface-2);color:var(--text)}
+.official:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .empty{padding:56px 20px;text-align:center;color:var(--muted);font-size:13.5px}
 .scrim{position:fixed;inset:0;z-index:29;background:rgba(10,10,15,.42);backdrop-filter:blur(2px)}
 aside{position:fixed;z-index:30;left:0;right:0;bottom:0;max-height:88dvh;overflow:auto;
@@ -140,3 +157,17 @@ aside input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent)}
 }
 @media(max-width:380px){.states button{font-size:11.5px}.select-wrap select{max-width:132px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#interestChips{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#interestChips .chip{margin:0;min-height:32px}
+.chip.muted{background:var(--surface-2);color:var(--muted)}
+.chip button{display:inline-flex;align-items:center;justify-content:center;min-width:24px;min-height:24px;border-radius:999px}
+.chip button:hover{background:rgba(127,127,140,.16)}
+.chip-add{width:32px;height:32px;border:1px dashed var(--line);background:var(--surface);color:var(--muted);
+  border-radius:999px;font-size:18px;line-height:1;font-weight:600}
+.chip-input{padding:3px 5px 3px 11px;background:var(--surface);border:1px solid var(--focus);color:var(--text)}
+.chip-input input{width:104px;min-width:0;border:0!important;background:transparent!important;padding:2px 0!important;outline:none}
+.chip-input button{background:var(--text);color:var(--bg)}
+#cashEditor{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+#cashEditor[hidden]{display:none}
+#cashEditor label{margin:6px 0}
+#cashEditor #cashMin{flex:1;min-width:0;background:var(--surface)}

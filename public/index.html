@@ -39,13 +39,13 @@
   <h2>내 취향</h2>
   <p class="hint">지금까지 분류하신 내용을 바탕으로 업데이트 됩니다. 직접 수정할 수도 있습니다</p>
   <textarea id="tasteText" rows="5"></textarea>
-  <h2>현금성 경품</h2>
-  <label><input type="checkbox" id="cashEnabled"> 관심 경품에 포함</label>
-  <label>최소금액(원) <input id="cashMin" type="number" min="0" step="10000"></label>
-  <div id="cashCats"></div>
   <h2>관심 경품 목록</h2>
-  <div id="interestChips"></div>
-  <form id="interestForm"><input id="interestInput" placeholder="예: 아이패드"><button>추가</button></form>
+  <div id="interestChips" aria-label="관심 경품 목록"></div>
+  <div id="cashEditor" hidden>
+    <label><input type="checkbox" id="cashEnabled"> 관심 경품에 포함</label>
+    <label>최소금액(원) <input id="cashMin" type="text" inputmode="numeric" pattern="[0-9,]*" autocomplete="off" aria-label="현금성 경품 최소금액"></label>
+    <div id="cashCats" aria-label="현금성 경품 유형"></div>
+  </div>
   <button id="saveSettings" type="button">저장</button>
 </aside>
 <script src="./app.js"></script>
