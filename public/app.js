@@ -50,6 +50,21 @@ const formatAmount = (v) => {
 };
 const parseAmount = (v) => Number(String(v ?? "").replace(/\D/g, "")) || null;
 
+function hasInterestSetting() {
+  return me.interests.length > 0 || me.cash.enabled;
+}
+let toastTimer = null;
+function showToast(message) {
+  const toast = $("toast");
+  toast.textContent = message;
+  toast.hidden = false;
+  requestAnimationFrame(() => toast.classList.add("show"));
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+    toast.hidden = true;
+  }, 1000);
+}
 function interestMatch(e) {
   return e.prizes.some((p) => me.interests.some((i) => i && p.prize_name.includes(i)));
 }
@@ -273,18 +288,22 @@ function factorRow(factors, sign) {
   const rest = factors.length > 3 ? `<span class="factor-chip more">+${factors.length - 3}개</span>` : "";
   return `<div class="factor-row ${sign}"><span class="factor-sign" aria-hidden="true">${sign === "plus" ? "+" : "−"}</span>${shown}${rest}</div>`;
 }
-function visible(e) {
+function visibleInTab(e, tab) {
   const state = me.states[e.dedupe_key] || "pending";
-  if (state !== ui.tab) return false;
+  if (state !== tab) return false;
   const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" });
   const deadline = (e.deadline_at || "").slice(0, 10);
-  if (ui.tab === "joined") {
+  if (tab === "joined") {
     const ann = (e.announcement_at || "").slice(0, 10);
     if (ann) { const d = new Date(ann); d.setDate(d.getDate() + 7);
                if (today > d.toISOString().slice(0, 10)) return false; }
     else if (deadline) { const d = new Date(deadline); d.setDate(d.getDate() + 30);
                if (today > d.toISOString().slice(0, 10)) return false; }
   } else if (deadline && today > deadline) return false;
+  return true;
+}
+function visible(e) {
+  if (!visibleInTab(e, ui.tab)) return false;
   if (ui.interestOnly && !interestMatch(e) && !cashMatch(e)) return false;
   if (ui.search) {
     const hay = [e.organizer, e.title, ...e.prizes.map((p) => p.prize_name)].join(" ");
@@ -294,13 +313,17 @@ function visible(e) {
 }
 function renderTabs() {
   $("tabs").innerHTML = TABS.map(([key, label]) => {
-    const n = events.filter((e) => (me.states[e.dedupe_key] || "pending") === key).length;
+    const n = events.filter((e) => visibleInTab(e, key)).length;
     return `<button data-tab="${key}" class="${ui.tab === key ? "active" : ""}" aria-pressed="${ui.tab === key}">${label} <b>${n}</b></button>`;
   }).join("");
   $("tabs").querySelectorAll("button").forEach((b) =>
     b.onclick = () => { ui.tab = b.dataset.tab; render(); });
 }
 function render() {
+  if (!hasInterestSetting()) {
+    ui.interestOnly = false;
+    $("interestOnly").checked = false;
+  }
   renderTabs();
   let list = events.filter(visible).map((e) => ({ e, t: tasteScore(e) }));
   if (ui.sort === "taste") list.sort((a, b) => b.t.pct - a.t.pct
@@ -309,7 +332,8 @@ function render() {
     (b.e.max_prize_value_krw || 0) - (a.e.max_prize_value_krw || 0));
   if (ui.sort === "deadline") list.sort((a, b) =>
     String(a.e.deadline_at).localeCompare(String(b.e.deadline_at)));
-  $("count").textContent = `${list.length}건`;
+  $("count").hidden = !hasInterestSetting();
+  $("count").textContent = `목록 ${list.length}건`;
   $("list").innerHTML = list.length ? list.slice(0, 100).map(({ e, t }) => {
     const isInterest = interestMatch(e) || cashMatch(e);
     const badges = e.needs_detail_check
@@ -440,7 +464,16 @@ function renderSettings() {
 }
 $("search").oninput = (ev) => { ui.search = ev.target.value.trim(); render(); };
 $("sort").onchange = (ev) => { ui.sort = ev.target.value; render(); };
-$("interestOnly").onchange = (ev) => { ui.interestOnly = ev.target.checked; render(); };
+$("interestOnly").onchange = (ev) => {
+  if (ev.target.checked && !hasInterestSetting()) {
+    ev.target.checked = false;
+    ui.interestOnly = false;
+    showToast("관심 경품을 설정해주세요");
+    return;
+  }
+  ui.interestOnly = ev.target.checked;
+  render();
+};
 function setPanel(open) { $("panel").hidden = !open; $("scrim").hidden = !open; }
 $("openSettings").onclick = () => { ui.cashEditorOpen = false; ui.addingInterest = false; ui.settingsRendered = false; renderSettings(); setPanel(true); };
 $("closeSettings").onclick = () => setPanel(false);

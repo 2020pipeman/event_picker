@@ -27,11 +27,12 @@
     </div>
     <div class="toolbar-row">
       <label class="toggle"><input type="checkbox" id="interestOnly"><span class="switch" aria-hidden="true"></span>내 관심 경품만 보기</label>
-      <span id="count" class="count" aria-live="polite"></span>
       <button id="openSettings" type="button">내 취향 설정</button>
+      <span id="count" class="count" aria-live="polite"></span>
     </div>
   </div>
 </header>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <main id="list"></main>
 <div class="scrim" id="scrim" hidden></div>
 <aside id="panel" hidden aria-label="내 취향 설정">
