@@ -447,7 +447,7 @@ function render() {
       <section class="section"><h4>[경품]</h4>
       <ul class="prize-list">${e.prizes.map((p) => `<li><span class="prize">${esc(p.prize_name)}</span>${p.quantity ? `<span class="prize-meta"> · ${p.quantity}명</span>` : ""}${p.face_value_krw ? `<span class="prize-meta"> · ${won(p.face_value_krw)}</span>` : ""}</li>`).join("")}</ul></section>
       <section class="section"><h4>[참여 방법 요약]</h4>
-      <ol class="steps">${steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></section>
+      <ol class="steps">${steps.length ? steps.map((s) => `<li>${esc(s)}</li>`).join("") : "<li>공식 페이지 참고</li>"}</ol></section>
       <div class="meta">
         <div><span>[마감일]</span><strong>${esc((e.deadline_at || "미확인").slice(0, 10))}</strong></div>
         <div><span>[발표일]</span><strong>${esc((e.announcement_at || "미확인").slice(0, 10))}</strong></div>
