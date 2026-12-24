@@ -13,14 +13,30 @@ TAG_ONLY_STEPS = {
     "앱 설치", "공유", "댓글", "팔로우", "좋아요", "리그램", "결제", "주문",
     "순입금", "자산 입금", "자산 이전", "계좌 개설", "카드 발급", "자동이체",
     "상담", "견적 상담",
+    "설문 응답", "설문 참여", "미션 참여", "미션 완료", "이벤트 참여",
+    "유튜브 댓글", "인스타그램 댓글", "인스타그램 팔로우", "유튜브 구독",
+    "SNS 좋아요", "SNS 공유", "SNS 공개 게시", "리뷰 작성", "후기 작성",
+    "강의 수강", "영상 시청", "퀴즈 참여", "투표 참여", "응모", "신청",
+    "인증", "제출", "게임 참여", "체험 참여",
 }
 def is_tag_only(steps):
     normalized = [re.sub(r"\s+", " ", str(x)).strip(" .·/-") for x in steps if str(x).strip()]
     return bool(normalized) and all(x in TAG_ONLY_STEPS for x in normalized)
+def is_overcompressed(steps):
+    normalized = [re.sub(r"\s+", " ", str(x)).strip(" .·/-") for x in steps if str(x).strip()]
+    if not normalized:
+        return True
+    if all(x in TAG_ONLY_STEPS for x in normalized):
+        return True
+    return len(normalized) == 1 and len(normalized[0]) <= 10 and not re.search(
+        r"(\d|만원|이상|매일|매주|후|위해|대상|제품|상품|강의|영상|매장|현장)", normalized[0])
 keys = [e["dedupe_key"] for e in events]
 if len(keys) != len(set(keys)):
     errors.append("dedupe_key 중복")
 for e in events:
+    added = e.get("added_at")
+    if added is not None and not re.match(r"^\d{4}-\d{2}-\d{2}", str(added)):
+        errors.append(f"added_at 형식 오류: {e['title']}")
     if not e["official_url"].startswith("http"):
         errors.append(f"공식 URL 없음: {e['title']}")
     if not e["prizes"]:
@@ -30,6 +46,10 @@ for e in events:
     elif is_tag_only(e["participation_summary"]):
         warnings.append(
             f"태그형 참여 방법 검수 필요: {e['organizer']} | {e['title']} "
+            f"({' / '.join(e['participation_summary'])})")
+    elif is_overcompressed(e["participation_summary"]):
+        warnings.append(
+            f"축약 참여 방법 검수 필요(핵심 행동·부담 확인): {e['organizer']} | {e['title']} "
             f"({' / '.join(e['participation_summary'])})")
     candidates = e.get("feature_candidates") or []
     if not isinstance(candidates, list):

@@ -89,6 +89,22 @@ PARTICIPATION_OVERRIDES = {
         "추가 이벤트 1(소문내기): NH농협은행 SNS 팔로우 후 댓글에 친구 태그",
         "추가 이벤트 2(나에게 한마디): 나에게 보내는 격려 한마디 댓글 작성",
     ],
+    # 공식페이지 확인: 댓글만이 아니라 영상 커리큘럼 시청이 핵심 행동이다.
+    ("메가스터디", "과학적 통합사회가 기대되는 이유"): [
+        "최적 선생님 영상 커리큘럼 시청",
+        "기대되는 커리큘럼 선택",
+        "선택한 이유 작성",
+    ],
+    ("엔투엔바이오", "[런칭 기념] 인스타그램 팔로우 이벤트 · 총 66명 당첨 (12.24까지)"): [
+        "인스타그램 공식 계정 @nton.official 팔로우",
+        "이벤트 게시물에 런칭 축하 댓글 작성하고 친구 1명 태그",
+        "공식 사이트 이벤트 페이지 하단에 참여완료와 본인 인스타그램 아이디 댓글 작성",
+    ],
+    ("LG유플러스", "LG U+ 인터넷+IPTV 직장인 BIG FESTA 경품 추첨"): [
+        "인터넷+IPTV 가입 상담 신청",
+        "임직원 본인 명의로 인터넷+IPTV 신규 가입",
+        "2027-01-22까지 인터넷 설치 완료",
+    ],
 }
 
 # 실제 단계가 아니라 특징 태그만 나열한 요약. 모든 단계가 여기에 해당하면
@@ -100,11 +116,160 @@ TAG_ONLY_STEPS = {
     "앱 설치", "공유", "댓글", "팔로우", "좋아요", "리그램", "결제", "주문",
     "순입금", "자산 입금", "자산 이전", "계좌 개설", "카드 발급", "자동이체",
     "상담", "견적 상담",
+    # 핵심 행동·부담이 빠진 축약 표현. 단독이거나 전부 이 수준이면 검수 대상.
+    "설문 응답", "설문 참여", "미션 참여", "미션 완료", "이벤트 참여",
+    "유튜브 댓글", "인스타그램 댓글", "인스타그램 팔로우", "유튜브 구독",
+    "SNS 좋아요", "SNS 공유", "SNS 공개 게시", "리뷰 작성", "후기 작성",
+    "강의 수강", "영상 시청", "퀴즈 참여", "투표 참여", "응모", "신청",
+    "인증", "제출", "게임 참여", "체험 참여",
 }
 
+def normalize_step(step):
+    return re.sub(r"\s+", " ", str(step)).strip(" .·/-")
+
 def is_tag_only_participation(steps):
-    normalized = [re.sub(r"\s+", " ", str(x)).strip(" .·/-") for x in steps if str(x).strip()]
+    normalized = [normalize_step(x) for x in steps if str(x).strip()]
     return bool(normalized) and all(x in TAG_ONLY_STEPS for x in normalized)
+
+def is_overcompressed_participation(steps):
+    """'SNS 댓글'처럼 무엇 때문에/무엇을 보고·사고·방문해 하는지가 빠진 요약."""
+    normalized = [normalize_step(x) for x in steps if str(x).strip()]
+    if not normalized:
+        return True
+    if all(x in TAG_ONLY_STEPS for x in normalized):
+        return True
+    # 한 단계뿐인데 대상·조건·금액·반복 같은 구체 정보가 전혀 없으면 축약으로 본다.
+    return len(normalized) == 1 and len(normalized[0]) <= 10 and not re.search(
+        r"(\d|만원|이상|매일|매주|후|위해|대상|제품|상품|강의|영상|매장|현장)", normalized[0])
+
+# 참여 여부 판단에 중요한 부담 범주. 요약에 이 범주가 빠졌으면 원본 상세
+# 단계·자격·조건 문장에서 근거 있는 문장을 끌어와 보강한다.
+BURDEN_PATTERNS = {
+    "시청·수강": r"(시청|수강|인강|강의|영상|라이브|설명회|특강|학습)",
+    "방문": r"(방문|현장|매장|전시장|체크인|탑승|숙박|식사)",
+    "지출": r"(구매|결제|주문|기부|계약|출고|개통|렌탈|구독|이용권|영수증)",
+    "자산": r"(입금|입고|이전|잔고|유지|거래|매수|순매수|자동납부|자동이체)",
+    "제작": r"(제작|촬영|업로드|디자인|논문|제안서|작품|숏폼|영상\s*제출|사진)",
+    "친구": r"(친구|초대|태그|소환|공유)",
+    "공개게시": r"(공개\s*게시|피드|스토리|리그램|해시태그|블로그|후기|리뷰)",
+    "반복": r"(매일|매주|누적|반복|출석|미션|스탬프|모으기|적립)",
+    "인증제출": r"(인증|캡처|제출|폼|설문|응답|퀴즈|정답|투표|댓글|작성)",
+    "가입개설": r"(회원가입|가입|계좌\s*개설|카드\s*발급|앱\s*설치|등록)",
+    "상담체험": r"(상담|견적|체험|시승|테스트|게임|플레이|근무|지원)",
+}
+
+def burden_categories(steps):
+    text = " ".join(str(s) for s in steps)
+    return {name for name, pat in BURDEN_PATTERNS.items() if re.search(pat, text)}
+
+# 참여 방법에서 빼는 비핵심 단계: 발표 확인·수령·신원정보 입력 세부 절차.
+NON_CORE_STEP_RE = re.compile(
+    r"(발표\s*확인|당첨\s*안내|결과.*확인|수령|개별\s*(안내|통보)|라이브\s*추첨\s*확인|"
+    r"당첨자\s*발표|제외될\s*수|당첨자\s*부담|제세공과금|양도·환불|유효기간|"
+    r"실명\s*인증|개인정보.*동의|마케팅.*동의|이름[·\s]*휴대폰|휴대전화\s*번호\s*입력|"
+    r"성함[·\s]*휴대전화|로그인한다$|로그인$|게시물을?\s*연다$|페이지\s*접속$)")
+
+def clean_detailed_steps(steps):
+    cleaned = []
+    for step in steps or []:
+        text = scrub(str(step)).strip()
+        if not text or NON_CORE_STEP_RE.search(text):
+            continue
+        # '선택' 단계는 확률 상승 등 의미가 있을 때만 유지한다.
+        cleaned.append(text)
+    return list(dict.fromkeys(cleaned))
+
+_DETAILED_STEPS_CACHE = None
+def detailed_steps_from_event_db():
+    """event-db 원본 participation_steps 맵. getstate 요약이 축약돼 있어도
+    수집 당시 공식페이지 근거로 적힌 상세 단계를 복원하기 위함이다."""
+    global _DETAILED_STEPS_CACHE
+    if _DETAILED_STEPS_CACHE is not None:
+        return _DETAILED_STEPS_CACHE
+    result = {}
+    event_db = ROOT.parent / "event-db"
+    if event_db.is_dir():
+        for f in sorted(event_db.glob("events*.json")):
+            try:
+                data = json.loads(f.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            rows = data.get("events", []) if isinstance(data, dict) else data
+            for row in rows if isinstance(rows, list) else []:
+                if isinstance(row, dict) and row.get("participation_steps"):
+                    result[(scrub(row.get("organizer") or ""), scrub(row.get("title") or ""))] = \
+                        clean_detailed_steps(row["participation_steps"])
+        corr = event_db / "audit_2026-12-23/corrections.json"
+        if corr.exists():
+            try:
+                for c in json.loads(corr.read_text(encoding="utf-8")):
+                    rec = c.get("corrected_record") or {}
+                    if rec.get("participation_steps"):
+                        result[(scrub(rec.get("organizer") or ""),
+                                scrub(rec.get("title") or c.get("match_title") or ""))] = \
+                            clean_detailed_steps(rec["participation_steps"])
+            except (OSError, ValueError):
+                pass
+    _DETAILED_STEPS_CACHE = result
+    return result
+
+def burden_clauses_from_text(raw, covered):
+    """자격 요약·조건 설명에서 빠진 부담 행동 문장만 추출한다(근거 있는 문장만)."""
+    texts = [str(raw.get("eligibility_summary") or raw.get("eligibilitySummary") or "")]
+    for c in raw.get("conditions") or []:
+        texts.append(str(c.get("description") or ""))
+    clauses = []
+    for text in texts:
+        for clause in re.split(r"[.;。]\s*|,\s*(?=[^,]{0,40}(?:해야|하면|시|후))", scrub(str(text))):
+            clause = clause.strip(" .")
+            if not (8 <= len(clause) <= 90):
+                continue
+            cats = burden_categories([clause])
+            # 자격 대상 설명이 아니라 실제 행동 동사가 있는 문장만 쓴다.
+            if not cats - covered:
+                continue
+            if not re.search(r"(해야|하면|후|시|완료|제출|공유|접속|시청|수강|구매|방문|인증|작성|참여|응모|기부|결제|가입|개설|유지|모으|플레이|근무)", clause):
+                continue
+            if NON_CORE_STEP_RE.search(clause):
+                continue
+            if re.match(r"^(오프라인|온라인|대상|자격)\s*[:：]", clause):
+                continue
+            if ELIGIBILITY_RE.search(clause) and not re.search(r"(해야|완료|제출|공유|시청|수강)", clause):
+                continue
+            clauses.append(clause)
+            covered |= cats
+    return clauses[:2]
+
+def enrich_participation_steps(steps, raw, organizer, title):
+    """축약 요약을 원본 상세 단계로 보강한다. 근거 없는 단계는 만들지 않는다."""
+    detailed = detailed_steps_from_event_db().get((organizer, title), [])
+    current = clean_detailed_steps(steps)
+    if detailed:
+        # 상세 단계가 부담 범주를 더 많이 드러내거나 현재가 축약형이면 상세 우선.
+        if is_overcompressed_participation(current) or \
+                burden_categories(detailed) - burden_categories(current) or \
+                sum(len(s) for s in detailed) > sum(len(s) for s in current) * 1.4:
+            merged = list(detailed)
+            covered = burden_categories(merged)
+            for step in current:
+                if normalize_step(step) in TAG_ONLY_STEPS:
+                    continue
+                if burden_categories([step]) - covered and step not in merged:
+                    merged.append(step)
+                    covered |= burden_categories([step])
+            current = merged
+    # 그래도 빠진 부담이 자격·조건 문장에 근거로 있으면 그 문장을 붙인다.
+    extra = burden_clauses_from_text(raw, burden_categories(current))
+    for clause in extra:
+        if clause not in current:
+            current.append(clause)
+    # 카드 표시용 상한: 부담 범주가 많은 단계를 우선해 최대 5단계.
+    if len(current) > 5:
+        ranked = sorted(enumerate(current),
+                        key=lambda x: (-len(burden_categories([x[1]])), x[0]))
+        keep = sorted(i for i, _ in ranked[:5])
+        current = [current[i] for i in keep]
+    return current
 
 # 새 특징 자동 추가: 기존 고정 특징(온라인/지출/방문/SNS/친구 초대 등)으로
 # 설명되지 않는 반복 키워드·조건을 특징 후보로 추출한다. 후보는 events.json의
@@ -296,6 +461,10 @@ def normalize(raw, daily_dates=None):
     override = PARTICIPATION_OVERRIDES.get((scrub(raw.get("organizer") or ""), title))
     if override:
         steps = list(override)
+        extracted_tags = []
+    else:
+        steps = enrich_participation_steps(
+            steps, raw, scrub(raw.get("organizer") or ""), title)
     prerequisite_tags = [scrub(t) for t in
                          (raw.get("prerequisite_tags") or raw.get("prerequisiteTags") or []) if t]
     for tag in extracted_tags:
@@ -467,7 +636,8 @@ def main():
     for e in events:
         audit = e.pop("_participation_audit", {})
         tag_only = is_tag_only_participation(e["participation_summary"])
-        if tag_only or not e["participation_summary"] or not any(
+        overcompressed = is_overcompressed_participation(e["participation_summary"])
+        if tag_only or overcompressed or not e["participation_summary"] or not any(
                 ACTION_RE.search(s) for s in e["participation_summary"]):
             p1.append({
                 "organizer": e["organizer"], "title": e["title"],
@@ -477,6 +647,8 @@ def main():
                 "extracted_tags": audit.get("extracted_tags", []),
                 "dropped_rules": audit.get("dropped_rules", []),
                 "reason": ("태그형 참여 방법만 있음 — 공식페이지 재확인 필요" if tag_only
+                           else "핵심 행동·부담이 빠진 축약 요약 — 공식페이지 재확인 필요"
+                           if overcompressed
                            else "행동 표현 없음 — 공식페이지 재확인 필요"),
             })
     audit_dir = ROOT / "audit"
