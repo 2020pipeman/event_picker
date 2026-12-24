@@ -453,7 +453,7 @@ function render() {
       <div class="title-row"><p class="title"><a class="title-link" href="${esc(e.official_url)}" target="_blank" rel="noopener noreferrer" aria-label="공식페이지: ${esc(e.title)}" title="공식페이지">${esc(e.title)}</a></p></div></div></div>
       ${taste}
       <section class="section"><h4>[경품]</h4>
-      <ul class="prize-list">${shownPrizes.map((p) => `<li><span class="prize">${esc(p.prize_name)}</span>${p.quantity ? `<span class="prize-meta"> · ${Number(p.quantity).toLocaleString("ko-KR")}명</span>` : ""}${p.face_value_krw ? `<span class="prize-meta"> · ${won(p.face_value_krw)}</span>` : ""}</li>`).join("")}</ul>${e.prizes.length > 3 ? `<button type="button" class="prize-toggle" data-prize-toggle="${e.dedupe_key}" aria-expanded="${prizesOpen}">${prizesOpen ? "간략히" : "더보기"}</button>` : ""}</section>
+      <ul class="prize-list">${shownPrizes.map((p) => `<li><span class="prize">${esc(p.prize_name)}</span>${p.quantity ? `<span class="prize-meta"> · ${Number(p.quantity).toLocaleString("ko-KR")}명</span>` : ""}</li>`).join("")}</ul>${e.prizes.length > 3 ? `<button type="button" class="prize-toggle" data-prize-toggle="${e.dedupe_key}" aria-expanded="${prizesOpen}">${prizesOpen ? "간략히" : "더보기"}</button>` : ""}</section>
       <section class="section"><h4>[참여 방법 요약]</h4>
       <ol class="steps">${steps.length ? steps.map((s) => `<li>${esc(s)}</li>`).join("") : "<li>공식 페이지 참고</li>"}</ol></section>
       <div class="meta">
