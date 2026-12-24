@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이벤트 서비스</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header>
+  <div class="tabs" id="tabs"></div>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="제목·주최·경품 검색">
+    <select id="sort">
+      <option value="taste">정렬: 내 취향 순</option>
+      <option value="prize">정렬: 경품 큰 순</option>
+      <option value="deadline">정렬: 마감 임박 순</option>
+    </select>
+    <label class="toggle"><input type="checkbox" id="interestOnly"> 내 관심 경품만 보기</label>
+    <button id="openSettings" type="button">내 취향 설정</button>
+  </div>
+  <p id="count" class="count"></p>
+</header>
+<main id="list"></main>
+<aside id="panel" hidden>
+  <button id="closeSettings" type="button">닫기</button>
+  <h2>내 취향</h2>
+  <p class="hint">지금까지 분류하신 내용을 바탕으로 업데이트 됩니다. 직접 수정할 수도 있습니다</p>
+  <textarea id="tasteText" rows="5"></textarea>
+  <h2>현금성 경품</h2>
+  <label><input type="checkbox" id="cashEnabled"> 관심 경품에 포함</label>
+  <label>최소금액(원) <input id="cashMin" type="number" min="0" step="10000"></label>
+  <div id="cashCats"></div>
+  <h2>관심 경품 목록</h2>
+  <div id="interestChips"></div>
+  <form id="interestForm"><input id="interestInput" placeholder="예: 아이패드"><button>추가</button></form>
+  <button id="saveSettings" type="button">저장</button>
+</aside>
+<script src="./app.js"></script>
+</body>
+</html>

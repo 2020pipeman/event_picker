@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f6f6f7; color: #16181d; }
+header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #e3e4e8; padding: 10px 12px; z-index: 5; }
+.tabs { display: flex; gap: 6px; overflow-x: auto; }
+.tabs button { border: 1px solid #d8d9de; background: #fff; border-radius: 999px; padding: 6px 12px; white-space: nowrap; }
+.tabs button.active { background: #16181d; color: #fff; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+.toolbar input[type=search] { flex: 1 1 180px; padding: 8px; }
+.count { color: #666; font-size: 13px; margin: 8px 0 0; }
+main { max-width: 760px; margin: 0 auto; padding: 12px; display: grid; gap: 12px; }
+.card { background: #fff; border: 1px solid #e3e4e8; border-radius: 14px; padding: 14px; }
+.card h3 { margin: 0; font-size: 17px; }
+.card .title { color: #666; font-size: 14px; margin: 4px 0 8px; }
+.badge { display: inline-block; background: #fff1e6; color: #c25e00; border-radius: 999px;
+  padding: 3px 9px; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+.card h4 { margin: 12px 0 6px; font-size: 13px; color: #444; }
+.card ul, .card ol { margin: 0; padding-left: 20px; }
+.prize { color: #e06a00; font-weight: 600; }
+.meta { font-size: 13px; color: #444; margin-top: 8px; }
+.tags span { display: inline-block; background: #eef0f3; border-radius: 999px; padding: 2px 8px;
+  font-size: 12px; margin: 4px 4px 0 0; }
+.states { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+.states button { border: 1px solid #d8d9de; background: #fff; border-radius: 10px; padding: 7px 10px; }
+.states button.on-joined { background: #dff5e3; }
+.states button.on-thinking { background: #e8e8ea; }
+.states button.on-not_interested, .states button.on-cannot_join { background: #ffe4cf; }
+.official { display: inline-block; margin-top: 10px; color: #888; font-size: 13px; }
+aside { position: fixed; top: 0; right: 0; width: min(380px, 92vw); height: 100dvh; overflow: auto;
+  background: #fff; border-left: 1px solid #ddd; padding: 16px; z-index: 10; }
+aside textarea { width: 100%; }
+aside label { display: block; margin: 8px 0; }
+.hint { color: #666; font-size: 13px; }
+.chip { display: inline-block; background: #eef0f3; border-radius: 999px; padding: 4px 10px; margin: 0 6px 6px 0; }
