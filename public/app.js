@@ -90,15 +90,16 @@ function render() {
     String(a.e.deadline_at).localeCompare(String(b.e.deadline_at)));
   $("count").textContent = `${list.length}건`;
   $("list").innerHTML = list.length ? list.slice(0, 100).map(({ e, t }) => {
+    const isInterest = interestMatch(e) || cashMatch(e);
     const badges = [
-      interestMatch(e) || cashMatch(e) ? '<span class="badge">관심 경품</span>' : "",
       t.pct >= 65 && t.reasons.length
         ? `<span class="badge">내 취향 일치율 ${t.pct}% ${esc(t.reasons.join(" · "))}</span>` : "",
       e.needs_detail_check ? '<span class="badge neutral">상세 내용 직접 확인 필요</span>' : "",
     ].join("");
     const steps = e.participation_summary.filter((s) => !/^\s*부담\s*[:：]/.test(s));
     return `
-    <article class="card">
+    <article class="card${isInterest ? " has-interest-ribbon" : ""}">
+      ${isInterest ? '<span class="interest-ribbon">관심경품</span>' : ""}
       <div class="card-head"><div><h3>${esc(e.organizer)}</h3>
       <p class="title">${esc(e.title)}</p></div></div>
       ${badges ? `<div class="badges">${badges}</div>` : ""}
