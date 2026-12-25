@@ -1,6 +1,6 @@
 {
  "source": "getstate export: /tmp/getstate.json",
- "count": 308,
+ "count": 309,
  "events": [
   {
    "dedupe_key": "kr-all-20261223-e16fcbfcbfadf50a",
@@ -1109,7 +1109,7 @@
      "keywords": [
       "모두"
      ],
-     "event_count": 16,
+     "event_count": 17,
      "source": "auto"
     },
     {
@@ -1267,7 +1267,7 @@
      "keywords": [
       "구간"
      ],
-     "event_count": 12,
+     "event_count": 13,
      "source": "auto"
     },
     {
@@ -1289,19 +1289,19 @@
      "source": "auto"
     },
     {
-     "key": "candidate:기존",
-     "label": "기존",
-     "keywords": [
-      "기존"
-     ],
-     "event_count": 10,
-     "source": "auto"
-    },
-    {
      "key": "candidate:합산",
      "label": "합산",
      "keywords": [
       "합산"
+     ],
+     "event_count": 11,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:기존",
+     "label": "기존",
+     "keywords": [
+      "기존"
      ],
      "event_count": 10,
      "source": "auto"
@@ -1529,7 +1529,7 @@
      "keywords": [
       "완료한"
      ],
-     "event_count": 11,
+     "event_count": 12,
      "source": "auto"
     },
     {
@@ -2155,6 +2155,15 @@
      "source": "auto"
     },
     {
+     "key": "candidate:취소",
+     "label": "취소",
+     "keywords": [
+      "취소"
+     ],
+     "event_count": 11,
+     "source": "auto"
+    },
+    {
      "key": "candidate:원하",
      "label": "원하",
      "keywords": [
@@ -2168,15 +2177,6 @@
      "label": "이유",
      "keywords": [
       "이유"
-     ],
-     "event_count": 10,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:취소",
-     "label": "취소",
-     "keywords": [
-      "취소"
      ],
      "event_count": 10,
      "source": "auto"
@@ -2448,19 +2448,19 @@
      "source": "auto"
     },
     {
+     "key": "candidate:환불",
+     "label": "환불",
+     "keywords": [
+      "환불"
+     ],
+     "event_count": 7,
+     "source": "auto"
+    },
+    {
      "key": "candidate:가고",
      "label": "가고",
      "keywords": [
       "가고"
-     ],
-     "event_count": 6,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:참여완료",
-     "label": "참여완료",
-     "keywords": [
-      "참여완료"
      ],
      "event_count": 6,
      "source": "auto"
@@ -2575,7 +2575,7 @@
      "keywords": [
       "취소"
      ],
-     "event_count": 10,
+     "event_count": 11,
      "source": "auto"
     },
     {
@@ -2584,7 +2584,7 @@
      "keywords": [
       "사람"
      ],
-     "event_count": 9,
+     "event_count": 10,
      "source": "auto"
     },
     {
@@ -3464,7 +3464,7 @@
      "keywords": [
       "모두"
      ],
-     "event_count": 16,
+     "event_count": 17,
      "source": "auto"
     },
     {
@@ -3727,21 +3727,21 @@
      "source": "auto"
     },
     {
+     "key": "candidate:사람",
+     "label": "사람",
+     "keywords": [
+      "사람"
+     ],
+     "event_count": 10,
+     "source": "auto"
+    },
+    {
      "key": "candidate:숙박",
      "label": "숙박",
      "keywords": [
       "숙박"
      ],
      "event_count": 10,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:사람",
-     "label": "사람",
-     "keywords": [
-      "사람"
-     ],
-     "event_count": 9,
      "source": "auto"
     },
     {
@@ -4157,19 +4157,19 @@
      "source": "auto"
     },
     {
-     "key": "candidate:수신",
-     "label": "수신",
-     "keywords": [
-      "수신"
-     ],
-     "event_count": 11,
-     "source": "auto"
-    },
-    {
      "key": "candidate:완료한",
      "label": "완료한",
      "keywords": [
       "완료한"
+     ],
+     "event_count": 12,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:수신",
+     "label": "수신",
+     "keywords": [
+      "수신"
      ],
      "event_count": 11,
      "source": "auto"
@@ -4180,7 +4180,7 @@
      "keywords": [
       "사람"
      ],
-     "event_count": 9,
+     "event_count": 10,
      "source": "auto"
     },
     {
@@ -4499,21 +4499,21 @@
      "source": "auto"
     },
     {
+     "key": "candidate:사람",
+     "label": "사람",
+     "keywords": [
+      "사람"
+     ],
+     "event_count": 10,
+     "source": "auto"
+    },
+    {
      "key": "candidate:정답",
      "label": "정답",
      "keywords": [
       "정답"
      ],
      "event_count": 10,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:사람",
-     "label": "사람",
-     "keywords": [
-      "사람"
-     ],
-     "event_count": 9,
      "source": "auto"
     },
     {
@@ -4805,12 +4805,12 @@
      "source": "auto"
     },
     {
-     "key": "candidate:1장",
-     "label": "1장",
+     "key": "candidate:합산",
+     "label": "합산",
      "keywords": [
-      "1장"
+      "합산"
      ],
-     "event_count": 10,
+     "event_count": 11,
      "source": "auto"
     }
    ]
@@ -4902,6 +4902,15 @@
      "source": "auto"
     },
     {
+     "key": "candidate:취소",
+     "label": "취소",
+     "keywords": [
+      "취소"
+     ],
+     "event_count": 11,
+     "source": "auto"
+    },
+    {
      "key": "candidate:구매한",
      "label": "구매한",
      "keywords": [
@@ -4924,15 +4933,6 @@
      "label": "숙박",
      "keywords": [
       "숙박"
-     ],
-     "event_count": 10,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:취소",
-     "label": "취소",
-     "keywords": [
-      "취소"
      ],
      "event_count": 10,
      "source": "auto"
@@ -6150,6 +6150,15 @@
      "keywords": [
       "완료한"
      ],
+     "event_count": 12,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:취소",
+     "label": "취소",
+     "keywords": [
+      "취소"
+     ],
      "event_count": 11,
      "source": "auto"
     },
@@ -6158,15 +6167,6 @@
      "label": "채널",
      "keywords": [
       "채널"
-     ],
-     "event_count": 10,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:취소",
-     "label": "취소",
-     "keywords": [
-      "취소"
      ],
      "event_count": 10,
      "source": "auto"
@@ -6442,7 +6442,7 @@
      "keywords": [
       "모두"
      ],
-     "event_count": 16,
+     "event_count": 17,
      "source": "auto"
     },
     {
@@ -6469,7 +6469,7 @@
      "keywords": [
       "취소"
      ],
-     "event_count": 10,
+     "event_count": 11,
      "source": "auto"
     },
     {
@@ -6557,7 +6557,7 @@
      "keywords": [
       "모두"
      ],
-     "event_count": 16,
+     "event_count": 17,
      "source": "auto"
     },
     {
@@ -6863,7 +6863,7 @@
      "keywords": [
       "완료한"
      ],
-     "event_count": 11,
+     "event_count": 12,
      "source": "auto"
     },
     {
@@ -7311,7 +7311,7 @@
      "keywords": [
       "합산"
      ],
-     "event_count": 10,
+     "event_count": 11,
      "source": "auto"
     },
     {
@@ -7320,7 +7320,7 @@
      "keywords": [
       "여러"
      ],
-     "event_count": 3,
+     "event_count": 4,
      "source": "auto"
     }
    ]
@@ -8845,19 +8845,19 @@
      "source": "auto"
     },
     {
-     "key": "candidate:구글폼",
-     "label": "구글폼",
-     "keywords": [
-      "구글폼"
-     ],
-     "event_count": 10,
-     "source": "auto"
-    },
-    {
      "key": "candidate:취소",
      "label": "취소",
      "keywords": [
       "취소"
+     ],
+     "event_count": 11,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:구글폼",
+     "label": "구글폼",
+     "keywords": [
+      "구글폼"
      ],
      "event_count": 10,
      "source": "auto"
@@ -9072,19 +9072,19 @@
      "source": "auto"
     },
     {
-     "key": "candidate:표기",
-     "label": "표기",
-     "keywords": [
-      "표기"
-     ],
-     "event_count": 6,
-     "source": "auto"
-    },
-    {
      "key": "candidate:환불",
      "label": "환불",
      "keywords": [
       "환불"
+     ],
+     "event_count": 7,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:표기",
+     "label": "표기",
+     "keywords": [
+      "표기"
      ],
      "event_count": 6,
      "source": "auto"
@@ -11852,7 +11852,7 @@
      "keywords": [
       "합산"
      ],
-     "event_count": 10,
+     "event_count": 11,
      "source": "auto"
     },
     {
@@ -11870,7 +11870,7 @@
      "keywords": [
       "여러"
      ],
-     "event_count": 3,
+     "event_count": 4,
      "source": "auto"
     }
    ]
@@ -12587,21 +12587,21 @@
      "source": "auto"
     },
     {
+     "key": "candidate:모두",
+     "label": "모두",
+     "keywords": [
+      "모두"
+     ],
+     "event_count": 17,
+     "source": "auto"
+    },
+    {
      "key": "candidate:인정",
      "label": "인정",
      "keywords": [
       "인정"
      ],
      "event_count": 17,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:모두",
-     "label": "모두",
-     "keywords": [
-      "모두"
-     ],
-     "event_count": 16,
      "source": "auto"
     },
     {
@@ -12641,10 +12641,10 @@
      "source": "auto"
     },
     {
-     "key": "candidate:채널",
-     "label": "채널",
+     "key": "candidate:사람",
+     "label": "사람",
      "keywords": [
-      "채널"
+      "사람"
      ],
      "event_count": 10,
      "source": "auto"
@@ -12750,7 +12750,7 @@
      "keywords": [
       "모두"
      ],
-     "event_count": 16,
+     "event_count": 17,
      "source": "auto"
     },
     {
@@ -13487,7 +13487,7 @@
      "keywords": [
       "구간"
      ],
-     "event_count": 12,
+     "event_count": 13,
      "source": "auto"
     },
     {
@@ -13767,7 +13767,7 @@
      "keywords": [
       "구간"
      ],
-     "event_count": 12,
+     "event_count": 13,
      "source": "auto"
     },
     {
@@ -13945,7 +13945,7 @@
      "keywords": [
       "취소"
      ],
-     "event_count": 10,
+     "event_count": 11,
      "source": "auto"
     },
     {
@@ -14586,7 +14586,7 @@
      "keywords": [
       "모두"
      ],
-     "event_count": 16,
+     "event_count": 17,
      "source": "auto"
     },
     {
@@ -15407,7 +15407,7 @@
      "keywords": [
       "모두"
      ],
-     "event_count": 16,
+     "event_count": 17,
      "source": "auto"
     },
     {
@@ -16198,21 +16198,21 @@
      "source": "auto"
     },
     {
+     "key": "candidate:누른다",
+     "label": "누른다",
+     "keywords": [
+      "누른다"
+     ],
+     "event_count": 6,
+     "source": "auto"
+    },
+    {
      "key": "candidate:번호",
      "label": "번호",
      "keywords": [
       "번호"
      ],
      "event_count": 6,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:누른다",
-     "label": "누른다",
-     "keywords": [
-      "누른다"
-     ],
-     "event_count": 5,
      "source": "auto"
     },
     {
@@ -16359,7 +16359,7 @@
      "keywords": [
       "모두"
      ],
-     "event_count": 16,
+     "event_count": 17,
      "source": "auto"
     },
     {
@@ -16669,7 +16669,7 @@
      "keywords": [
       "구간"
      ],
-     "event_count": 12,
+     "event_count": 13,
      "source": "auto"
     },
     {
@@ -17184,7 +17184,7 @@
      "keywords": [
       "구간"
      ],
-     "event_count": 12,
+     "event_count": 13,
      "source": "auto"
     },
     {
@@ -17894,6 +17894,15 @@
      "source": "auto"
     },
     {
+     "key": "candidate:구간별",
+     "label": "구간별",
+     "keywords": [
+      "구간별"
+     ],
+     "event_count": 11,
+     "source": "auto"
+    },
+    {
      "key": "candidate:마케팅",
      "label": "마케팅",
      "keywords": [
@@ -17909,15 +17918,6 @@
       "순입금"
      ],
      "event_count": 11,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:구간별",
-     "label": "구간별",
-     "keywords": [
-      "구간별"
-     ],
-     "event_count": 10,
      "source": "auto"
     },
     {
@@ -18057,7 +18057,7 @@
      "keywords": [
       "합산"
      ],
-     "event_count": 10,
+     "event_count": 11,
      "source": "auto"
     },
     {
@@ -18079,19 +18079,19 @@
      "source": "auto"
     },
     {
+     "key": "candidate:여러",
+     "label": "여러",
+     "keywords": [
+      "여러"
+     ],
+     "event_count": 4,
+     "source": "auto"
+    },
+    {
      "key": "candidate:etf",
      "label": "etf",
      "keywords": [
       "etf"
-     ],
-     "event_count": 3,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:개인연금",
-     "label": "개인연금",
-     "keywords": [
-      "개인연금"
      ],
      "event_count": 3,
      "source": "auto"
@@ -18896,19 +18896,19 @@
      "source": "auto"
     },
     {
-     "key": "candidate:구매한",
-     "label": "구매한",
-     "keywords": [
-      "구매한"
-     ],
-     "event_count": 10,
-     "source": "auto"
-    },
-    {
      "key": "candidate:취소",
      "label": "취소",
      "keywords": [
       "취소"
+     ],
+     "event_count": 11,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:구매한",
+     "label": "구매한",
+     "keywords": [
+      "구매한"
      ],
      "event_count": 10,
      "source": "auto"
@@ -19479,7 +19479,7 @@
      "keywords": [
       "구간"
      ],
-     "event_count": 12,
+     "event_count": 13,
      "source": "auto"
     },
     {
@@ -19683,7 +19683,7 @@
      "keywords": [
       "완료한"
      ],
-     "event_count": 11,
+     "event_count": 12,
      "source": "auto"
     },
     {
@@ -21310,7 +21310,7 @@
      "keywords": [
       "환불"
      ],
-     "event_count": 6,
+     "event_count": 7,
      "source": "auto"
     }
    ]
@@ -21917,7 +21917,7 @@
      "keywords": [
       "완료한"
      ],
-     "event_count": 11,
+     "event_count": 12,
      "source": "auto"
     },
     {
@@ -22020,7 +22020,7 @@
      "keywords": [
       "완료한"
      ],
-     "event_count": 11,
+     "event_count": 12,
      "source": "auto"
     }
    ]
@@ -25202,7 +25202,7 @@
      "keywords": [
       "구간"
      ],
-     "event_count": 12,
+     "event_count": 13,
      "source": "auto"
     },
     {
@@ -25368,7 +25368,7 @@
      "keywords": [
       "구간"
      ],
-     "event_count": 12,
+     "event_count": 13,
      "source": "auto"
     },
     {
@@ -25749,21 +25749,21 @@
      "source": "auto"
     },
     {
+     "key": "candidate:모두",
+     "label": "모두",
+     "keywords": [
+      "모두"
+     ],
+     "event_count": 17,
+     "source": "auto"
+    },
+    {
      "key": "candidate:영수증",
      "label": "영수증",
      "keywords": [
       "영수증"
      ],
      "event_count": 17,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:모두",
-     "label": "모두",
-     "keywords": [
-      "모두"
-     ],
-     "event_count": 16,
      "source": "auto"
     },
     {
@@ -25931,7 +25931,16 @@
      "keywords": [
       "구간"
      ],
-     "event_count": 12,
+     "event_count": 13,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:구간별",
+     "label": "구간별",
+     "keywords": [
+      "구간별"
+     ],
+     "event_count": 11,
      "source": "auto"
     },
     {
@@ -25950,15 +25959,6 @@
       "있음"
      ],
      "event_count": 11,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:구간별",
-     "label": "구간별",
-     "keywords": [
-      "구간별"
-     ],
-     "event_count": 10,
      "source": "auto"
     },
     {
@@ -26600,6 +26600,15 @@
      "source": "auto"
     },
     {
+     "key": "candidate:모두",
+     "label": "모두",
+     "keywords": [
+      "모두"
+     ],
+     "event_count": 17,
+     "source": "auto"
+    },
+    {
      "key": "candidate:인정",
      "label": "인정",
      "keywords": [
@@ -26609,12 +26618,12 @@
      "source": "auto"
     },
     {
-     "key": "candidate:모두",
-     "label": "모두",
+     "key": "candidate:구간별",
+     "label": "구간별",
      "keywords": [
-      "모두"
+      "구간별"
      ],
-     "event_count": 16,
+     "event_count": 11,
      "source": "auto"
     },
     {
@@ -26624,15 +26633,6 @@
       "순입금"
      ],
      "event_count": 11,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:구간별",
-     "label": "구간별",
-     "keywords": [
-      "구간별"
-     ],
-     "event_count": 10,
      "source": "auto"
     },
     {
@@ -26658,6 +26658,155 @@
      "label": "2배",
      "keywords": [
       "2배"
+     ],
+     "event_count": 7,
+     "source": "auto"
+    }
+   ]
+  },
+  {
+   "dedupe_key": "import-03444e24b68a80e1",
+   "added_at": "2026-12-25",
+   "title": "연말 남은 한도 송금 이벤트｜12월 500만 원 이상 송금하고 백화점 상품권 추첨 받자!",
+   "organizer": "모인",
+   "category": "금융·송금",
+   "event_type": "draw",
+   "start_at": "2026-12-01",
+   "deadline_at": "2026-12-31T23:59:59+09:00",
+   "deadline_precision": "day",
+   "announcement_at": "2027-01-07",
+   "announcement_note": "당첨자에게 이메일로 개별 안내 후 신세계 모바일 교환권을 등록 휴대폰 번호로 일괄 발송",
+   "official_url": "https://www.themoin.com/blog/%eb%aa%a8%ec%9d%b8-%ec%97%b0%eb%a7%90-%eb%82%a8%ec%9d%80-%ed%95%9c%eb%8f%84-%ec%86%a1%ea%b8%88-%ec%9d%b4%eb%b2%a4%ed%8a%b8/",
+   "eligibility_summary": "이벤트 기간에 [이벤트 참여하기] 버튼을 누르고 모인 간편송금으로 12월 합산 500만원 이상 송금 완료한 사람. [유학비 송금] 메뉴 송금과 취소·환불·지급 거절·반환 송금은 합산 제외. 합산 금액이 속한 구간 한 곳에서만 추첨, 1인 1회 당첨.",
+   "participation_summary": [
+    "이벤트 페이지에서 [이벤트 참여하기] 버튼을 누른다 (송금 전후 모두 가능하나 누르지 않으면 추첨 제외)",
+    "2026-12-31 23:59까지 모인 간편송금으로 12월 합산 500만원 이상 송금을 완료한다 (여러 번 나눠 보내도 합산, [유학비 송금] 메뉴 제외)"
+   ],
+   "prerequisite_tags": [],
+   "max_prize_value_krw": 100000,
+   "confidence_score": 0.95,
+   "needs_detail_check": false,
+   "prizes": [
+    {
+     "rank_label": "12월 합산 송금액 2천만원 이상 · 추첨",
+     "prize_name": "신세계상품권 10만원",
+     "prize_type": "gift_card",
+     "quantity": 10,
+     "face_value_krw": 100000,
+     "estimated_market_value_krw": 100000,
+     "selection_method": null
+    },
+    {
+     "rank_label": "12월 합산 송금액 1천만원 이상~2천만원 미만 · 추첨",
+     "prize_name": "신세계상품권 5만원",
+     "prize_type": "gift_card",
+     "quantity": 10,
+     "face_value_krw": 50000,
+     "estimated_market_value_krw": 50000,
+     "selection_method": null
+    },
+    {
+     "rank_label": "12월 합산 송금액 500만원 이상~1천만원 미만 · 추첨",
+     "prize_name": "신세계상품권 3만원",
+     "prize_type": "gift_card",
+     "quantity": 10,
+     "face_value_krw": 30000,
+     "estimated_market_value_krw": 30000,
+     "selection_method": null
+    }
+   ],
+   "conditions": [
+    {
+     "condition_type": "remittance_amount",
+     "title": "모인 간편송금 12월 합산 500만원 이상",
+     "description": "송금 완료 건만 합산, 구간별 추첨",
+     "numeric_value": 5000000,
+     "numeric_unit": "KRW"
+    }
+   ],
+   "resource_estimate": {
+    "minutes_min": 10,
+    "minutes_max": 30,
+    "upfront_spend_krw": 5000000,
+    "locked_amount_krw": 0,
+    "locked_days": 0,
+    "visit_required": false,
+    "sns_public_required": false,
+    "new_account_required": false,
+    "new_card_required": false,
+    "repeat_required": false,
+    "privacy_level": 3,
+    "assumptions": "해외송금 자체가 필요한 사람 기준. 송금액은 지출이 아닌 송금 원금 (리소스 추정치는 가정) (리소스 추정치는 가정이며, 현금화 비율도 경품 유형별 가정입니다)"
+   },
+   "feature_candidates": [
+    {
+     "key": "candidate:모두",
+     "label": "모두",
+     "keywords": [
+      "모두"
+     ],
+     "event_count": 17,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:구간",
+     "label": "구간",
+     "keywords": [
+      "구간"
+     ],
+     "event_count": 13,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:완료한",
+     "label": "완료한",
+     "keywords": [
+      "완료한"
+     ],
+     "event_count": 12,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:구간별",
+     "label": "구간별",
+     "keywords": [
+      "구간별"
+     ],
+     "event_count": 11,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:취소",
+     "label": "취소",
+     "keywords": [
+      "취소"
+     ],
+     "event_count": 11,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:합산",
+     "label": "합산",
+     "keywords": [
+      "합산"
+     ],
+     "event_count": 11,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:사람",
+     "label": "사람",
+     "keywords": [
+      "사람"
+     ],
+     "event_count": 10,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:환불",
+     "label": "환불",
+     "keywords": [
+      "환불"
      ],
      "event_count": 7,
      "source": "auto"
@@ -26879,7 +27028,7 @@
      "keywords": [
       "완료한"
      ],
-     "event_count": 11,
+     "event_count": 12,
      "source": "auto"
     },
     {
@@ -26888,7 +27037,7 @@
      "keywords": [
       "사람"
      ],
-     "event_count": 9,
+     "event_count": 10,
      "source": "auto"
     },
     {
@@ -27743,10 +27892,10 @@
      "source": "auto"
     },
     {
-     "key": "candidate:전용",
-     "label": "전용",
+     "key": "candidate:누른다",
+     "label": "누른다",
      "keywords": [
-      "전용"
+      "누른다"
      ],
      "event_count": 6,
      "source": "auto"
@@ -28315,7 +28464,7 @@
      "keywords": [
       "환불"
      ],
-     "event_count": 6,
+     "event_count": 7,
      "source": "auto"
     },
     {
@@ -28475,7 +28624,7 @@
      "keywords": [
       "누른다"
      ],
-     "event_count": 5,
+     "event_count": 6,
      "source": "auto"
     }
    ]
@@ -28704,19 +28853,19 @@
    },
    "feature_candidates": [
     {
-     "key": "candidate:수신",
-     "label": "수신",
-     "keywords": [
-      "수신"
-     ],
-     "event_count": 11,
-     "source": "auto"
-    },
-    {
      "key": "candidate:완료한",
      "label": "완료한",
      "keywords": [
       "완료한"
+     ],
+     "event_count": 12,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:수신",
+     "label": "수신",
+     "keywords": [
+      "수신"
      ],
      "event_count": 11,
      "source": "auto"
@@ -28727,7 +28876,7 @@
      "keywords": [
       "사람"
      ],
-     "event_count": 9,
+     "event_count": 10,
      "source": "auto"
     },
     {
@@ -29186,7 +29335,7 @@
      "keywords": [
       "구간"
      ],
-     "event_count": 12,
+     "event_count": 13,
      "source": "auto"
     },
     {
@@ -29195,7 +29344,7 @@
      "keywords": [
       "구간별"
      ],
-     "event_count": 10,
+     "event_count": 11,
      "source": "auto"
     },
     {
@@ -30180,7 +30329,7 @@
      "keywords": [
       "누른다"
      ],
-     "event_count": 5,
+     "event_count": 6,
      "source": "auto"
     },
     {
@@ -30697,21 +30846,21 @@
      "source": "auto"
     },
     {
+     "key": "candidate:구간별",
+     "label": "구간별",
+     "keywords": [
+      "구간별"
+     ],
+     "event_count": 11,
+     "source": "auto"
+    },
+    {
      "key": "candidate:순입금",
      "label": "순입금",
      "keywords": [
       "순입금"
      ],
      "event_count": 11,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:구간별",
-     "label": "구간별",
-     "keywords": [
-      "구간별"
-     ],
-     "event_count": 10,
      "source": "auto"
     },
     {
@@ -32304,7 +32453,7 @@
      "keywords": [
       "구간별"
      ],
-     "event_count": 10,
+     "event_count": 11,
      "source": "auto"
     },
     {
@@ -32769,7 +32918,7 @@
      "keywords": [
       "구간"
      ],
-     "event_count": 12,
+     "event_count": 13,
      "source": "auto"
     },
     {
@@ -33132,21 +33281,21 @@
      "source": "auto"
     },
     {
+     "key": "candidate:구간별",
+     "label": "구간별",
+     "keywords": [
+      "구간별"
+     ],
+     "event_count": 11,
+     "source": "auto"
+    },
+    {
      "key": "candidate:순입금",
      "label": "순입금",
      "keywords": [
       "순입금"
      ],
      "event_count": 11,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:구간별",
-     "label": "구간별",
-     "keywords": [
-      "구간별"
-     ],
-     "event_count": 10,
      "source": "auto"
     },
     {
@@ -33608,19 +33757,19 @@
      "source": "auto"
     },
     {
-     "key": "candidate:멤버십",
-     "label": "멤버십",
-     "keywords": [
-      "멤버십"
-     ],
-     "event_count": 6,
-     "source": "auto"
-    },
-    {
      "key": "candidate:환불",
      "label": "환불",
      "keywords": [
       "환불"
+     ],
+     "event_count": 7,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:멤버십",
+     "label": "멤버십",
+     "keywords": [
+      "멤버십"
      ],
      "event_count": 6,
      "source": "auto"
@@ -34844,19 +34993,19 @@
      "source": "auto"
     },
     {
-     "key": "candidate:구매금액",
-     "label": "구매금액",
-     "keywords": [
-      "구매금액"
-     ],
-     "event_count": 10,
-     "source": "auto"
-    },
-    {
      "key": "candidate:합산",
      "label": "합산",
      "keywords": [
       "합산"
+     ],
+     "event_count": 11,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:구매금액",
+     "label": "구매금액",
+     "keywords": [
+      "구매금액"
      ],
      "event_count": 10,
      "source": "auto"
@@ -36194,21 +36343,21 @@
      "source": "auto"
     },
     {
+     "key": "candidate:사람",
+     "label": "사람",
+     "keywords": [
+      "사람"
+     ],
+     "event_count": 10,
+     "source": "auto"
+    },
+    {
      "key": "candidate:정답",
      "label": "정답",
      "keywords": [
       "정답"
      ],
      "event_count": 10,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:사람",
-     "label": "사람",
-     "keywords": [
-      "사람"
-     ],
-     "event_count": 9,
      "source": "auto"
     },
     {
@@ -36983,21 +37132,21 @@
      "source": "auto"
     },
     {
+     "key": "candidate:모두",
+     "label": "모두",
+     "keywords": [
+      "모두"
+     ],
+     "event_count": 17,
+     "source": "auto"
+    },
+    {
      "key": "candidate:홈페이지",
      "label": "홈페이지",
      "keywords": [
       "홈페이지"
      ],
      "event_count": 17,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:모두",
-     "label": "모두",
-     "keywords": [
-      "모두"
-     ],
-     "event_count": 16,
      "source": "auto"
     },
     {
@@ -37155,7 +37304,7 @@
      "keywords": [
       "모두"
      ],
-     "event_count": 16,
+     "event_count": 17,
      "source": "auto"
     },
     {
@@ -37337,6 +37486,15 @@
      "label": "3종",
      "keywords": [
       "3종"
+     ],
+     "event_count": 3,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:메뉴",
+     "label": "메뉴",
+     "keywords": [
+      "메뉴"
      ],
      "event_count": 3,
      "source": "auto"
@@ -38858,19 +39016,19 @@
      "source": "auto"
     },
     {
-     "key": "candidate:이유",
-     "label": "이유",
-     "keywords": [
-      "이유"
-     ],
-     "event_count": 10,
-     "source": "auto"
-    },
-    {
      "key": "candidate:취소",
      "label": "취소",
      "keywords": [
       "취소"
+     ],
+     "event_count": 11,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:이유",
+     "label": "이유",
+     "keywords": [
+      "이유"
      ],
      "event_count": 10,
      "source": "auto"
@@ -39014,7 +39172,7 @@
      "keywords": [
       "누른다"
      ],
-     "event_count": 5,
+     "event_count": 6,
      "source": "auto"
     },
     {
@@ -39608,7 +39766,7 @@
      "keywords": [
       "모두"
      ],
-     "event_count": 16,
+     "event_count": 17,
      "source": "auto"
     },
     {
@@ -39754,6 +39912,15 @@
      "source": "auto"
     },
     {
+     "key": "candidate:합산",
+     "label": "합산",
+     "keywords": [
+      "합산"
+     ],
+     "event_count": 11,
+     "source": "auto"
+    },
+    {
      "key": "candidate:원하",
      "label": "원하",
      "keywords": [
@@ -39767,15 +39934,6 @@
      "label": "이유",
      "keywords": [
       "이유"
-     ],
-     "event_count": 10,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:합산",
-     "label": "합산",
-     "keywords": [
-      "합산"
      ],
      "event_count": 10,
      "source": "auto"
@@ -40557,19 +40715,19 @@
      "source": "auto"
     },
     {
-     "key": "candidate:숙박",
-     "label": "숙박",
-     "keywords": [
-      "숙박"
-     ],
-     "event_count": 10,
-     "source": "auto"
-    },
-    {
      "key": "candidate:취소",
      "label": "취소",
      "keywords": [
       "취소"
+     ],
+     "event_count": 11,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:숙박",
+     "label": "숙박",
+     "keywords": [
+      "숙박"
      ],
      "event_count": 10,
      "source": "auto"
@@ -41476,7 +41634,7 @@
      "keywords": [
       "구간별"
      ],
-     "event_count": 10,
+     "event_count": 11,
      "source": "auto"
     },
     {
@@ -42609,7 +42767,7 @@
      "keywords": [
       "모두"
      ],
-     "event_count": 16,
+     "event_count": 17,
      "source": "auto"
     },
     {
@@ -43240,6 +43398,15 @@
      "source": "auto"
     },
     {
+     "key": "candidate:구간별",
+     "label": "구간별",
+     "keywords": [
+      "구간별"
+     ],
+     "event_count": 11,
+     "source": "auto"
+    },
+    {
      "key": "candidate:누적",
      "label": "누적",
      "keywords": [
@@ -43264,15 +43431,6 @@
       "수신"
      ],
      "event_count": 11,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:구간별",
-     "label": "구간별",
-     "keywords": [
-      "구간별"
-     ],
-     "event_count": 10,
      "source": "auto"
     },
     {
@@ -44397,7 +44555,7 @@
      "keywords": [
       "완료한"
      ],
-     "event_count": 11,
+     "event_count": 12,
      "source": "auto"
     },
     {
@@ -44587,7 +44745,7 @@
      "keywords": [
       "사람"
      ],
-     "event_count": 9,
+     "event_count": 10,
      "source": "auto"
     },
     {
@@ -44732,19 +44890,19 @@
      "source": "auto"
     },
     {
-     "key": "candidate:구매금액",
-     "label": "구매금액",
-     "keywords": [
-      "구매금액"
-     ],
-     "event_count": 10,
-     "source": "auto"
-    },
-    {
      "key": "candidate:합산",
      "label": "합산",
      "keywords": [
       "합산"
+     ],
+     "event_count": 11,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:구매금액",
+     "label": "구매금액",
+     "keywords": [
+      "구매금액"
      ],
      "event_count": 10,
      "source": "auto"
@@ -45341,21 +45499,21 @@
      "source": "auto"
     },
     {
+     "key": "candidate:모두",
+     "label": "모두",
+     "keywords": [
+      "모두"
+     ],
+     "event_count": 17,
+     "source": "auto"
+    },
+    {
      "key": "candidate:인정",
      "label": "인정",
      "keywords": [
       "인정"
      ],
      "event_count": 17,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:모두",
-     "label": "모두",
-     "keywords": [
-      "모두"
-     ],
-     "event_count": 16,
      "source": "auto"
     },
     {
@@ -46455,7 +46613,7 @@
      "keywords": [
       "구간"
      ],
-     "event_count": 12,
+     "event_count": 13,
      "source": "auto"
     },
     {
@@ -46468,6 +46626,15 @@
      "source": "auto"
     },
     {
+     "key": "candidate:구간별",
+     "label": "구간별",
+     "keywords": [
+      "구간별"
+     ],
+     "event_count": 11,
+     "source": "auto"
+    },
+    {
      "key": "candidate:순입금",
      "label": "순입금",
      "keywords": [
@@ -46477,21 +46644,12 @@
      "source": "auto"
     },
     {
-     "key": "candidate:구간별",
-     "label": "구간별",
-     "keywords": [
-      "구간별"
-     ],
-     "event_count": 10,
-     "source": "auto"
-    },
-    {
      "key": "candidate:합산",
      "label": "합산",
      "keywords": [
       "합산"
      ],
-     "event_count": 10,
+     "event_count": 11,
      "source": "auto"
     },
     {
