@@ -1,6 +1,6 @@
 {
  "source": "getstate export: /tmp/getstate.json",
- "count": 309,
+ "count": 310,
  "events": [
   {
    "dedupe_key": "kr-all-20261223-e16fcbfcbfadf50a",
@@ -320,6 +320,15 @@
      "source": "auto"
     },
     {
+     "key": "candidate:기재",
+     "label": "기재",
+     "keywords": [
+      "기재"
+     ],
+     "event_count": 4,
+     "source": "auto"
+    },
+    {
      "key": "candidate:1건",
      "label": "1건",
      "keywords": [
@@ -333,15 +342,6 @@
      "label": "공모",
      "keywords": [
       "공모"
-     ],
-     "event_count": 3,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:공식페이지",
-     "label": "공식페이지",
-     "keywords": [
-      "공식페이지"
      ],
      "event_count": 3,
      "source": "auto"
@@ -420,7 +420,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -1842,7 +1842,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -1991,7 +1991,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -2000,7 +2000,7 @@
      "keywords": [
       "상승"
      ],
-     "event_count": 19,
+     "event_count": 20,
      "source": "auto"
     },
     {
@@ -2124,7 +2124,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -2151,7 +2151,7 @@
      "keywords": [
       "제품"
      ],
-     "event_count": 14,
+     "event_count": 15,
      "source": "auto"
     },
     {
@@ -2161,6 +2161,15 @@
       "취소"
      ],
      "event_count": 11,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:남긴다",
+     "label": "남긴다",
+     "keywords": [
+      "남긴다"
+     ],
+     "event_count": 10,
      "source": "auto"
     },
     {
@@ -2179,15 +2188,6 @@
       "이유"
      ],
      "event_count": 10,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:남긴다",
-     "label": "남긴다",
-     "keywords": [
-      "남긴다"
-     ],
-     "event_count": 9,
      "source": "auto"
     }
    ]
@@ -2266,7 +2266,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -2329,7 +2329,7 @@
      "keywords": [
       "남긴다"
      ],
-     "event_count": 9,
+     "event_count": 10,
      "source": "auto"
     }
    ]
@@ -2399,7 +2399,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -2539,7 +2539,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -2548,7 +2548,7 @@
      "keywords": [
       "확률"
      ],
-     "event_count": 21,
+     "event_count": 22,
      "source": "auto"
     },
     {
@@ -2557,7 +2557,7 @@
      "keywords": [
       "상승"
      ],
-     "event_count": 19,
+     "event_count": 20,
      "source": "auto"
     },
     {
@@ -2570,21 +2570,21 @@
      "source": "auto"
     },
     {
+     "key": "candidate:사람",
+     "label": "사람",
+     "keywords": [
+      "사람"
+     ],
+     "event_count": 11,
+     "source": "auto"
+    },
+    {
      "key": "candidate:취소",
      "label": "취소",
      "keywords": [
       "취소"
      ],
      "event_count": 11,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:사람",
-     "label": "사람",
-     "keywords": [
-      "사람"
-     ],
-     "event_count": 10,
      "source": "auto"
     },
     {
@@ -2813,7 +2813,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -2822,7 +2822,7 @@
      "keywords": [
       "확률"
      ],
-     "event_count": 21,
+     "event_count": 22,
      "source": "auto"
     },
     {
@@ -3446,7 +3446,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -3568,7 +3568,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -3723,7 +3723,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -3732,7 +3732,7 @@
      "keywords": [
       "사람"
      ],
-     "event_count": 10,
+     "event_count": 11,
      "source": "auto"
     },
     {
@@ -4135,7 +4135,7 @@
      "keywords": [
       "확률"
      ],
-     "event_count": 21,
+     "event_count": 22,
      "source": "auto"
     },
     {
@@ -4144,7 +4144,7 @@
      "keywords": [
       "상승"
      ],
-     "event_count": 19,
+     "event_count": 20,
      "source": "auto"
     },
     {
@@ -4166,21 +4166,21 @@
      "source": "auto"
     },
     {
+     "key": "candidate:사람",
+     "label": "사람",
+     "keywords": [
+      "사람"
+     ],
+     "event_count": 11,
+     "source": "auto"
+    },
+    {
      "key": "candidate:수신",
      "label": "수신",
      "keywords": [
       "수신"
      ],
      "event_count": 11,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:사람",
-     "label": "사람",
-     "keywords": [
-      "사람"
-     ],
-     "event_count": 10,
      "source": "auto"
     },
     {
@@ -4336,7 +4336,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -4468,7 +4468,7 @@
      "keywords": [
       "확률"
      ],
-     "event_count": 21,
+     "event_count": 22,
      "source": "auto"
     },
     {
@@ -4477,7 +4477,7 @@
      "keywords": [
       "상승"
      ],
-     "event_count": 19,
+     "event_count": 20,
      "source": "auto"
     },
     {
@@ -4504,7 +4504,7 @@
      "keywords": [
       "사람"
      ],
-     "event_count": 10,
+     "event_count": 11,
      "source": "auto"
     },
     {
@@ -4608,7 +4608,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -5178,7 +5178,7 @@
      "keywords": [
       "응답"
      ],
-     "event_count": 5,
+     "event_count": 6,
      "source": "auto"
     },
     {
@@ -5643,7 +5643,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -5785,7 +5785,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -5794,7 +5794,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
@@ -5803,7 +5803,7 @@
      "keywords": [
       "프로필"
      ],
-     "event_count": 15,
+     "event_count": 16,
      "source": "auto"
     }
    ]
@@ -6300,7 +6300,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -6309,7 +6309,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
@@ -6318,7 +6318,7 @@
      "keywords": [
       "프로필"
      ],
-     "event_count": 15,
+     "event_count": 16,
      "source": "auto"
     },
     {
@@ -6415,7 +6415,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -6424,7 +6424,7 @@
      "keywords": [
       "확률"
      ],
-     "event_count": 21,
+     "event_count": 22,
      "source": "auto"
     },
     {
@@ -6433,7 +6433,7 @@
      "keywords": [
       "상승"
      ],
-     "event_count": 19,
+     "event_count": 20,
      "source": "auto"
     },
     {
@@ -6670,7 +6670,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -6679,7 +6679,7 @@
      "keywords": [
       "확률"
      ],
-     "event_count": 21,
+     "event_count": 22,
      "source": "auto"
     },
     {
@@ -6970,7 +6970,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -7432,7 +7432,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -7714,7 +7714,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
@@ -7909,7 +7909,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -8351,7 +8351,7 @@
      "keywords": [
       "응답"
      ],
-     "event_count": 5,
+     "event_count": 6,
      "source": "auto"
     },
     {
@@ -8490,7 +8490,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
@@ -8499,7 +8499,7 @@
      "keywords": [
       "프로필"
      ],
-     "event_count": 15,
+     "event_count": 16,
      "source": "auto"
     },
     {
@@ -8508,7 +8508,7 @@
      "keywords": [
       "제품"
      ],
-     "event_count": 14,
+     "event_count": 15,
      "source": "auto"
     },
     {
@@ -8517,7 +8517,7 @@
      "keywords": [
       "연락처"
      ],
-     "event_count": 9,
+     "event_count": 10,
      "source": "auto"
     },
     {
@@ -8823,7 +8823,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -8878,6 +8878,167 @@
       "블로그"
      ],
      "event_count": 4,
+     "source": "auto"
+    }
+   ]
+  },
+  {
+   "dedupe_key": "import-e0e855cdc3e80a66",
+   "added_at": "2026-12-26",
+   "title": "러븀 2027 뷰티 서베이",
+   "organizer": "러븀(LUVUM)",
+   "category": "뷰티·설문",
+   "event_type": "survey",
+   "start_at": "2026-12-07",
+   "deadline_at": "2026-12-27T23:59:59+09:00",
+   "deadline_precision": "day",
+   "announcement_at": "2027-01-05",
+   "announcement_note": "개별 DM 및 문자 안내",
+   "official_url": "https://docs.google.com/forms/d/e/1FAIpQLScdZQzT7mmaKz76dp2LjzsVCF6GnG6R0f1YowzZPhnqVk2VXg/viewform",
+   "eligibility_summary": "스킨케어 제품과 뷰티 트렌드에 관심 있는 사람. 러븀 미사용 경험자도 참여 가능. 설문 약 5분, 구체적으로 답변할수록 선정 확률 상승. 중복 참여·성의 없는 반복 텍스트는 선정 제외 가능.",
+   "participation_summary": [
+    "러븀 공식 인스타그램 프로필 링크에서 [러븀 2027 뷰티 서베이] 설문 폼에 접속한다",
+    "스킨케어 루틴·제품 선택 기준 등 설문 문항에 구체적으로 응답한다 (약 5분)",
+    "설문 마지막 문항에 연락처와 인스타그램 ID를 정확히 기재하고 제출한다",
+    "공식 인스타그램 이벤트 게시물에 참여 완료 댓글을 남긴다",
+    "중복 참여·성의 없는 반복 텍스트는 선정 제외 가능"
+   ],
+   "prerequisite_tags": [],
+   "max_prize_value_krw": 300000,
+   "confidence_score": 0.95,
+   "needs_detail_check": false,
+   "prizes": [
+    {
+     "rank_label": "베스트 응답자 1등 · 선정 · selection",
+     "prize_name": "신세계 상품권 30만원권",
+     "prize_type": "gift_card",
+     "quantity": 1,
+     "face_value_krw": 300000,
+     "estimated_market_value_krw": 300000,
+     "selection_method": null
+    },
+    {
+     "rank_label": "베스트 응답자 2등 · 선정 · selection",
+     "prize_name": "신세계 상품권 20만원권",
+     "prize_type": "gift_card",
+     "quantity": 1,
+     "face_value_krw": 200000,
+     "estimated_market_value_krw": 200000,
+     "selection_method": null
+    },
+    {
+     "rank_label": "베스트 응답자 3등 · 선정 · selection",
+     "prize_name": "신세계 상품권 10만원권",
+     "prize_type": "gift_card",
+     "quantity": 1,
+     "face_value_krw": 100000,
+     "estimated_market_value_krw": 100000,
+     "selection_method": null
+    },
+    {
+     "rank_label": "성실 응답자 · 선정 · selection",
+     "prize_name": "러븀 베스트셀러 시딩박스",
+     "prize_type": "product",
+     "quantity": 30,
+     "face_value_krw": null,
+     "estimated_market_value_krw": 50000,
+     "selection_method": null
+    }
+   ],
+   "conditions": [
+    {
+     "condition_type": "survey",
+     "title": "뷰티 서베이 설문 응답",
+     "description": "약 5분 설문, 구체적 응답일수록 선정 확률 상승",
+     "numeric_value": null,
+     "numeric_unit": null
+    }
+   ],
+   "resource_estimate": {
+    "minutes_min": 5,
+    "minutes_max": 10,
+    "upfront_spend_krw": 0,
+    "locked_amount_krw": 0,
+    "locked_days": 0,
+    "visit_required": false,
+    "sns_public_required": false,
+    "new_account_required": false,
+    "new_card_required": false,
+    "repeat_required": false,
+    "privacy_level": 2,
+    "assumptions": "설문 응답 기준 (리소스 추정치는 가정) (리소스 추정치는 가정이며, 현금화 비율도 경품 유형별 가정입니다)"
+   },
+   "feature_candidates": [
+    {
+     "key": "candidate:인스타그램",
+     "label": "인스타그램",
+     "keywords": [
+      "인스타그램"
+     ],
+     "event_count": 83,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:링크",
+     "label": "링크",
+     "keywords": [
+      "링크"
+     ],
+     "event_count": 29,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:확률",
+     "label": "확률",
+     "keywords": [
+      "확률"
+     ],
+     "event_count": 22,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:상승",
+     "label": "상승",
+     "keywords": [
+      "상승"
+     ],
+     "event_count": 20,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:프로필",
+     "label": "프로필",
+     "keywords": [
+      "프로필"
+     ],
+     "event_count": 16,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:제품",
+     "label": "제품",
+     "keywords": [
+      "제품"
+     ],
+     "event_count": 15,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:사람",
+     "label": "사람",
+     "keywords": [
+      "사람"
+     ],
+     "event_count": 11,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:남긴다",
+     "label": "남긴다",
+     "keywords": [
+      "남긴다"
+     ],
+     "event_count": 10,
      "source": "auto"
     }
    ]
@@ -8956,7 +9117,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -9216,7 +9377,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -9411,7 +9572,7 @@
      "keywords": [
       "프로필"
      ],
-     "event_count": 15,
+     "event_count": 16,
      "source": "auto"
     },
     {
@@ -9524,7 +9685,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     }
    ]
@@ -9784,7 +9945,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -9829,7 +9990,7 @@
      "keywords": [
       "프로필"
      ],
-     "event_count": 15,
+     "event_count": 16,
      "source": "auto"
     },
     {
@@ -9942,7 +10103,7 @@
      "keywords": [
       "제품"
      ],
-     "event_count": 14,
+     "event_count": 15,
      "source": "auto"
     },
     {
@@ -10083,7 +10244,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -10092,7 +10253,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
@@ -10119,7 +10280,7 @@
      "keywords": [
       "프로필"
      ],
-     "event_count": 15,
+     "event_count": 16,
      "source": "auto"
     },
     {
@@ -10215,7 +10376,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -10237,21 +10398,21 @@
      "source": "auto"
     },
     {
+     "key": "candidate:남긴다",
+     "label": "남긴다",
+     "keywords": [
+      "남긴다"
+     ],
+     "event_count": 10,
+     "source": "auto"
+    },
+    {
      "key": "candidate:행사",
      "label": "행사",
      "keywords": [
       "행사"
      ],
      "event_count": 10,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:남긴다",
-     "label": "남긴다",
-     "keywords": [
-      "남긴다"
-     ],
-     "event_count": 9,
      "source": "auto"
     },
     {
@@ -10537,7 +10698,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -10623,7 +10784,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -10982,7 +11143,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -11120,7 +11281,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -11234,7 +11395,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -11519,7 +11680,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -11678,7 +11839,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -11741,7 +11902,7 @@
      "keywords": [
       "남긴다"
      ],
-     "event_count": 9,
+     "event_count": 10,
      "source": "auto"
     }
    ]
@@ -12292,7 +12453,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -12451,7 +12612,7 @@
      "keywords": [
       "제품"
      ],
-     "event_count": 14,
+     "event_count": 15,
      "source": "auto"
     },
     {
@@ -12646,7 +12807,7 @@
      "keywords": [
       "사람"
      ],
-     "event_count": 10,
+     "event_count": 11,
      "source": "auto"
     }
    ]
@@ -12799,10 +12960,10 @@
      "source": "auto"
     },
     {
-     "key": "candidate:수료",
-     "label": "수료",
+     "key": "candidate:id",
+     "label": "id",
      "keywords": [
-      "수료"
+      "id"
      ],
      "event_count": 3,
      "source": "auto"
@@ -13129,7 +13290,7 @@
      "keywords": [
       "제품"
      ],
-     "event_count": 14,
+     "event_count": 15,
      "source": "auto"
     },
     {
@@ -13232,7 +13393,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -13337,7 +13498,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -13636,7 +13797,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -13645,7 +13806,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
@@ -13654,7 +13815,7 @@
      "keywords": [
       "확률"
      ],
-     "event_count": 21,
+     "event_count": 22,
      "source": "auto"
     },
     {
@@ -13663,7 +13824,7 @@
      "keywords": [
       "상승"
      ],
-     "event_count": 19,
+     "event_count": 20,
      "source": "auto"
     },
     {
@@ -13758,7 +13919,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -13909,7 +14070,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -13918,7 +14079,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
@@ -13958,19 +14119,19 @@
      "source": "auto"
     },
     {
-     "key": "candidate:kr",
-     "label": "kr",
-     "keywords": [
-      "kr"
-     ],
-     "event_count": 5,
-     "source": "auto"
-    },
-    {
      "key": "candidate:응답",
      "label": "응답",
      "keywords": [
       "응답"
+     ],
+     "event_count": 6,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:kr",
+     "label": "kr",
+     "keywords": [
+      "kr"
      ],
      "event_count": 5,
      "source": "auto"
@@ -15193,7 +15354,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -15202,7 +15363,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
@@ -15211,7 +15372,7 @@
      "keywords": [
       "확률"
      ],
-     "event_count": 21,
+     "event_count": 22,
      "source": "auto"
     },
     {
@@ -15220,7 +15381,7 @@
      "keywords": [
       "상승"
      ],
-     "event_count": 19,
+     "event_count": 20,
      "source": "auto"
     },
     {
@@ -15238,7 +15399,7 @@
      "keywords": [
       "프로필"
      ],
-     "event_count": 15,
+     "event_count": 16,
      "source": "auto"
     },
     {
@@ -15389,7 +15550,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -15589,7 +15750,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
@@ -15961,6 +16122,15 @@
      "source": "auto"
     },
     {
+     "key": "candidate:연락처",
+     "label": "연락처",
+     "keywords": [
+      "연락처"
+     ],
+     "event_count": 10,
+     "source": "auto"
+    },
+    {
      "key": "candidate:차량",
      "label": "차량",
      "keywords": [
@@ -15976,15 +16146,6 @@
       "출고"
      ],
      "event_count": 10,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:연락처",
-     "label": "연락처",
-     "keywords": [
-      "연락처"
-     ],
-     "event_count": 9,
      "source": "auto"
     },
     {
@@ -17166,7 +17327,7 @@
      "keywords": [
       "제품"
      ],
-     "event_count": 14,
+     "event_count": 15,
      "source": "auto"
     },
     {
@@ -17702,7 +17863,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
@@ -17720,7 +17881,7 @@
      "keywords": [
       "프로필"
      ],
-     "event_count": 15,
+     "event_count": 16,
      "source": "auto"
     },
     {
@@ -18402,7 +18563,7 @@
      "keywords": [
       "확률"
      ],
-     "event_count": 21,
+     "event_count": 22,
      "source": "auto"
     },
     {
@@ -18411,7 +18572,7 @@
      "keywords": [
       "상승"
      ],
-     "event_count": 19,
+     "event_count": 20,
      "source": "auto"
     },
     {
@@ -18736,7 +18897,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
@@ -18772,7 +18933,7 @@
      "keywords": [
       "연락처"
      ],
-     "event_count": 9,
+     "event_count": 10,
      "source": "auto"
     },
     {
@@ -19183,7 +19344,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -19305,7 +19466,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     }
    ]
@@ -19656,7 +19817,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
@@ -19951,7 +20112,7 @@
      "keywords": [
       "제품"
      ],
-     "event_count": 14,
+     "event_count": 15,
      "source": "auto"
     },
     {
@@ -20074,7 +20235,7 @@
      "keywords": [
       "확률"
      ],
-     "event_count": 21,
+     "event_count": 22,
      "source": "auto"
     },
     {
@@ -20083,7 +20244,7 @@
      "keywords": [
       "상승"
      ],
-     "event_count": 19,
+     "event_count": 20,
      "source": "auto"
     },
     {
@@ -20092,7 +20253,7 @@
      "keywords": [
       "제품"
      ],
-     "event_count": 14,
+     "event_count": 15,
      "source": "auto"
     },
     {
@@ -20934,7 +21095,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -20997,7 +21158,7 @@
      "keywords": [
       "남긴다"
      ],
-     "event_count": 9,
+     "event_count": 10,
      "source": "auto"
     }
    ]
@@ -21647,7 +21808,7 @@
      "keywords": [
       "확률"
      ],
-     "event_count": 21,
+     "event_count": 22,
      "source": "auto"
     },
     {
@@ -22675,7 +22836,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
@@ -23196,7 +23357,7 @@
      "keywords": [
       "제품"
      ],
-     "event_count": 14,
+     "event_count": 15,
      "source": "auto"
     },
     {
@@ -23318,7 +23479,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -23447,7 +23608,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -23456,7 +23617,16 @@
      "keywords": [
       "확률"
      ],
-     "event_count": 21,
+     "event_count": 22,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:상승",
+     "label": "상승",
+     "keywords": [
+      "상승"
+     ],
+     "event_count": 20,
      "source": "auto"
     },
     {
@@ -23466,15 +23636,6 @@
       "팔로워"
      ],
      "event_count": 20,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:상승",
-     "label": "상승",
-     "keywords": [
-      "상승"
-     ],
-     "event_count": 19,
      "source": "auto"
     },
     {
@@ -23603,7 +23764,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -23657,7 +23818,7 @@
      "keywords": [
       "제품"
      ],
-     "event_count": 14,
+     "event_count": 15,
      "source": "auto"
     },
     {
@@ -24046,7 +24207,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
@@ -24095,10 +24256,10 @@
      "source": "auto"
     },
     {
-     "key": "candidate:차량",
-     "label": "차량",
+     "key": "candidate:연락처",
+     "label": "연락처",
      "keywords": [
-      "차량"
+      "연락처"
      ],
      "event_count": 10,
      "source": "auto"
@@ -24308,7 +24469,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -24492,7 +24653,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
@@ -24661,6 +24822,15 @@
      "source": "auto"
     },
     {
+     "key": "candidate:연락처",
+     "label": "연락처",
+     "keywords": [
+      "연락처"
+     ],
+     "event_count": 10,
+     "source": "auto"
+    },
+    {
      "key": "candidate:차량",
      "label": "차량",
      "keywords": [
@@ -24676,15 +24846,6 @@
       "출고"
      ],
      "event_count": 10,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:연락처",
-     "label": "연락처",
-     "keywords": [
-      "연락처"
-     ],
-     "event_count": 9,
      "source": "auto"
     },
     {
@@ -25736,7 +25897,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -26194,7 +26355,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -26334,7 +26495,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
@@ -26776,6 +26937,15 @@
      "source": "auto"
     },
     {
+     "key": "candidate:사람",
+     "label": "사람",
+     "keywords": [
+      "사람"
+     ],
+     "event_count": 11,
+     "source": "auto"
+    },
+    {
      "key": "candidate:취소",
      "label": "취소",
      "keywords": [
@@ -26791,15 +26961,6 @@
       "합산"
      ],
      "event_count": 11,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:사람",
-     "label": "사람",
-     "keywords": [
-      "사람"
-     ],
-     "event_count": 10,
      "source": "auto"
     },
     {
@@ -26877,7 +27038,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -27037,7 +27198,7 @@
      "keywords": [
       "사람"
      ],
-     "event_count": 10,
+     "event_count": 11,
      "source": "auto"
     },
     {
@@ -27834,7 +27995,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -27843,7 +28004,16 @@
      "keywords": [
       "확률"
      ],
-     "event_count": 21,
+     "event_count": 22,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:상승",
+     "label": "상승",
+     "keywords": [
+      "상승"
+     ],
+     "event_count": 20,
      "source": "auto"
     },
     {
@@ -27853,15 +28023,6 @@
       "팔로워"
      ],
      "event_count": 20,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:상승",
-     "label": "상승",
-     "keywords": [
-      "상승"
-     ],
-     "event_count": 19,
      "source": "auto"
     },
     {
@@ -27879,7 +28040,7 @@
      "keywords": [
       "남긴다"
      ],
-     "event_count": 9,
+     "event_count": 10,
      "source": "auto"
     },
     {
@@ -28579,7 +28740,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -28601,21 +28762,21 @@
      "source": "auto"
     },
     {
+     "key": "candidate:남긴다",
+     "label": "남긴다",
+     "keywords": [
+      "남긴다"
+     ],
+     "event_count": 10,
+     "source": "auto"
+    },
+    {
      "key": "candidate:이유",
      "label": "이유",
      "keywords": [
       "이유"
      ],
      "event_count": 10,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:남긴다",
-     "label": "남긴다",
-     "keywords": [
-      "남긴다"
-     ],
-     "event_count": 9,
      "source": "auto"
     },
     {
@@ -28862,21 +29023,21 @@
      "source": "auto"
     },
     {
+     "key": "candidate:사람",
+     "label": "사람",
+     "keywords": [
+      "사람"
+     ],
+     "event_count": 11,
+     "source": "auto"
+    },
+    {
      "key": "candidate:수신",
      "label": "수신",
      "keywords": [
       "수신"
      ],
      "event_count": 11,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:사람",
-     "label": "사람",
-     "keywords": [
-      "사람"
-     ],
-     "event_count": 10,
      "source": "auto"
     },
     {
@@ -29007,7 +29168,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -29016,7 +29177,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
@@ -29052,7 +29213,7 @@
      "keywords": [
       "확률"
      ],
-     "event_count": 21,
+     "event_count": 22,
      "source": "auto"
     },
     {
@@ -29061,7 +29222,7 @@
      "keywords": [
       "상승"
      ],
-     "event_count": 19,
+     "event_count": 20,
      "source": "auto"
     },
     {
@@ -29545,7 +29706,7 @@
      "keywords": [
       "제품"
      ],
-     "event_count": 14,
+     "event_count": 15,
      "source": "auto"
     },
     {
@@ -29670,6 +29831,15 @@
       "거주자"
      ],
      "event_count": 6,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:id",
+     "label": "id",
+     "keywords": [
+      "id"
+     ],
+     "event_count": 3,
      "source": "auto"
     },
     {
@@ -29955,6 +30125,15 @@
       "적용"
      ],
      "event_count": 4,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:관심",
+     "label": "관심",
+     "keywords": [
+      "관심"
+     ],
+     "event_count": 3,
      "source": "auto"
     }
    ]
@@ -30311,7 +30490,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -31000,7 +31179,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -31009,7 +31188,7 @@
      "keywords": [
       "확률"
      ],
-     "event_count": 21,
+     "event_count": 22,
      "source": "auto"
     },
     {
@@ -31018,7 +31197,7 @@
      "keywords": [
       "상승"
      ],
-     "event_count": 19,
+     "event_count": 20,
      "source": "auto"
     },
     {
@@ -31195,7 +31374,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
@@ -31240,7 +31419,7 @@
      "keywords": [
       "프로필"
      ],
-     "event_count": 15,
+     "event_count": 16,
      "source": "auto"
     },
     {
@@ -31952,7 +32131,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -31961,7 +32140,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
@@ -31979,7 +32158,7 @@
      "keywords": [
       "프로필"
      ],
-     "event_count": 15,
+     "event_count": 16,
      "source": "auto"
     },
     {
@@ -32549,7 +32728,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -32558,7 +32737,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
@@ -32576,7 +32755,7 @@
      "keywords": [
       "프로필"
      ],
-     "event_count": 15,
+     "event_count": 16,
      "source": "auto"
     },
     {
@@ -33547,7 +33726,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -34270,7 +34449,7 @@
      "keywords": [
       "확률"
      ],
-     "event_count": 21,
+     "event_count": 22,
      "source": "auto"
     },
     {
@@ -34279,7 +34458,7 @@
      "keywords": [
       "상승"
      ],
-     "event_count": 19,
+     "event_count": 20,
      "source": "auto"
     },
     {
@@ -34384,7 +34563,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -34657,7 +34836,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -35102,7 +35281,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -35244,21 +35423,21 @@
      "source": "auto"
     },
     {
+     "key": "candidate:연락처",
+     "label": "연락처",
+     "keywords": [
+      "연락처"
+     ],
+     "event_count": 10,
+     "source": "auto"
+    },
+    {
      "key": "candidate:이메일",
      "label": "이메일",
      "keywords": [
       "이메일"
      ],
      "event_count": 10,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:연락처",
-     "label": "연락처",
-     "keywords": [
-      "연락처"
-     ],
-     "event_count": 9,
      "source": "auto"
     },
     {
@@ -35347,7 +35526,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -35356,7 +35535,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
@@ -35365,7 +35544,7 @@
      "keywords": [
       "프로필"
      ],
-     "event_count": 15,
+     "event_count": 16,
      "source": "auto"
     },
     {
@@ -35998,7 +36177,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -36348,7 +36527,7 @@
      "keywords": [
       "사람"
      ],
-     "event_count": 10,
+     "event_count": 11,
      "source": "auto"
     },
     {
@@ -36482,7 +36661,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
@@ -36518,7 +36697,7 @@
      "keywords": [
       "응답"
      ],
-     "event_count": 5,
+     "event_count": 6,
      "source": "auto"
     },
     {
@@ -36614,7 +36793,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -36632,7 +36811,7 @@
      "keywords": [
       "확률"
      ],
-     "event_count": 21,
+     "event_count": 22,
      "source": "auto"
     },
     {
@@ -36641,7 +36820,7 @@
      "keywords": [
       "상승"
      ],
-     "event_count": 19,
+     "event_count": 20,
      "source": "auto"
     },
     {
@@ -36659,7 +36838,7 @@
      "keywords": [
       "연락처"
      ],
-     "event_count": 9,
+     "event_count": 10,
      "source": "auto"
     },
     {
@@ -37286,7 +37465,7 @@
      "keywords": [
       "확률"
      ],
-     "event_count": 21,
+     "event_count": 22,
      "source": "auto"
     },
     {
@@ -37295,7 +37474,7 @@
      "keywords": [
       "상승"
      ],
-     "event_count": 19,
+     "event_count": 20,
      "source": "auto"
     },
     {
@@ -37591,7 +37770,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -37600,7 +37779,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
@@ -37609,7 +37788,7 @@
      "keywords": [
       "프로필"
      ],
-     "event_count": 15,
+     "event_count": 16,
      "source": "auto"
     },
     {
@@ -37811,7 +37990,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -37820,7 +37999,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
@@ -38573,7 +38752,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -38880,7 +39059,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -38889,7 +39068,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
@@ -38934,7 +39113,7 @@
      "keywords": [
       "연락처"
      ],
-     "event_count": 9,
+     "event_count": 10,
      "source": "auto"
     },
     {
@@ -39012,7 +39191,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -39145,7 +39324,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -39163,7 +39342,7 @@
      "keywords": [
       "남긴다"
      ],
-     "event_count": 9,
+     "event_count": 10,
      "source": "auto"
     },
     {
@@ -39748,7 +39927,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -39775,7 +39954,7 @@
      "keywords": [
       "제품"
      ],
-     "event_count": 14,
+     "event_count": 15,
      "source": "auto"
     },
     {
@@ -39899,7 +40078,7 @@
      "keywords": [
       "제품"
      ],
-     "event_count": 14,
+     "event_count": 15,
      "source": "auto"
     },
     {
@@ -40058,7 +40237,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
@@ -40366,7 +40545,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -40666,7 +40845,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -40967,7 +41146,7 @@
      "keywords": [
       "확률"
      ],
-     "event_count": 21,
+     "event_count": 22,
      "source": "auto"
     },
     {
@@ -40976,7 +41155,7 @@
      "keywords": [
       "상승"
      ],
-     "event_count": 19,
+     "event_count": 20,
      "source": "auto"
     },
     {
@@ -41423,21 +41602,21 @@
      "source": "auto"
     },
     {
+     "key": "candidate:연락처",
+     "label": "연락처",
+     "keywords": [
+      "연락처"
+     ],
+     "event_count": 10,
+     "source": "auto"
+    },
+    {
      "key": "candidate:이메일",
      "label": "이메일",
      "keywords": [
       "이메일"
      ],
      "event_count": 10,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:연락처",
-     "label": "연락처",
-     "keywords": [
-      "연락처"
-     ],
-     "event_count": 9,
      "source": "auto"
     },
     {
@@ -41589,7 +41768,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -41607,7 +41786,7 @@
      "keywords": [
       "상승"
      ],
-     "event_count": 19,
+     "event_count": 20,
      "source": "auto"
     },
     {
@@ -41951,7 +42130,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -41960,7 +42139,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
@@ -41982,19 +42161,19 @@
      "source": "auto"
     },
     {
-     "key": "candidate:전국",
-     "label": "전국",
-     "keywords": [
-      "전국"
-     ],
-     "event_count": 15,
-     "source": "auto"
-    },
-    {
      "key": "candidate:프로필",
      "label": "프로필",
      "keywords": [
       "프로필"
+     ],
+     "event_count": 16,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:전국",
+     "label": "전국",
+     "keywords": [
+      "전국"
      ],
      "event_count": 15,
      "source": "auto"
@@ -43004,7 +43183,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -43712,7 +43891,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -43748,7 +43927,7 @@
      "keywords": [
       "확률"
      ],
-     "event_count": 21,
+     "event_count": 22,
      "source": "auto"
     },
     {
@@ -44176,7 +44355,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -44198,19 +44377,19 @@
      "source": "auto"
     },
     {
-     "key": "candidate:작품",
-     "label": "작품",
-     "keywords": [
-      "작품"
-     ],
-     "event_count": 14,
-     "source": "auto"
-    },
-    {
      "key": "candidate:제품",
      "label": "제품",
      "keywords": [
       "제품"
+     ],
+     "event_count": 15,
+     "source": "auto"
+    },
+    {
+     "key": "candidate:작품",
+     "label": "작품",
+     "keywords": [
+      "작품"
      ],
      "event_count": 14,
      "source": "auto"
@@ -44731,21 +44910,21 @@
      "source": "auto"
     },
     {
+     "key": "candidate:사람",
+     "label": "사람",
+     "keywords": [
+      "사람"
+     ],
+     "event_count": 11,
+     "source": "auto"
+    },
+    {
      "key": "candidate:수령",
      "label": "수령",
      "keywords": [
       "수령"
      ],
      "event_count": 11,
-     "source": "auto"
-    },
-    {
-     "key": "candidate:사람",
-     "label": "사람",
-     "keywords": [
-      "사람"
-     ],
-     "event_count": 10,
      "source": "auto"
     },
     {
@@ -45049,7 +45228,7 @@
      "keywords": [
       "인스타그램"
      ],
-     "event_count": 82,
+     "event_count": 83,
      "source": "auto"
     },
     {
@@ -45855,7 +46034,7 @@
      "keywords": [
       "확률"
      ],
-     "event_count": 21,
+     "event_count": 22,
      "source": "auto"
     },
     {
@@ -45864,7 +46043,7 @@
      "keywords": [
       "상승"
      ],
-     "event_count": 19,
+     "event_count": 20,
      "source": "auto"
     },
     {
@@ -46806,7 +46985,7 @@
      "keywords": [
       "링크"
      ],
-     "event_count": 28,
+     "event_count": 29,
      "source": "auto"
     },
     {
