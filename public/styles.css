@@ -256,3 +256,5 @@ aside textarea{flex:none;height:52dvh}
 input,textarea,select{font-size:16px}
 
 aside textarea{height:auto;max-height:calc(100dvh - 130px);overflow-y:auto}
+
+.searchbar input{font-size:16px}
