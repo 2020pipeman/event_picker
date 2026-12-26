@@ -229,3 +229,8 @@ aside{display:flex;flex-direction:column}
 aside textarea{flex:1;min-height:180px;resize:none}
 #interestSection{flex:1}
 #saveSettings{margin-top:auto;position:sticky;bottom:0}
+
+aside{gap:16px}
+#closeSettings{align-self:flex-end;width:auto;padding:7px 14px}
+aside h2{margin:6px 0 4px}
+.taste-title-row{margin-top:4px}
