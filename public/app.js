@@ -168,7 +168,7 @@ const KNOWN_FEATURE_TOKENS = new Set([
   "좋아요", "싫어요", "선호해요", "피하고", "싶어요", "하고", "싶다", "좋다", "싫다", "피한다",
   "좋아", "끝나", "부담스러울", "어려워요", "어렵다", "힘들어요", "귀찮아요", "불편해요", "제외", "말고",
 ]);
-const TASTE_NEGATIVE_RE = /(싫|피하|부담|어렵|힘들|귀찮|불편|제외|말고|안\s*하|하지\s*않|없으면|없는\s*(것|참여|이벤트)|원하지\s*않)/;
+const TASTE_NEGATIVE_RE = /(싫|피하|부담|어렵|힘들|귀찮|불편|제외|말고|안\s*하|하지\s*않|없으면|없는\s*(것|참여|이벤트)|원하지\s*않|불가|못\s*하|안\s*됨|해당\s*없)/;
 const TASTE_POSITIVE_RE = /(좋|선호|관심|원해|하고\s*싶|즐기|자주|많이)/;
 function cleanTasteToken(token) {
   let t = String(token || "").toLowerCase().replace(/^[^0-9a-z가-힣]+|[^0-9a-z가-힣]+$/g, "");
