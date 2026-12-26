@@ -111,7 +111,7 @@ function organizerLogo(e) {
     .replace(/^[^0-9A-Za-z가-힣]+/, ""))[0] || "?").toUpperCase();
   let hash = 0;
   for (const ch of name) hash = (hash * 31 + ch.codePointAt(0)) >>> 0;
-  const domain = logoDomain(e.official_url);
+  const domain = logoDomain(e.logo_url || (e.logo_domain ? 'https://'+e.logo_domain : e.official_url));
   // 파비콘이 없으면 Google 서비스가 16px 기본 지구본을 돌려주므로 그 경우도
   // 이니셜 아바타를 유지하고, 로드 실패 시에도 이미지를 지워 아바타가 보이게 한다.
   const img = domain

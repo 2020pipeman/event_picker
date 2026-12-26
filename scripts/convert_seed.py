@@ -489,6 +489,8 @@ def normalize(raw, daily_dates=None):
         "announcement_at": raw.get("announcement_date") or raw.get("announcement_at") or raw.get("announcementAt"),
         "announcement_note": scrub(raw.get("announcement_note") or raw.get("announcementNote") or ""),
         "winner_url": raw.get("winner_url") or raw.get("winnerUrl") or "",
+        "logo_domain": raw.get("logo_domain") or raw.get("logoDomain") or "",
+        "logo_url": raw.get("logo_url") or raw.get("logoUrl") or "",
         "official_url": url,
         "eligibility_summary": scrub(raw.get("eligibility_summary") or raw.get("eligibilitySummary") or ""),
         "participation_summary": steps,
