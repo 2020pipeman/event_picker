@@ -220,3 +220,7 @@ aside input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent)}
 input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 
 .search-clear{display:grid;place-items:center;line-height:1;padding:0;margin:0}
+
+aside{left:auto;right:0;top:0;bottom:0;width:min(390px,92vw);max-height:none;border-radius:0;padding-top:18px;animation:slideIn .22s ease}
+aside::before{display:none}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:none}}
