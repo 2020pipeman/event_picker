@@ -35452,7 +35452,7 @@
       "deadline_precision": "exact",
       "announcement_at": null,
       "announcement_note": "개별통보(2027년 1월 15~20일쯤), 상상인 블로그 및 2027년 상상인 봄호 특집 게재",
-      "official_url": "https://jaemisupil.com/board_qtxR89/94988",
+      "official_url": "https://sangsangin.contestkorea.com/guideline/guideline.php",
       "eligibility_summary": "미등단자·신인, 연령 제한 없음. 시 5편 또는 수필 2편, 미발표 창작품",
       "participation_summary": [
         "시 5편 또는 수필 2편 제출",
@@ -35585,7 +35585,8 @@
           "event_count": 5,
           "source": "auto"
         }
-      ]
+      ],
+      "logo_domain": "contestkorea.com"
     },
     {
       "dedupe_key": "kr-all-20261223-8e4844b3b4325700",
