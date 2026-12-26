@@ -661,6 +661,7 @@ function render() {
       x.disabled = true;
     });
     if (event) applyClassification(event, nextState);
+    autoUpdateTaste();
     else if (nextState) me.states[id] = nextState;
     else delete me.states[id];
     save();
@@ -694,6 +695,15 @@ function captureSettingsDraft() {
   draft.cash.min = parseAmount($("cashMin").value);
   draft.cash.cats = [...document.querySelectorAll("[data-cat]:checked")].map((c) => c.dataset.cat);
   return draft;
+}
+function autoUpdateTaste() {
+  const draft = { tasteText: me.tasteText || "", tasteAutoText: me.learning.tasteAutoText || "" };
+  const prevDraft = settingsDraft; settingsDraft = draft;
+  const el = $("tasteText"); const prevVal = el.value;
+  refreshTasteFromStates();
+  me.tasteText = draft.tasteText; me.learning.tasteAutoText = draft.tasteAutoText;
+  syncPersonalFeatures(me.tasteText);
+  settingsDraft = prevDraft; el.value = prevVal;
 }
 function refreshTasteFromStates() {
   const draft = captureSettingsDraft();
