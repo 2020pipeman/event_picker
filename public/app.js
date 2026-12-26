@@ -799,7 +799,7 @@ $("interestOnly").onchange = (ev) => {
 function setPanel(open) { $("panel").hidden = !open; $("scrim").hidden = !open; }
 $("openSettings").onclick = () => openPanelMode("taste");
 $("openInterestSettings").onclick = () => openPanelMode("interest");
-function openPanelMode(mode) { $("settingsMenu").hidden = true; $("tasteSection").hidden = mode !== "taste"; $("tasteText").hidden = mode !== "taste"; $("interestSection").hidden = mode !== "interest"; $("panelTitle").textContent = mode === "interest" ? "관심 경품 설정" : "내 이벤트 취향"; document.querySelector(".info-wrap").hidden = mode === "interest"; $("cashEditor").hidden = true; ui.cashEditorOpen = false; ui.addingInterest = false; ui.settingsRendered = false; settingsDraft = cloneSettings(); renderSettings(); if (mode !== "interest") $("cashEditor").hidden = true; setPanel(true); }
+function openPanelMode(mode) { $("settingsMenu").hidden = true; $("tasteSection").hidden = mode !== "taste"; $("tasteText").hidden = mode !== "taste"; $("interestSection").hidden = mode !== "interest"; $("panelTitle").textContent = mode === "interest" ? "관심 경품 설정" : "내 이벤트 취향"; document.querySelector(".info-wrap").hidden = mode === "interest"; $("cashEditor").hidden = true; ui.cashEditorOpen = false; ui.addingInterest = false; ui.settingsRendered = false; settingsDraft = cloneSettings(); renderSettings(); if (mode !== "interest") $("cashEditor").hidden = true; setPanel(true); fitTaste(); }
 function cancelSettings() { settingsDraft = null; ui.settingsRendered = false; ui.cashEditorOpen = false; ui.addingInterest = false; setPanel(false); }
 $("closeSettings").onclick = cancelSettings;
 $("scrim").onclick = cancelSettings;
@@ -833,6 +833,8 @@ $("saveSettings").onclick = () => {
   save(); setPanel(false); render();
   showToast("내 취향이 저장되었습니다");
 };
+function fitTaste() { const el = $("tasteText"); el.style.height = "auto"; el.style.height = Math.min(el.scrollHeight, window.innerHeight - 130) + "px"; }
+$("tasteText").addEventListener("input", fitTaste);
 fetch("./data/events.json").then((r) => r.json()).then((d) => {
   events = d.events;
   syncPersonalFeatures(me.tasteText);
