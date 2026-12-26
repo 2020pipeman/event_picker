@@ -242,3 +242,8 @@ aside h2{margin:6px 0 4px}
 
 .panel-actions button{white-space:nowrap;flex:none;height:38px}
 #panelTitle{white-space:nowrap}
+
+#saveSettings{width:auto}
+.panel-head{width:100%}
+.taste-title-row{display:flex;align-items:center;gap:8px}
+.info-wrap{display:inline-flex;align-items:center}
