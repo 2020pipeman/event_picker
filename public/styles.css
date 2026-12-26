@@ -216,3 +216,5 @@ aside input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent)}
 [hidden]{display:none!important}
 .search-clear{visibility:hidden}
 .search-clear.show{visibility:visible}
+
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
