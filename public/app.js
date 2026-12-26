@@ -1,6 +1,7 @@
 // 1단계: 로그인 없음. 사용자 상태는 localStorage에만 저장한다.
 // 2단계에서 Supabase Auth + user_event_states 동기화로 교체한다.
 const LS_KEY = "event-service-v1";
+const LS_BACKUP_KEY = "event-service-v1-backup";
 const TABS = [["pending","검토 대기"],["joined","참여 완료"],["thinking","고민중"],
               ["not_interested","안땡김"],["cannot_join","참여 불가"]];
 const CASH_CATS = [["cash","현금"],["gift_card","상품권"],["points","포인트"],["cashback","캐시백"]];
@@ -37,16 +38,41 @@ function normalizeProfile(saved) {
   return saved;
 }
 function load() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(LS_KEY));
-    return normalizeProfile(saved);
-  } catch { return fresh(); }
+  // 배포는 localStorage를 지우지 않는다. 다만 본 키가 비었거나 깨졌을 때
+  // 빈 프로필로 시작해 다음 save()가 기존 값을 덮어쓰지 않도록 백업에서 복원한다.
+  for (const key of [LS_KEY, LS_BACKUP_KEY]) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) continue;
+      const saved = JSON.parse(raw);
+      if (saved && typeof saved === "object") return normalizeProfile(saved);
+    } catch { /* 다음 키로 복원 시도 */ }
+  }
+  return fresh();
 }
 function fresh() {
   return { states: {}, interests: [], tasteText: "", learning: emptyLearning(),
            cash: { enabled: false, min: 1000000, cats: ["cash","gift_card"] } };
 }
-function save() { localStorage.setItem(LS_KEY, JSON.stringify(me)); }
+function save() {
+  const raw = JSON.stringify(me);
+  try { localStorage.setItem(LS_KEY, raw); } catch { /* 백업만이라도 시도 */ }
+  try { localStorage.setItem(LS_BACKUP_KEY, raw); } catch { /* 저장 공간 부족 등 */ }
+}
+// 다른 탭(배포 전후로 열린 탭 포함)에서 저장하면 이 탭의 낡은 프로필이
+// 다음 분류 저장 때 취향 문장을 덮어쓰지 않도록 최신 값을 받아온다.
+window.addEventListener("storage", (ev) => {
+  if (ev.key !== LS_KEY || !ev.newValue) return;
+  try {
+    const saved = JSON.parse(ev.newValue);
+    if (saved && typeof saved === "object") {
+      me = normalizeProfile(saved);
+      if (typeof render === "function" && events.length) render();
+    }
+  } catch { /* 깨진 값은 무시 */ }
+});
+// 브라우저가 저장소를 임의로 비우는 경우를 줄인다(지원 브라우저만).
+try { navigator.storage?.persist?.(); } catch { /* 미지원 무시 */ }
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
   ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
@@ -56,6 +82,43 @@ const formatAmount = (v) => {
   return digits ? Number(digits).toLocaleString("ko-KR") : "";
 };
 const parseAmount = (v) => Number(String(v ?? "").replace(/\D/g, "")) || null;
+
+// 주최측 로고: official_url 도메인의 파비콘을 쓴다. 다만 인스타그램·유튜브 같은
+// 플랫폼 도메인은 주최측이 아니라 플랫폼 로고가 나오므로 이니셜 아바타로 대체한다.
+const PLATFORM_HOSTS = ["instagram.com", "facebook.com", "fb.com", "youtube.com",
+  "youtu.be", "threads.com", "threads.net", "x.com", "twitter.com", "tiktok.com",
+  "daangn.com", "naver.com", "kakao.com", "google.com", "goo.gl", "forms.gle",
+  "linktr.ee", "litt.ly", "bit.ly", "cafe24.com", "imweb.me", "sixshop.com",
+  "wixsite.com", "notion.site", "typeform.com"];
+const KR_SECOND_LEVEL = new Set(["co.kr", "or.kr", "go.kr", "ac.kr", "ne.kr",
+  "re.kr", "pe.kr", "hs.kr", "ms.kr", "es.kr", "sc.kr", "kg.kr", "seoul.kr",
+  "busan.kr", "daegu.kr", "incheon.kr", "gwangju.kr", "daejeon.kr", "ulsan.kr",
+  "gyeonggi.kr", "gangwon.kr", "chungbuk.kr", "chungnam.kr", "jeonbuk.kr",
+  "jeonnam.kr", "gyeongbuk.kr", "gyeongnam.kr", "jeju.kr", "sejong.kr"]);
+function logoDomain(officialUrl) {
+  let host = "";
+  try { host = new URL(officialUrl).hostname.toLowerCase(); } catch { return ""; }
+  if (!host || PLATFORM_HOSTS.some((p) => host === p || host.endsWith("." + p))) return "";
+  const parts = host.split(".").filter(Boolean);
+  if (parts.length <= 2) return host;
+  // blog.kbsec.com, m.megastudy.net처럼 서브도메인은 상위 도메인 로고를 쓴다.
+  return KR_SECOND_LEVEL.has(parts.slice(-2).join("."))
+    ? parts.slice(-3).join(".") : parts.slice(-2).join(".");
+}
+function organizerLogo(e) {
+  const name = String(e.organizer || "").trim();
+  const initial = (Array.from(name.replace(/^\([^)]*\)\s*/, "").replace(/^\[[^\]]*\]\s*/, "")
+    .replace(/^[^0-9A-Za-z가-힣]+/, ""))[0] || "?").toUpperCase();
+  let hash = 0;
+  for (const ch of name) hash = (hash * 31 + ch.codePointAt(0)) >>> 0;
+  const domain = logoDomain(e.official_url);
+  // 파비콘이 없으면 Google 서비스가 16px 기본 지구본을 돌려주므로 그 경우도
+  // 이니셜 아바타를 유지하고, 로드 실패 시에도 이미지를 지워 아바타가 보이게 한다.
+  const img = domain
+    ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth<=16)this.remove();else this.classList.add('is-loaded')" onerror="this.remove()">`
+    : "";
+  return `<span class="organizer-logo" style="--logo-hue:${hash % 360}" aria-hidden="true"><span class="organizer-initial">${esc(initial)}</span>${img}</span>`;
+}
 
 function hasInterestSetting() {
   return me.interests.length > 0 || me.cash.enabled;
@@ -458,6 +521,63 @@ function renderTabs() {
   $("tabs").querySelectorAll("button").forEach((b) =>
     b.onclick = () => { ui.tab = b.dataset.tab; render(); });
 }
+function pulseTab(key) {
+  const btn = $("tabs").querySelector(`button[data-tab="${key}"]`);
+  if (!btn) return;
+  btn.classList.remove("tab-pulse");
+  void btn.offsetWidth;
+  btn.classList.add("tab-pulse");
+  setTimeout(() => btn.classList.remove("tab-pulse"), 650);
+}
+// 분류한 카드가 갑자기 사라지지 않고 해당 분류 탭 쪽으로 축소되며 날아가게 한다.
+function animateCardToTab(card, targetTab, done) {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const tabsEl = $("tabs");
+  const tabBtn = tabsEl?.querySelector(`button[data-tab="${targetTab}"]`);
+  if (reduced || !card || !tabBtn) { done(); return; }
+  // 대상 탭이 가로 스크롤 밖에 있으면 먼저 보이게 옮긴 뒤 위치를 잰다.
+  tabsEl.scrollLeft = Math.max(0, tabBtn.offsetLeft - (tabsEl.clientWidth - tabBtn.offsetWidth) / 2);
+  const cardRect = card.getBoundingClientRect();
+  const tabRect = tabBtn.getBoundingClientRect();
+  const dx = (tabRect.left + tabRect.width / 2) - (cardRect.left + cardRect.width / 2);
+  const dy = (tabRect.top + tabRect.height / 2) - (cardRect.top + cardRect.height / 2);
+  const clone = card.cloneNode(true);
+  clone.classList.add("card-fly");
+  clone.removeAttribute("id");
+  Object.assign(clone.style, {
+    left: cardRect.left + "px", top: cardRect.top + "px",
+    width: cardRect.width + "px", height: cardRect.height + "px",
+  });
+  document.body.appendChild(clone);
+  // 원본 자리는 서서히 접어 아래 카드들이 갑자기 튀어 오르지 않게 한다.
+  const gap = parseFloat(getComputedStyle($("list")).rowGap) || 10;
+  card.classList.add("card-leaving");
+  card.style.height = cardRect.height + "px";
+  void card.offsetHeight;
+  requestAnimationFrame(() => {
+    card.style.height = "0px";
+    card.style.opacity = "0";
+    card.style.paddingTop = "0px";
+    card.style.paddingBottom = "0px";
+    card.style.borderTopWidth = "0px";
+    card.style.borderBottomWidth = "0px";
+    card.style.marginBottom = (-gap) + "px";
+  });
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    clone.remove();
+    done();
+  };
+  const anim = clone.animate([
+    { transform: "translate(0, 0) scale(1)", opacity: 1, offset: 0 },
+    { transform: `translate(${dx * 0.55}px, ${dy * 0.55 - 24}px) scale(0.45)`, opacity: 0.95, offset: 0.55 },
+    { transform: `translate(${dx}px, ${dy}px) scale(0.08)`, opacity: 0, offset: 1 },
+  ], { duration: 540, easing: "cubic-bezier(.22,.8,.3,1)", fill: "forwards" });
+  anim.onfinish = finish;
+  setTimeout(finish, 700);
+}
 function render() {
   if (!hasInterestSetting()) {
     ui.interestOnly = false;
@@ -476,8 +596,6 @@ function render() {
     String(b.e.added_at || "").localeCompare(String(a.e.added_at || ""))
     || String(a.e.deadline_at || "9999").localeCompare(String(b.e.deadline_at || "9999"))
     || String(a.e.title).localeCompare(String(b.e.title), "ko"));
-  $("count").hidden = !hasInterestSetting();
-  $("count").textContent = `목록 ${list.length}건`;
   $("list").innerHTML = list.length ? list.slice(0, 100).map(({ e, t }) => {
     const isInterest = interestMatch(e) || cashMatch(e);
     const factorsOpen = ui.expandedFactors.has(e.dedupe_key);
@@ -493,7 +611,7 @@ function render() {
     return `
     <article class="card${isInterest ? " has-interest-ribbon" : ""}">
       ${isInterest ? '<span class="interest-ribbon">관심경품</span>' : ""}
-      <div class="card-head"><div class="card-head-text"><h3>${esc(e.organizer)}</h3>
+      <div class="card-head">${organizerLogo(e)}<div class="card-head-text"><h3>${esc(e.organizer)}</h3>
       <div class="title-row"><p class="title"><a class="title-link" href="${esc(e.official_url)}" target="_blank" rel="noopener noreferrer" aria-label="공식페이지: ${esc(e.title)}" title="공식페이지">${esc(e.title)}</a></p></div></div></div>
       ${taste}
       <section class="section"><h4>[경품]</h4>
@@ -522,13 +640,27 @@ function render() {
     render();
   });
   $("list").querySelectorAll("[data-state]").forEach((b) => b.onclick = () => {
+    if (ui.classifying) return;
     const id = b.dataset.id;
     const event = events.find((e) => e.dedupe_key === id);
     const nextState = me.states[id] === b.dataset.state ? null : b.dataset.state;
+    const targetTab = nextState || "pending";
+    // 눌린 상태를 먼저 보여준 뒤, 카드가 해당 탭으로 날아가는 모션을 재생한다.
+    b.closest(".card")?.querySelectorAll("[data-state]").forEach((x) => {
+      x.className = nextState && x.dataset.state === nextState ? "on-" + nextState : "";
+      x.setAttribute("aria-pressed", String(Boolean(nextState && x.dataset.state === nextState)));
+      x.disabled = true;
+    });
     if (event) applyClassification(event, nextState);
     else if (nextState) me.states[id] = nextState;
     else delete me.states[id];
-    save(); render();
+    save();
+    ui.classifying = true;
+    animateCardToTab(b.closest(".card"), targetTab, () => {
+      ui.classifying = false;
+      render();
+      pulseTab(targetTab);
+    });
   });
 }
 function cashSummary(cash = settingsDraft?.cash || me.cash) {
