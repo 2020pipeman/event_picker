@@ -247,3 +247,8 @@ aside h2{margin:6px 0 4px}
 .panel-head{width:100%}
 .taste-title-row{display:flex;align-items:center;gap:8px}
 .info-wrap{display:inline-flex;align-items:center}
+
+.panel-title-wrap{display:flex;align-items:center;gap:7px}
+.panel-actions button{display:grid;place-items:center;height:34px;padding:0 14px;font-size:13px;line-height:1}
+#closeSettings{float:none}
+aside textarea{flex:none;height:52dvh}
