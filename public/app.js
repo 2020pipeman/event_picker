@@ -770,6 +770,11 @@ function renderSettings() {
   }
   ui.settingsRendered = true;
 }
+$("searchOpen").onclick = () => { $("topbar").hidden = true; $("searchbar").hidden = false; $("search").focus(); };
+$("searchCancel").onclick = () => { $("searchbar").hidden = true; $("topbar").hidden = false; };
+$("searchClear").onclick = () => { $("search").value = ""; ui.search = ""; render(); $("search").focus(); };
+$("settingsMenuBtn").onclick = (ev) => { ev.stopPropagation(); const m = $("settingsMenu"); m.hidden = !m.hidden; $("settingsMenuBtn").setAttribute("aria-expanded", String(!m.hidden)); };
+document.addEventListener("click", (ev) => { if (!$("settingsMenu").contains(ev.target)) $("settingsMenu").hidden = true; });
 $("search").oninput = (ev) => { ui.search = ev.target.value.trim(); render(); };
 $("sort").onchange = (ev) => { ui.sort = ev.target.value; render(); };
 $("interestOnly").onchange = (ev) => {
@@ -783,7 +788,7 @@ $("interestOnly").onchange = (ev) => {
   render();
 };
 function setPanel(open) { $("panel").hidden = !open; $("scrim").hidden = !open; }
-$("openSettings").onclick = () => { ui.cashEditorOpen = false; ui.addingInterest = false; ui.settingsRendered = false; settingsDraft = cloneSettings(); renderSettings(); setPanel(true); };
+$("openSettings").onclick = () => { $("settingsMenu").hidden = true; ui.cashEditorOpen = false; ui.addingInterest = false; ui.settingsRendered = false; settingsDraft = cloneSettings(); renderSettings(); setPanel(true); };
 function cancelSettings() { settingsDraft = null; ui.settingsRendered = false; ui.cashEditorOpen = false; ui.addingInterest = false; setPanel(false); }
 $("closeSettings").onclick = cancelSettings;
 $("scrim").onclick = cancelSettings;

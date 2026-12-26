@@ -11,12 +11,24 @@
 <body>
 <header>
   <div class="header-inner">
-    <nav class="tabs" id="tabs" aria-label="참여 상태"></nav>
-    <div class="toolbar">
+    <div class="topbar" id="topbar">
+      <button id="userName" class="user-name" type="button">로그인</button>
+      <span class="topbar-spacer"></span>
+      <button id="searchOpen" class="icon-btn" type="button" aria-label="검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
+      <button id="settingsMenuBtn" class="icon-btn" type="button" aria-label="설정" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+      <div id="settingsMenu" class="settings-menu" role="menu" hidden><button id="openSettings" type="button" role="menuitem">내 취향 설정</button></div>
+    </div>
+    <div class="searchbar" id="searchbar" hidden>
       <div class="search-wrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
         <input id="search" type="search" placeholder="제목·주최·경품 검색" aria-label="제목·주최·경품 검색">
+        <button id="searchClear" class="search-clear" type="button" aria-label="검색어 지우기">×</button>
       </div>
+      <button id="searchCancel" class="search-cancel" type="button">취소</button>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="참여 상태"></nav>
+    <div class="toolbar-row">
+      <label class="toggle"><input type="checkbox" id="interestOnly"><span class="switch" aria-hidden="true"></span>내 관심 경품만 보기</label>
       <div class="select-wrap">
         <select id="sort" aria-label="정렬">
           <option value="taste">정렬: 내 취향 순</option>
@@ -25,10 +37,6 @@
           <option value="latest">정렬: 최신순</option>
         </select>
       </div>
-    </div>
-    <div class="toolbar-row">
-      <label class="toggle"><input type="checkbox" id="interestOnly"><span class="switch" aria-hidden="true"></span>내 관심 경품만 보기</label>
-      <button id="openSettings" type="button">내 취향 설정</button>
     </div>
   </div>
 </header>
