@@ -513,6 +513,14 @@ function visible(e) {
   }
   return true;
 }
+
+function winnerListHtml(e) {
+  const ann = (e.announcement_at || "").slice(0, 10);
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Seoul" });
+  if (!ann || ann > today) return "발표 전";
+  const url = e.winner_url || e.announcement_url || "";
+  return url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">바로가기</a>` : "확인 불가";
+}
 function renderTabs() {
   $("tabs").innerHTML = TABS.map(([key, label]) => {
     const n = events.filter((e) => visibleInTab(e, key)).length;
@@ -618,9 +626,10 @@ function render() {
       <ul class="prize-list">${shownPrizes.map((p) => `<li><span class="prize">${esc(p.prize_name)}</span>${p.quantity ? `<span class="prize-meta"> · ${Number(p.quantity).toLocaleString("ko-KR")}명</span>` : ""}</li>`).join("")}</ul>${e.prizes.length > 3 ? `<button type="button" class="prize-toggle" data-prize-toggle="${e.dedupe_key}" aria-expanded="${prizesOpen}">${prizesOpen ? "간략히" : "더보기"}</button>` : ""}</section>
       <section class="section"><h4>[참여 방법 요약]</h4>
       <ol class="steps">${steps.length ? steps.map((s) => `<li>${esc(s)}</li>`).join("") : "<li>공식 페이지 참고</li>"}</ol></section>
-      <div class="meta">
+      <div class="meta${ui.tab === "joined" ? " meta-joined" : ""}">
         <div><span>[마감일]</span><strong>${esc((e.deadline_at || "미확인").slice(0, 10))}</strong></div>
         <div><span>[발표일]</span><strong>${esc((e.announcement_at || "미확인").slice(0, 10))}</strong></div>
+        ${ui.tab === "joined" ? `<div><span>[당첨 명단]</span><strong>${winnerListHtml(e)}</strong></div>` : ""}
       </div>
       <div class="states">${TABS.slice(1).map(([key, label]) =>
         `<button data-state="${key}" data-id="${e.dedupe_key}" aria-pressed="${me.states[e.dedupe_key] === key}"
