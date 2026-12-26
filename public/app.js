@@ -819,7 +819,6 @@ $("tasteInfo").onclick = () => {
   const open = wrap.classList.toggle("open");
   $("tasteInfo").setAttribute("aria-expanded", String(open));
 };
-$("refreshTaste").onclick = refreshTasteFromStates;
 $("saveSettings").onclick = () => {
   const draft = captureSettingsDraft();
   me.tasteText = draft.tasteText;
