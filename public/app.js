@@ -660,8 +660,7 @@ function render() {
       x.setAttribute("aria-pressed", String(Boolean(nextState && x.dataset.state === nextState)));
       x.disabled = true;
     });
-    if (event) applyClassification(event, nextState);
-    autoUpdateTaste();
+    if (event) { applyClassification(event, nextState); autoUpdateTaste(); }
     else if (nextState) me.states[id] = nextState;
     else delete me.states[id];
     save();
