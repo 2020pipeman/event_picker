@@ -44,7 +44,7 @@
 <main id="list"></main>
 <div class="scrim" id="scrim" hidden></div>
 <aside id="panel" hidden aria-label="내 취향 설정">
-  <button id="closeSettings" type="button">닫기</button>
+  <div class="panel-head"><span id="panelTitle"></span><span class="panel-actions"><button id="saveSettings" type="button">저장</button><button id="closeSettings" type="button">닫기</button></span></div>
   <div class="taste-title-row" id="tasteSection">
     <h2>내 이벤트 취향</h2>
     <span class="info-wrap">
@@ -63,7 +63,6 @@
     <label>최소금액(원) <input id="cashMin" type="text" inputmode="numeric" pattern="[0-9,]*" autocomplete="off" aria-label="현금성 경품 최소금액"></label>
     <div id="cashCats" aria-label="현금성 경품 유형"></div>
   </div>
-  <button id="saveSettings" type="button">저장</button>
 </aside>
 <script src="./app.js"></script>
 </body>

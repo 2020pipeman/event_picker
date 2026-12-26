@@ -234,3 +234,8 @@ aside{gap:16px}
 #closeSettings{align-self:flex-end;width:auto;padding:7px 14px}
 aside h2{margin:6px 0 4px}
 .taste-title-row{margin-top:4px}
+
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#panelTitle{font-size:16px;font-weight:800}
+.panel-actions{display:flex;gap:8px}
+.panel-actions button{width:auto;padding:7px 14px;margin:0;position:static}
