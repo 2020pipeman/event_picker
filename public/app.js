@@ -779,7 +779,7 @@ function renderSettings() {
   }
   ui.settingsRendered = true;
 }
-$("searchOpen").onclick = () => { $("searchbar").hidden = false; $("search").focus(); };
+$("searchOpen").onclick = () => { const bar = $("searchbar"); bar.hidden = !bar.hidden; if (!bar.hidden) $("search").focus(); };
 $("searchCancel").onclick = () => { $("searchbar").hidden = true; };
 $("searchClear").onclick = () => { $("search").value = ""; $("searchClear").classList.remove("show"); ui.search = ""; render(); $("search").focus(); };
 $("settingsMenuBtn").onclick = (ev) => { ev.stopPropagation(); const m = $("settingsMenu"); m.hidden = !m.hidden; $("settingsMenuBtn").setAttribute("aria-expanded", String(!m.hidden)); };
