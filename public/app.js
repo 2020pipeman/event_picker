@@ -527,7 +527,7 @@ function pulseTab(key) {
   btn.classList.remove("tab-pulse");
   void btn.offsetWidth;
   btn.classList.add("tab-pulse");
-  setTimeout(() => btn.classList.remove("tab-pulse"), 650);
+  setTimeout(() => btn.classList.remove("tab-pulse"), 850);
 }
 // 분류한 카드가 갑자기 사라지지 않고 해당 분류 탭 쪽으로 축소되며 날아가게 한다.
 function animateCardToTab(card, targetTab, done) {
