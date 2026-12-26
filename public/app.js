@@ -788,7 +788,9 @@ $("interestOnly").onchange = (ev) => {
   render();
 };
 function setPanel(open) { $("panel").hidden = !open; $("scrim").hidden = !open; }
-$("openSettings").onclick = () => { $("settingsMenu").hidden = true; ui.cashEditorOpen = false; ui.addingInterest = false; ui.settingsRendered = false; settingsDraft = cloneSettings(); renderSettings(); setPanel(true); };
+$("openSettings").onclick = () => openPanelMode("taste");
+$("openInterestSettings").onclick = () => openPanelMode("interest");
+function openPanelMode(mode) { $("settingsMenu").hidden = true; $("tasteSection").hidden = mode !== "taste"; $("tasteText").hidden = mode !== "taste"; $("interestSection").hidden = mode !== "interest"; $("cashEditor").hidden = true; ui.cashEditorOpen = false; ui.addingInterest = false; ui.settingsRendered = false; settingsDraft = cloneSettings(); renderSettings(); if (mode !== "interest") $("cashEditor").hidden = true; setPanel(true); }
 function cancelSettings() { settingsDraft = null; ui.settingsRendered = false; ui.cashEditorOpen = false; ui.addingInterest = false; setPanel(false); }
 $("closeSettings").onclick = cancelSettings;
 $("scrim").onclick = cancelSettings;
