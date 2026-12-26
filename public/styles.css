@@ -212,3 +212,7 @@ aside input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent)}
 .search-clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;width:30px;height:30px;font-size:20px;color:var(--muted)}
 .search-cancel{border:0;background:none;font-size:14px;font-weight:650;padding:6px 2px;white-space:nowrap}
 .toolbar-row{justify-content:space-between}
+
+[hidden]{display:none!important}
+.search-clear{visibility:hidden}
+.search-clear.show{visibility:visible}

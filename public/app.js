@@ -772,10 +772,10 @@ function renderSettings() {
 }
 $("searchOpen").onclick = () => { $("topbar").hidden = true; $("searchbar").hidden = false; $("search").focus(); };
 $("searchCancel").onclick = () => { $("searchbar").hidden = true; $("topbar").hidden = false; };
-$("searchClear").onclick = () => { $("search").value = ""; ui.search = ""; render(); $("search").focus(); };
+$("searchClear").onclick = () => { $("search").value = ""; $("searchClear").classList.remove("show"); ui.search = ""; render(); $("search").focus(); };
 $("settingsMenuBtn").onclick = (ev) => { ev.stopPropagation(); const m = $("settingsMenu"); m.hidden = !m.hidden; $("settingsMenuBtn").setAttribute("aria-expanded", String(!m.hidden)); };
 document.addEventListener("click", (ev) => { if (!$("settingsMenu").contains(ev.target)) $("settingsMenu").hidden = true; });
-$("search").oninput = (ev) => { ui.search = ev.target.value.trim(); render(); };
+$("search").oninput = (ev) => { $("searchClear").classList.toggle("show", !!ev.target.value); ui.search = ev.target.value.trim(); render(); };
 $("sort").onchange = (ev) => { ui.sort = ev.target.value; render(); };
 $("interestOnly").onchange = (ev) => {
   if (ev.target.checked && !hasInterestSetting()) {
