@@ -15,9 +15,9 @@
    // sync participated events to server
    (async()=>{try{const prof=JSON.parse(localStorage.getItem('event-service-v1')||'{}');const states=prof.states||{};
     const ids=Object.keys(states).filter(id=>states[id]==='joined');
-    if(!ids.length)return;const data=await (await fetch('./data/events.json')).json();const evs=data.events||data;
+    const data=await (await fetch('./data/events.json')).json();const evs=data.events||data;
     const items=evs.filter(ev=>ids.includes(String(ev.id))).map(ev=>({id:ev.id,title:ev.title,announcement_date:ev.announcement_at||null,winner_url:ev.winner_url||null}));
-    if(items.length)await fetch('/api/participations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(items)});}catch(e){}})();
+    await fetch('/api/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(prof)});if(items.length)await fetch('/api/participations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(items)});}catch(e){}})();
    b.onclick=()=>{const m=document.createElement('div');m.className='login-modal';m.innerHTML='<div class="login-box"><button class="login-btn menu-btn" id="nickEdit">별명 수정</button><button class="login-btn menu-btn" id="logoutBtn">로그아웃</button><button class="login-close">닫기</button></div>';document.body.appendChild(m);
    m.querySelector('#logoutBtn').onclick=()=>location.href='/auth/logout';
    m.querySelector('.login-close').onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()};

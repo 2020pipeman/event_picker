@@ -8,6 +8,8 @@ async function readSession(env,req){const c=(req.headers.get('cookie')||'').matc
 async function ensureTables(env){if(!env.DB)return;await env.DB.batch([
  env.DB.prepare(`CREATE TABLE IF NOT EXISTS members(provider TEXT,id TEXT,nickname TEXT,created_at TEXT,last_login_at TEXT,login_count INTEGER DEFAULT 0,PRIMARY KEY(provider,id))`),
  env.DB.prepare(`CREATE TABLE IF NOT EXISTS participations(provider TEXT,member_id TEXT,event_id TEXT,title TEXT,announcement_date TEXT,winner_url TEXT,notified_at TEXT,PRIMARY KEY(provider,member_id,event_id))`),
+ env.DB.prepare(`CREATE TABLE IF NOT EXISTS profiles(provider TEXT,member_id TEXT,profile_json TEXT,updated_at TEXT,PRIMARY KEY(provider,member_id))`),
+ env.DB.prepare(`CREATE TABLE IF NOT EXISTS classifications(provider TEXT,member_id TEXT,event_id TEXT,state TEXT,updated_at TEXT,PRIMARY KEY(provider,member_id,event_id))`),
  env.DB.prepare(`CREATE TABLE IF NOT EXISTS push_subscriptions(provider TEXT,member_id TEXT,endpoint TEXT PRIMARY KEY,p256dh TEXT,auth TEXT,created_at TEXT)`)
 ])}
 async function recordMember(env,u){if(!env.DB)return;await ensureTables(env);const now=new Date().toISOString();
@@ -56,6 +58,12 @@ export default{async fetch(req,env){
   await env.DB.prepare(`INSERT INTO push_subscriptions VALUES(?,?,?,?,?,?) ON CONFLICT(endpoint) DO UPDATE SET provider=excluded.provider,member_id=excluded.member_id`).bind(u.provider,u.id,sub.endpoint,sub.keys?.p256dh||'',sub.keys?.auth||'',new Date().toISOString()).run();
   return Response.json({ok:true})}
  if(url.pathname==='/api/db-check'){if(!env.DB)return Response.json({db:false});await ensureTables(env);const r=await env.DB.prepare('SELECT COUNT(*) c FROM members').first();return Response.json({db:true,members:r.c})}
+
+ if(url.pathname==='/api/profile'&&req.method==='POST'){const u=await readSession(env,req);if(!u||!env.DB)return Response.json({ok:false},{status:401});await ensureTables(env);const prof=await req.json();const now=new Date().toISOString();
+  await env.DB.prepare(`INSERT INTO profiles VALUES(?,?,?,?) ON CONFLICT(provider,member_id) DO UPDATE SET profile_json=excluded.profile_json,updated_at=excluded.updated_at`).bind(u.provider,u.id,JSON.stringify(prof),now).run();
+  const states=prof.states||{};for(const [eid,st] of Object.entries(states)){await env.DB.prepare(`INSERT INTO classifications VALUES(?,?,?,?,?) ON CONFLICT(provider,member_id,event_id) DO UPDATE SET state=excluded.state,updated_at=excluded.updated_at`).bind(u.provider,u.id,String(eid),String(st),now).run()}
+  return Response.json({ok:true,classifications:Object.keys(states).length})}
+ if(url.pathname==='/api/profile'&&req.method==='GET'){const u=await readSession(env,req);if(!u||!env.DB)return Response.json({ok:false},{status:401});await ensureTables(env);const r=await env.DB.prepare('SELECT profile_json FROM profiles WHERE provider=? AND member_id=?').bind(u.provider,u.id).first();return Response.json(r?JSON.parse(r.profile_json):null)}
  return env.ASSETS.fetch(req);
 }}
 
