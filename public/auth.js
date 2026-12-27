@@ -31,10 +31,10 @@
     document.getElementById('settingsMenu').hidden=true;
     const m=document.createElement('div');m.className='login-modal';
     let on=false;try{const reg=await navigator.serviceWorker.getRegistration();on=!!(reg&&await reg.pushManager.getSubscription())}catch(e){}
-    m.innerHTML='<div class="login-box"><h2>알림 설정</h2><label style="display:flex;justify-content:space-between;align-items:center">발표일에 알림 받기 <input type="checkbox" id="notifToggle" '+(on?'checked':'')+' style="width:22px;height:22px"></label><button class="login-close">닫기</button></div>';
+    m.innerHTML='<div style="position:fixed;top:0;right:0;height:100%;width:min(360px,92vw);background:var(--surface);color:var(--text);border-left:1px solid var(--line);padding:20px;box-sizing:border-box"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:18px">알림 설정</h2><button class="login-close" style="font-size:20px">×</button></div><label style="display:flex;justify-content:space-between;align-items:center;margin-top:24px">발표일에 알림 받기 <span style="position:relative;display:inline-block;width:52px;height:30px"><input type="checkbox" id="notifToggle" '+(on?'checked':'')+' style="opacity:0;width:0;height:0"><span id="notifTrack" style="position:absolute;inset:0;border-radius:999px;background:'+(on?'var(--accent)':'#888')+';transition:.2s"></span><span id="notifKnob" style="position:absolute;top:3px;left:'+(on?'25px':'3px')+';width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s"></span></span></label></div>';
     document.body.appendChild(m);
     m.querySelector('.login-close').onclick=()=>m.remove();
-    m.querySelector('#notifToggle').onchange=async e=>{
+    m.querySelector('#notifToggle').onchange=async e=>{m.querySelector('#notifTrack').style.background=e.target.checked?'var(--accent)':'#888';m.querySelector('#notifKnob').style.left=e.target.checked?'25px':'3px';
      try{
       if(e.target.checked){
        const perm=await Notification.requestPermission();if(perm!=='granted')throw new Error('알림 권한이 필요해요');
