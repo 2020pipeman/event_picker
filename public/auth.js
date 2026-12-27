@@ -27,7 +27,7 @@
 
    const pushBtn=document.createElement('button');pushBtn.textContent='발표일 알림 받기';pushBtn.style.cssText='margin-left:8px;background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;font-size:13px';
    pushBtn.onclick=async()=>{try{const perm=await Notification.requestPermission();if(perm!=='granted'){alert('알림 권한이 필요해요');return}
-    const reg=await navigator.serviceWorker.register('/sw.js');
+    await navigator.serviceWorker.register('/sw.js');const reg=await navigator.serviceWorker.ready;
     const key='BHJdWiRHuB_KxDis-6QhUheZxNKOEnzNS5SGt8XTnZqmYECfLsLP30kucrQqBAGPMnBj-w65k7lcxbA9q23pUhU';
     const raw=atob(key.replace(/-/g,'+').replace(/_/g,'/'));const arr=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)arr[i]=raw.charCodeAt(i);
     const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:arr});
