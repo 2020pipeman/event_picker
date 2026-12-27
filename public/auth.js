@@ -12,6 +12,12 @@
    try{const key='event-service-v1';const raw=localStorage.getItem(key);if(raw){const prof=JSON.parse(raw);prof.account=me.provider+':'+me.nickname;localStorage.setItem(key,JSON.stringify(prof));localStorage.setItem(key+'-backup',JSON.stringify(prof));}}catch(e){}
    if(new URLSearchParams(location.search).get('migrate')){history.replaceState(null,'',location.pathname);}
    
+
+   // restore server profile when local is empty/newer check
+   (async()=>{try{const sp=await (await fetch('/api/profile')).json();
+    if(sp&&sp.states){const local=JSON.parse(localStorage.getItem('event-service-v1')||'{}');
+     const localCount=Object.keys(local.states||{}).length, serverCount=Object.keys(sp.states||{}).length;
+     if(serverCount>localCount){localStorage.setItem('event-service-v1',JSON.stringify(sp));localStorage.setItem('event-service-v1-backup',JSON.stringify(sp));location.reload();return;}}}catch(e){}})();
    // sync participated events to server
    (async()=>{try{const prof=JSON.parse(localStorage.getItem('event-service-v1')||'{}');const states=prof.states||{};
     const ids=Object.keys(states).filter(id=>states[id]==='joined');
