@@ -64,6 +64,13 @@ export default{async fetch(req,env){
   const states=prof.states||{};for(const [eid,st] of Object.entries(states)){await env.DB.prepare(`INSERT INTO classifications VALUES(?,?,?,?,?) ON CONFLICT(provider,member_id,event_id) DO UPDATE SET state=excluded.state,updated_at=excluded.updated_at`).bind(u.provider,u.id,String(eid),String(st),now).run()}
   return Response.json({ok:true,classifications:Object.keys(states).length})}
  if(url.pathname==='/api/profile'&&req.method==='GET'){const u=await readSession(env,req);if(!u||!env.DB)return Response.json({ok:false},{status:401});await ensureTables(env);const r=await env.DB.prepare('SELECT profile_json FROM profiles WHERE provider=? AND member_id=?').bind(u.provider,u.id).first();return Response.json(r?JSON.parse(r.profile_json):null)}
+
+ if(url.pathname==='/api/admin/stats'){if(!env.ADMIN_TOKEN||req.headers.get('x-admin-token')!==env.ADMIN_TOKEN)return Response.json({ok:false},{status:403});await ensureTables(env);
+  const q=async sql=>(await env.DB.prepare(sql).all()).results;
+  return Response.json({members:await q('SELECT * FROM members ORDER BY last_login_at DESC LIMIT 200'),
+   profiles:await q('SELECT provider,member_id,profile_json,updated_at FROM profiles LIMIT 200'),
+   classifications:await q('SELECT state,COUNT(*) c FROM classifications GROUP BY state'),
+   participations:await q('SELECT event_id,title,COUNT(*) c FROM participations GROUP BY event_id,title ORDER BY c DESC LIMIT 50')})}
  return env.ASSETS.fetch(req);
 }}
 
