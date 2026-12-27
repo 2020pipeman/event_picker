@@ -103,10 +103,15 @@ export default{scheduled:async(e,env)=>scheduled(env),async fetch(req,env){
 
  if(url.pathname==='/api/admin/stats'){if(!env.ADMIN_TOKEN||req.headers.get('x-admin-token')!==env.ADMIN_TOKEN)return Response.json({ok:false},{status:403});await ensureTables(env);
   const q=async sql=>(await env.DB.prepare(sql).all()).results;
-  return Response.json({members:await q('SELECT * FROM members ORDER BY last_login_at DESC'),
+  return Response.json({members:await q('SELECT m.*,EXISTS(SELECT 1 FROM push_subscriptions s WHERE s.provider=m.provider AND s.member_id=m.id) AS push_enabled FROM members m ORDER BY m.last_login_at DESC'),
    profiles:await q('SELECT provider,member_id,profile_json,updated_at FROM profiles'),
    classifications:await q('SELECT state,COUNT(*) c FROM classifications GROUP BY state'),
    participations:await q('SELECT event_id,title,COUNT(*) c FROM participations GROUP BY event_id,title ORDER BY c DESC LIMIT 50')})}
+
+ if(url.pathname==='/api/push-test'&&req.method==='POST'){const u=await readSession(env,req);if(!u||!env.DB)return Response.json({ok:false},{status:401});await ensureTables(env);
+  const subs=(await env.DB.prepare('SELECT * FROM push_subscriptions WHERE provider=? AND member_id=?').bind(u.provider,u.id).all()).results;
+  let sent=0;for(const sub of subs){const r=await sendPush(env,sub,{title:'루돌뿌 테스트 알림',body:'푸시 알림이 정상 동작합니다.',url:'/'});if(r.ok||r.status===201)sent++}
+  return Response.json({ok:true,subscriptions:subs.length,sent})}
  return env.ASSETS.fetch(req);
 }}
 
