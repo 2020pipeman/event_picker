@@ -14,7 +14,7 @@
    
    // sync participated events to server
    (async()=>{try{const prof=JSON.parse(localStorage.getItem('event-service-v1')||'{}');const states=prof.states||{};
-    const ids=Object.keys(states).filter(id=>states[id]==='participated'||states[id]==='done'||states[id]==='completed');
+    const ids=Object.keys(states).filter(id=>states[id]==='joined');
     if(!ids.length)return;const data=await (await fetch('./data/events.json')).json();const evs=data.events||data;
     const items=evs.filter(ev=>ids.includes(String(ev.id))).map(ev=>({id:ev.id,title:ev.title,announcement_date:ev.announcement_at||null,winner_url:ev.winner_url||null}));
     if(items.length)await fetch('/api/participations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(items)});}catch(e){}})();
