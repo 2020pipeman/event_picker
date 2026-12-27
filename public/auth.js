@@ -22,7 +22,7 @@
    (async()=>{try{const prof=JSON.parse(localStorage.getItem('event-service-v1')||'{}');const states=prof.states||{};
     const ids=Object.keys(states).filter(id=>states[id]==='joined');
     const data=await (await fetch('./data/events.json')).json();const evs=data.events||data;
-    const items=evs.filter(ev=>ids.includes(String(ev.dedupe_key||ev.id))).map(ev=>({id:ev.dedupe_key||ev.id,title:ev.title,announcement_date:ev.announcement_at||null,winner_url:ev.winner_url||null}));
+    const items=evs.filter(ev=>ids.includes(String(ev.dedupe_key||ev.id))).map(ev=>({id:ev.dedupe_key||ev.id,title:ev.title,organizer:ev.organizer||null,announcement_date:ev.announcement_at||null,winner_url:ev.winner_url||null}));
     await fetch('/api/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(prof)});if(items.length)await fetch('/api/participations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(items)});}catch(e){}})();
 
    

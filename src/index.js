@@ -7,11 +7,11 @@ async function readSession(env,req){const c=(req.headers.get('cookie')||'').matc
 
 async function ensureTables(env){if(!env.DB)return;await env.DB.batch([
  env.DB.prepare(`CREATE TABLE IF NOT EXISTS members(provider TEXT,id TEXT,nickname TEXT,created_at TEXT,last_login_at TEXT,login_count INTEGER DEFAULT 0,PRIMARY KEY(provider,id))`),
- env.DB.prepare(`CREATE TABLE IF NOT EXISTS participations(provider TEXT,member_id TEXT,event_id TEXT,title TEXT,announcement_date TEXT,winner_url TEXT,notified_at TEXT,PRIMARY KEY(provider,member_id,event_id))`),
+ env.DB.prepare(`CREATE TABLE IF NOT EXISTS participations(provider TEXT,member_id TEXT,event_id TEXT,title TEXT,organizer TEXT,announcement_date TEXT,winner_url TEXT,notified_at TEXT,PRIMARY KEY(provider,member_id,event_id))`),
  env.DB.prepare(`CREATE TABLE IF NOT EXISTS profiles(provider TEXT,member_id TEXT,profile_json TEXT,updated_at TEXT,PRIMARY KEY(provider,member_id))`),
  env.DB.prepare(`CREATE TABLE IF NOT EXISTS classifications(provider TEXT,member_id TEXT,event_id TEXT,state TEXT,updated_at TEXT,PRIMARY KEY(provider,member_id,event_id))`),
  env.DB.prepare(`CREATE TABLE IF NOT EXISTS push_subscriptions(provider TEXT,member_id TEXT,endpoint TEXT PRIMARY KEY,p256dh TEXT,auth TEXT,created_at TEXT)`)
-])}
+] );try{await env.DB.prepare(`ALTER TABLE participations ADD COLUMN organizer TEXT`).run()}catch(e){}}
 async function recordMember(env,u){if(!env.DB)return;await ensureTables(env);const now=new Date().toISOString();
  await env.DB.prepare(`INSERT INTO members VALUES(?,?,?,?,?,1) ON CONFLICT(provider,id) DO UPDATE SET nickname=excluded.nickname,last_login_at=excluded.last_login_at,login_count=login_count+1`).bind(u.provider,u.id,u.nickname,now,now).run()}
 const b64ub=b=>{let s='';new Uint8Array(b).forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'')};
@@ -50,7 +50,7 @@ async function scheduled(env){
  const today=new Date(Date.now()+9*3600*1000).toISOString().slice(0,10);
  const rows=(await env.DB.prepare(`SELECT p.*,s.endpoint,s.p256dh,s.auth FROM participations p JOIN push_subscriptions s ON s.provider=p.provider AND s.member_id=p.member_id WHERE p.announcement_date=? AND p.notified_at IS NULL`).bind(today).all()).results;
  console.log('push scheduled rows',today,rows.length,rows.map(r=>({event_id:r.event_id,title:r.title,announcement_date:r.announcement_date})));
- for(const r of rows){try{const res=await sendPush(env,r,{title:'오늘 당첨자 발표일이에요',body:r.title,url:r.winner_url||'/'});
+ for(const r of rows){try{const res=await sendPush(env,r,{title:'오늘 당첨자 발표일이에요',body:(r.organizer?r.organizer+' ':'')+r.title,url:r.winner_url||'/'});
   const responseBody=await res.text().catch(()=> '');console.log('push send result',r.event_id,res.status,new URL(r.endpoint).origin,responseBody.slice(0,1000));if(res.ok||res.status===201)await env.DB.prepare(`UPDATE participations SET notified_at=? WHERE provider=? AND member_id=? AND event_id=?`).bind(new Date().toISOString(),r.provider,r.member_id,r.event_id).run();}catch(e){console.error('push send failed',r.event_id,e&&e.stack||e)}}
  console.log('push scheduled done');
 }
@@ -92,7 +92,7 @@ export default{scheduled:async(e,env)=>scheduled(env),async fetch(req,env){
  if(url.pathname==='/api/me'){const u=await readSession(env,req);return Response.json(u?{loggedIn:true,nickname:u.nickname,provider:u.provider}:{loggedIn:false})}
 
  if(url.pathname==='/api/participations'&&req.method==='POST'){const u=await readSession(env,req);if(!u||!env.DB)return Response.json({ok:false},{status:401});await ensureTables(env);const items=await req.json();
-  for(const it of items){await env.DB.prepare(`INSERT INTO participations(provider,member_id,event_id,title,announcement_date,winner_url) VALUES(?,?,?,?,?,?) ON CONFLICT(provider,member_id,event_id) DO UPDATE SET title=excluded.title,announcement_date=excluded.announcement_date,winner_url=excluded.winner_url`).bind(u.provider,u.id,String(it.id),it.title||'',it.announcement_date||null,it.winner_url||null).run()}
+  for(const it of items){await env.DB.prepare(`INSERT INTO participations(provider,member_id,event_id,title,organizer,announcement_date,winner_url) VALUES(?,?,?,?,?,?,?) ON CONFLICT(provider,member_id,event_id) DO UPDATE SET title=excluded.title,organizer=excluded.organizer,announcement_date=excluded.announcement_date,winner_url=excluded.winner_url`).bind(u.provider,u.id,String(it.id),it.title||'',it.organizer||null,it.announcement_date||null,it.winner_url||null).run()}
   return Response.json({ok:true,count:items.length})}
  if(url.pathname==='/api/push-subscribe'&&req.method==='POST'){const u=await readSession(env,req);if(!u||!env.DB)return Response.json({ok:false},{status:401});await ensureTables(env);const sub=await req.json();
   await env.DB.prepare(`INSERT INTO push_subscriptions VALUES(?,?,?,?,?,?) ON CONFLICT(endpoint) DO UPDATE SET provider=excluded.provider,member_id=excluded.member_id`).bind(u.provider,u.id,sub.endpoint,sub.keys?.p256dh||'',sub.keys?.auth||'',new Date().toISOString()).run();
