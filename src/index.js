@@ -44,13 +44,13 @@ async function sendPush(env,sub,payload){
  return fetch(sub.endpoint,{method:'POST',headers:{Authorization:'vapid t='+jwt+', k='+env.VAPID_PUBLIC_KEY,'Content-Encoding':'aes128gcm','Content-Type':'application/octet-stream',TTL:'86400'},body});
 }
 async function scheduled(env){
- console.log('push scheduled start',new Date().toISOString(),{db:!!env.DB,vapid:!!env.VAPID_PUBLIC_KEY});
+ console.log('push scheduled start',new Date().toISOString(),{db:!!env.DB,vapid:!!env.VAPID_PUBLIC_KEY,vapidPublicKeyLength:(env.VAPID_PUBLIC_KEY||'').length,vapidPublicKeyMatchesClient:env.VAPID_PUBLIC_KEY==='BHJdWiRHuB_KxDis-6QhUheZxNKOEnzNS5SGt8XTnZqmYECfLsLP30kucrQqBAGPMnBj-w65k7lcxbA9q23pUhU',vapidPrivateKeyLength:(env.VAPID_PRIVATE_KEY||'').length});
  if(!env.DB||!env.VAPID_PUBLIC_KEY){console.error('push scheduled missing binding');return}await ensureTables(env);
  const today=new Date(Date.now()+9*3600*1000).toISOString().slice(0,10);
  const rows=(await env.DB.prepare(`SELECT p.*,s.endpoint,s.p256dh,s.auth FROM participations p JOIN push_subscriptions s ON s.provider=p.provider AND s.member_id=p.member_id WHERE p.announcement_date=? AND p.notified_at IS NULL`).bind(today).all()).results;
  console.log('push scheduled rows',today,rows.length,rows.map(r=>({event_id:r.event_id,title:r.title,announcement_date:r.announcement_date})));
  for(const r of rows){try{const res=await sendPush(env,r,{title:'오늘 당첨자 발표일이에요',body:r.title,url:r.winner_url||'/'});
-  console.log('push send result',r.event_id,res.status);if(res.ok||res.status===201)await env.DB.prepare(`UPDATE participations SET notified_at=? WHERE provider=? AND member_id=? AND event_id=?`).bind(new Date().toISOString(),r.provider,r.member_id,r.event_id).run();}catch(e){console.error('push send failed',r.event_id,e&&e.stack||e)}}
+  const responseBody=await res.text().catch(()=> '');console.log('push send result',r.event_id,res.status,new URL(r.endpoint).origin,responseBody.slice(0,1000));if(res.ok||res.status===201)await env.DB.prepare(`UPDATE participations SET notified_at=? WHERE provider=? AND member_id=? AND event_id=?`).bind(new Date().toISOString(),r.provider,r.member_id,r.event_id).run();}catch(e){console.error('push send failed',r.event_id,e&&e.stack||e)}}
  console.log('push scheduled done');
 }
 export default{scheduled:async(e,env)=>scheduled(env),async fetch(req,env){
