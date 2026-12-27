@@ -25,15 +25,30 @@
     const items=evs.filter(ev=>ids.includes(String(ev.dedupe_key||ev.id))).map(ev=>({id:ev.dedupe_key||ev.id,title:ev.title,announcement_date:ev.announcement_at||null,winner_url:ev.winner_url||null}));
     await fetch('/api/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(prof)});if(items.length)await fetch('/api/participations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(items)});}catch(e){}})();
 
-   const pushBtn=document.createElement('button');pushBtn.textContent='발표일 알림 받기';pushBtn.style.cssText='margin-left:8px;background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;font-size:13px';
-   pushBtn.onclick=async()=>{try{const perm=await Notification.requestPermission();if(perm!=='granted'){alert('알림 권한이 필요해요');return}
-    await navigator.serviceWorker.register('/sw.js');const reg=await navigator.serviceWorker.ready;
-    const key='BHJdWiRHuB_KxDis-6QhUheZxNKOEnzNS5SGt8XTnZqmYECfLsLP30kucrQqBAGPMnBj-w65k7lcxbA9q23pUhU';
-    const raw=atob(key.replace(/-/g,'+').replace(/_/g,'/'));const arr=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)arr[i]=raw.charCodeAt(i);
-    const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:arr});
-    await fetch('/api/push-subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(sub)});
-    pushBtn.textContent='알림 켜짐';}catch(e){alert('알림 설정 실패: '+e.message)}};
-   b.after(pushBtn);
+   
+   const notifBtn=document.getElementById('openNotificationSettings');
+   if(notifBtn)notifBtn.onclick=async()=>{
+    document.getElementById('settingsMenu').hidden=true;
+    const m=document.createElement('div');m.className='login-modal';
+    let on=false;try{const reg=await navigator.serviceWorker.getRegistration();on=!!(reg&&await reg.pushManager.getSubscription())}catch(e){}
+    m.innerHTML='<div class="login-box"><h2>알림 설정</h2><label style="display:flex;justify-content:space-between;align-items:center">발표일에 알림 받기 <input type="checkbox" id="notifToggle" '+(on?'checked':'')+' style="width:22px;height:22px"></label><button class="login-close">닫기</button></div>';
+    document.body.appendChild(m);
+    m.querySelector('.login-close').onclick=()=>m.remove();
+    m.querySelector('#notifToggle').onchange=async e=>{
+     try{
+      if(e.target.checked){
+       const perm=await Notification.requestPermission();if(perm!=='granted')throw new Error('알림 권한이 필요해요');
+       await navigator.serviceWorker.register('/sw.js');const reg=await navigator.serviceWorker.ready;
+       const key='BHJdWiRHuB_KxDis-6QhUheZxNKOEnzNS5SGt8XTnZqmYECfLsLP30kucrQqBAGPMnBj-w65k7lcxbA9q23pUhU';
+       const raw=atob(key.replace(/-/g,'+').replace(/_/g,'/'));const arr=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)arr[i]=raw.charCodeAt(i);
+       const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:arr});
+       await fetch('/api/push-subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(sub)});
+      }else{
+       const reg=await navigator.serviceWorker.getRegistration();const sub=reg&&await reg.pushManager.getSubscription();if(sub)await sub.unsubscribe();
+      }
+     }catch(err){e.target.checked=!e.target.checked;alert('알림 설정 실패: '+err.message)}
+    };
+   };
    setInterval(()=>{const prof=localStorage.getItem('event-service-v1');if(prof)fetch('/api/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:prof}).catch(()=>{})},15000); // periodic sync
    b.onclick=()=>{const m=document.createElement('div');m.className='login-modal';m.innerHTML='<div class="login-box"><button class="login-btn menu-btn" id="nickEdit">별명 수정</button><button class="login-btn menu-btn" id="logoutBtn">로그아웃</button><button class="login-close">닫기</button></div>';document.body.appendChild(m);
    m.querySelector('#logoutBtn').onclick=()=>location.href='/auth/logout';
