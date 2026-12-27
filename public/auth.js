@@ -1,0 +1,1 @@
+fetch('/api/me').then(r=>r.json()).then(me=>{const b=document.getElementById('userName');if(!b)return;if(me.loggedIn){b.textContent=me.nickname;b.onclick=()=>{if(confirm('로그아웃할까요?'))location.href='/auth/logout'}}else{b.onclick=()=>location.href='/auth/kakao'}}).catch(()=>{const b=document.getElementById('userName');if(b)b.onclick=()=>location.href='/auth/kakao'});
