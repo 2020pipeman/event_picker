@@ -14,7 +14,43 @@ async function ensureTables(env){if(!env.DB)return;await env.DB.batch([
 ])}
 async function recordMember(env,u){if(!env.DB)return;await ensureTables(env);const now=new Date().toISOString();
  await env.DB.prepare(`INSERT INTO members VALUES(?,?,?,?,?,1) ON CONFLICT(provider,id) DO UPDATE SET nickname=excluded.nickname,last_login_at=excluded.last_login_at,login_count=login_count+1`).bind(u.provider,u.id,u.nickname,now,now).run()}
-export default{async fetch(req,env){
+const b64ub=b=>{let s='';new Uint8Array(b).forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'')};
+const ub64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'=')),c=>c.charCodeAt(0));
+const concat=(...a)=>{let n=a.reduce((x,y)=>x+y.length,0),o=new Uint8Array(n),i=0;for(const x of a){o.set(x,i);i+=x.length}return o};
+async function hkdf(salt,ikm,info,len){const k=await crypto.subtle.importKey('raw',ikm,'HKDF',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'HKDF',hash:'SHA-256',salt,info},k,len*8))}
+async function sendPush(env,sub,payload){
+ const aud=new URL(sub.endpoint).origin;
+ const h=b64ub(new TextEncoder().encode(JSON.stringify({typ:'JWT',alg:'ES256'})));
+ const c=b64ub(new TextEncoder().encode(JSON.stringify({aud,exp:Math.floor(Date.now()/1000)+3600,sub:'mailto:admin@rudolppu.example'})));
+ const pub=ub64(env.VAPID_PUBLIC_KEY);
+ const key=await crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',x:b64ub(pub.slice(1,33)),y:b64ub(pub.slice(33,65)),d:env.VAPID_PRIVATE_KEY},{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+ const sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,new TextEncoder().encode(h+'.'+c));
+ const jwt=h+'.'+c+'.'+b64ub(sig);
+ const salt=crypto.getRandomValues(new Uint8Array(16));
+ const server=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveBits']);
+ const serverPub=new Uint8Array(await crypto.subtle.exportKey('raw',server.publicKey));
+ const clientPub=ub64(sub.p256dh);
+ const clientKey=await crypto.subtle.importKey('raw',clientPub,{name:'ECDH',namedCurve:'P-256'},false,[]);
+ const secret=new Uint8Array(await crypto.subtle.deriveBits({name:'ECDH',public:clientKey},server.privateKey,256));
+ const info=concat(new TextEncoder().encode('WebPush: info\0'),clientPub,serverPub);
+ const ikm=await hkdf(ub64(sub.auth),secret,info,32);
+ const cek=await hkdf(salt,ikm,new TextEncoder().encode('Content-Encoding: aes128gcm\0'),16);
+ const nonce=await hkdf(salt,ikm,new TextEncoder().encode('Content-Encoding: nonce\0'),12);
+ const aes=await crypto.subtle.importKey('raw',cek,'AES-GCM',false,['encrypt']);
+ const plain=concat(new TextEncoder().encode(JSON.stringify(payload)),new Uint8Array([2]));
+ const cipher=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:nonce},aes,plain));
+ const header=concat(salt,new Uint8Array([0,0,16,0,65]),serverPub);
+ const body=concat(header,cipher);
+ return fetch(sub.endpoint,{method:'POST',headers:{Authorization:'vapid t='+jwt+', k='+env.VAPID_PUBLIC_KEY,'Content-Encoding':'aes128gcm','Content-Type':'application/octet-stream',TTL:'86400'},body});
+}
+async function scheduled(env){
+ if(!env.DB||!env.VAPID_PUBLIC_KEY)return;await ensureTables(env);
+ const today=new Date(Date.now()+9*3600*1000).toISOString().slice(0,10);
+ const rows=(await env.DB.prepare(`SELECT p.*,s.endpoint,s.p256dh,s.auth FROM participations p JOIN push_subscriptions s ON s.provider=p.provider AND s.member_id=p.member_id WHERE p.announcement_date=? AND p.notified_at IS NULL`).bind(today).all()).results;
+ for(const r of rows){const res=await sendPush(env,r,{title:'오늘 당첨자 발표일이에요',body:r.title,url:r.winner_url||'/'});
+  if(res.ok||res.status===201)await env.DB.prepare(`UPDATE participations SET notified_at=? WHERE provider=? AND member_id=? AND event_id=?`).bind(new Date().toISOString(),r.provider,r.member_id,r.event_id).run();}
+}
+export default{scheduled:async(e,env)=>scheduled(env),async fetch(req,env){
  const url=new URL(req.url);
  if(url.pathname==='/auth/kakao'){
    if(!env.KAKAO_REST_API_KEY)return new Response('Kakao login not configured',{status:503});
