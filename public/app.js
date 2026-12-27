@@ -58,6 +58,8 @@ function save() {
   const raw = JSON.stringify(me);
   try { localStorage.setItem(LS_KEY, raw); } catch { /* 백업만이라도 시도 */ }
   try { localStorage.setItem(LS_BACKUP_KEY, raw); } catch { /* 저장 공간 부족 등 */ }
+  // 분류·설정 변경 즉시 서버 동기화를 트리거한다(auth.js가 로그인 상태에서 전송).
+  try { window.dispatchEvent(new CustomEvent("rudolppu-profile-saved")); } catch { /* 무시 */ }
 }
 // 다른 탭(배포 전후로 열린 탭 포함)에서 저장하면 이 탭의 낡은 프로필이
 // 다음 분류 저장 때 취향 문장을 덮어쓰지 않도록 최신 값을 받아온다.
