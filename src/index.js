@@ -21,7 +21,22 @@ export default{async fetch(req,env){
    const u=await ur.json();
    const nickname=u.kakao_account?.profile?.nickname||u.properties?.nickname||'카카오 사용자';
    const session=await makeSession(env,{provider:'kakao',id:String(u.id),nickname});
-   return new Response(null,{status:302,headers:{Location:url.origin+'/', 'Set-Cookie':`session=${session}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${60*60*24*30}`}});
+   return new Response(null,{status:302,headers:{Location:url.origin+'/?migrate=1', 'Set-Cookie':`session=${session}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${60*60*24*30}`}});
+ }
+
+ if(url.pathname==='/auth/google'){
+   if(!env.GOOGLE_CLIENT_ID)return new Response('Google login not configured',{status:503});
+   const q=new URLSearchParams({client_id:env.GOOGLE_CLIENT_ID,redirect_uri:`${url.origin}/auth/google/callback`,response_type:'code',scope:'openid profile',access_type:'online',prompt:'select_account'});
+   return Response.redirect('https://accounts.google.com/o/oauth2/v2/auth?'+q,302);
+ }
+ if(url.pathname==='/auth/google/callback'){
+   const code=url.searchParams.get('code');if(!code)return Response.redirect(url.origin+'/?login=failed',302);
+   const tr=await fetch('https://oauth2.googleapis.com/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({code,client_id:env.GOOGLE_CLIENT_ID,client_secret:env.GOOGLE_CLIENT_SECRET,redirect_uri:`${url.origin}/auth/google/callback`,grant_type:'authorization_code'})});
+   const tok=await tr.json();if(!tok.access_token)return Response.redirect(url.origin+'/?login=failed',302);
+   const ur=await fetch('https://openidconnect.googleapis.com/v1/userinfo',{headers:{Authorization:`Bearer ${tok.access_token}`}});
+   const u=await ur.json();
+   const session=await makeSession(env,{provider:'google',id:String(u.sub),nickname:u.name||'구글 사용자'});
+   return new Response(null,{status:302,headers:{Location:url.origin+'/?migrate=1','Set-Cookie':`session=${session}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${60*60*24*30}`}});
  }
  if(url.pathname==='/auth/logout'){return new Response(null,{status:302,headers:{Location:url.origin+'/', 'Set-Cookie':'session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0'}})}
  if(url.pathname==='/api/me'){const u=await readSession(env,req);return Response.json(u?{loggedIn:true,nickname:u.nickname,provider:u.provider}:{loggedIn:false})}
