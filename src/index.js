@@ -67,8 +67,8 @@ export default{async fetch(req,env){
 
  if(url.pathname==='/api/admin/stats'){if(!env.ADMIN_TOKEN||req.headers.get('x-admin-token')!==env.ADMIN_TOKEN)return Response.json({ok:false},{status:403});await ensureTables(env);
   const q=async sql=>(await env.DB.prepare(sql).all()).results;
-  return Response.json({members:await q('SELECT * FROM members ORDER BY last_login_at DESC LIMIT 200'),
-   profiles:await q('SELECT provider,member_id,profile_json,updated_at FROM profiles LIMIT 200'),
+  return Response.json({members:await q('SELECT * FROM members ORDER BY last_login_at DESC'),
+   profiles:await q('SELECT provider,member_id,profile_json,updated_at FROM profiles'),
    classifications:await q('SELECT state,COUNT(*) c FROM classifications GROUP BY state'),
    participations:await q('SELECT event_id,title,COUNT(*) c FROM participations GROUP BY event_id,title ORDER BY c DESC LIMIT 50')})}
  return env.ASSETS.fetch(req);
