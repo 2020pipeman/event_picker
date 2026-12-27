@@ -27,3 +27,5 @@ export default{async fetch(req,env){
  if(url.pathname==='/api/me'){const u=await readSession(env,req);return Response.json(u?{loggedIn:true,nickname:u.nickname,provider:u.provider}:{loggedIn:false})}
  return env.ASSETS.fetch(req);
 }}
+
+// redeploy
