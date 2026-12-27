@@ -19,7 +19,7 @@ export default{async fetch(req,env){
    const tok=await tr.json();if(!tok.access_token)return Response.redirect(url.origin+'/?login=failed',302);
    const ur=await fetch('https://kapi.kakao.com/v2/user/me',{headers:{Authorization:`Bearer ${tok.access_token}`}});
    const u=await ur.json();
-   const nickname=u.kakao_account?.profile?.nickname||u.properties?.nickname||'카카오 사용자';
+   const animals=['돌고래','고양이','강아지','토끼','여우','곰','판다','펭귄','부엉이','다람쥐','고슴도치','수달','라쿤','알파카','코알라','해바라기','민들레','튤립','장미','벚꽃','소나무','대나무','선인장','라벤더','데이지'];const nickname=u.kakao_account?.profile?.nickname||u.properties?.nickname||('익명의'+animals[Math.floor(Math.random()*animals.length)]+Math.floor(10+Math.random()*90));
    const session=await makeSession(env,{provider:'kakao',id:String(u.id),nickname});
    return new Response(null,{status:302,headers:{Location:url.origin+'/?migrate=1', 'Set-Cookie':`session=${session}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${60*60*24*30}`}});
  }

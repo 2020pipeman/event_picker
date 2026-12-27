@@ -7,11 +7,17 @@
   m.querySelector('.login-google').onclick=()=>location.href='/auth/google';
   m.querySelector('.login-close').onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()};}
  fetch('/api/me').then(r=>r.json()).then(me=>{const b=document.getElementById('userName');if(!b)return;
-  if(me.loggedIn){b.textContent=me.nickname;
+  if(me.loggedIn){b.textContent=localStorage.getItem('rudolppu-nickname')||me.nickname;
    // migrate guest profile: local data is kept as-is and bound to this account on this device
    try{const key='event-service-v1';const raw=localStorage.getItem(key);if(raw){const prof=JSON.parse(raw);prof.account=me.provider+':'+me.nickname;localStorage.setItem(key,JSON.stringify(prof));localStorage.setItem(key+'-backup',JSON.stringify(prof));}}catch(e){}
    if(new URLSearchParams(location.search).get('migrate')){history.replaceState(null,'',location.pathname);}
-   b.onclick=()=>{if(confirm('로그아웃할까요?'))location.href='/auth/logout'};
+   b.onclick=()=>{const m=document.createElement('div');m.className='login-modal';m.innerHTML='<div class="login-box"><button class="login-btn login-google" id="nickEdit">별명 수정</button><button class="login-btn login-google" id="logoutBtn">로그아웃</button><button class="login-close">닫기</button></div>';document.body.appendChild(m);
+   m.querySelector('#logoutBtn').onclick=()=>location.href='/auth/logout';
+   m.querySelector('.login-close').onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()};
+   m.querySelector('#nickEdit').onclick=()=>{m.innerHTML='<div class="login-box"><h2>별명 수정</h2><input id="nickInput" maxlength="20" style="padding:12px;border:1px solid #ddd;border-radius:10px;font-size:16px"><button class="login-btn login-kakao" id="nickSave">저장</button><button class="login-close">닫기</button></div>';
+    const inp=m.querySelector('#nickInput');inp.value=localStorage.getItem('rudolppu-nickname')||me.nickname;inp.focus();
+    m.querySelector('.login-close').onclick=()=>m.remove();
+    m.querySelector('#nickSave').onclick=()=>{const v=inp.value.trim();if(v){localStorage.setItem('rudolppu-nickname',v);b.textContent=v;}m.remove();};};};
   }else{b.onclick=popup;}
  }).catch(()=>{const b=document.getElementById('userName');if(b)b.onclick=popup;});
 })();
