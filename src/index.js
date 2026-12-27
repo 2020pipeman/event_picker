@@ -21,10 +21,11 @@ async function hkdf(salt,ikm,info,len){const k=await crypto.subtle.importKey('ra
 async function sendPush(env,sub,payload){
  const aud=new URL(sub.endpoint).origin;
  const h=b64ub(new TextEncoder().encode(JSON.stringify({typ:'JWT',alg:'ES256'})));
- const c=b64ub(new TextEncoder().encode(JSON.stringify({aud,exp:Math.floor(Date.now()/1000)+3600,sub:'mailto:admin@rudolppu.example'})));
+ const c=b64ub(new TextEncoder().encode(JSON.stringify({aud,exp:Math.floor(Date.now()/1000)+3600,sub:'https://event-picker.2020pipeman.workers.dev/'})));
  const pub=ub64(env.VAPID_PUBLIC_KEY);
  const key=await crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',x:b64ub(pub.slice(1,33)),y:b64ub(pub.slice(33,65)),d:env.VAPID_PRIVATE_KEY},{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
  const sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,new TextEncoder().encode(h+'.'+c));
+ try{const verifyKey=await crypto.subtle.importKey('raw',pub,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);const pairValid=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},verifyKey,sig,new TextEncoder().encode(h+'.'+c));console.log('push vapid jwt check',{aud,sub:'https://event-picker.2020pipeman.workers.dev/',pairValid,publicMatchesClient:env.VAPID_PUBLIC_KEY==='BHJdWiRHuB_KxDis-6QhUheZxNKOEnzNS5SGt8XTnZqmYECfLsLP30kucrQqBAGPMnBj-w65k7lcxbA9q23pUhU',privateKeyLength:(env.VAPID_PRIVATE_KEY||'').length})}catch(e){console.error('push vapid jwt check failed',e&&e.stack||e)}
  const jwt=h+'.'+c+'.'+b64ub(sig);
  const salt=crypto.getRandomValues(new Uint8Array(16));
  const server=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveBits']);
