@@ -1,5 +1,5 @@
 {
- "count": 404,
+ "count": 407,
  "min_event_count": 3,
  "items": [
   {
@@ -8,7 +8,7 @@
    "keywords": [
     "인스타그램"
    ],
-   "event_count": 83,
+   "event_count": 87,
    "source": "auto",
    "examples": [
     {
@@ -71,6 +71,42 @@
      "organizer": "신사약방 선릉본점",
      "title": "신사약방 선릉본점 연말 선물 이벤트",
      "official_url": "https://www.instagram.com/reel/Dg5foEiv0W5/"
+    }
+   ]
+  },
+  {
+   "key": "candidate:링크",
+   "label": "링크",
+   "keywords": [
+    "링크"
+   ],
+   "event_count": 31,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "맘잉(MOM:ENG)",
+     "title": "맘잉 MOM:ENG 롯데호텔월드 숙박권 선물쌓기 이벤트",
+     "official_url": "https://www.instagram.com/p/DhM_L3HH7vl/"
+    },
+    {
+     "organizer": "에르르(errr.)",
+     "title": "에르르 MERRRY PATCHMAS 크리스마스 게임 이벤트",
+     "official_url": "https://www.instagram.com/p/DhE199LGIRk/"
+    },
+    {
+     "organizer": "RSSR",
+     "title": "RSSR 럭키드로우 친구 초대 스페셜",
+     "official_url": "https://www.rssr.co.kr/event/lucky-draw"
+    },
+    {
+     "organizer": "네추럴라이즈",
+     "title": "네추럴라이즈 Goodbye 2026 연말감사제",
+     "official_url": "https://www.instagram.com/p/Dgwrs81n_6g/"
+    },
+    {
+     "organizer": "러븀(LUVUM)",
+     "title": "러븀 2027 뷰티 서베이",
+     "official_url": "https://docs.google.com/forms/d/e/1FAIpQLScdZQzT7mmaKz76dp2LjzsVCF6GnG6R0f1YowzZPhnqVk2VXg/viewform"
     }
    ]
   },
@@ -147,48 +183,12 @@
    ]
   },
   {
-   "key": "candidate:링크",
-   "label": "링크",
-   "keywords": [
-    "링크"
-   ],
-   "event_count": 29,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "맘잉(MOM:ENG)",
-     "title": "맘잉 MOM:ENG 롯데호텔월드 숙박권 선물쌓기 이벤트",
-     "official_url": "https://www.instagram.com/p/DhM_L3HH7vl/"
-    },
-    {
-     "organizer": "에르르(errr.)",
-     "title": "에르르 MERRRY PATCHMAS 크리스마스 게임 이벤트",
-     "official_url": "https://www.instagram.com/p/DhE199LGIRk/"
-    },
-    {
-     "organizer": "RSSR",
-     "title": "RSSR 럭키드로우 친구 초대 스페셜",
-     "official_url": "https://www.rssr.co.kr/event/lucky-draw"
-    },
-    {
-     "organizer": "네추럴라이즈",
-     "title": "네추럴라이즈 Goodbye 2026 연말감사제",
-     "official_url": "https://www.instagram.com/p/Dgwrs81n_6g/"
-    },
-    {
-     "organizer": "러븀(LUVUM)",
-     "title": "러븀 2027 뷰티 서베이",
-     "official_url": "https://docs.google.com/forms/d/e/1FAIpQLScdZQzT7mmaKz76dp2LjzsVCF6GnG6R0f1YowzZPhnqVk2VXg/viewform"
-    }
-   ]
-  },
-  {
    "key": "candidate:영상",
    "label": "영상",
    "keywords": [
     "영상"
    ],
-   "event_count": 25,
+   "event_count": 26,
    "source": "auto",
    "examples": [
     {
@@ -327,6 +327,42 @@
    ]
   },
   {
+   "key": "candidate:확률",
+   "label": "확률",
+   "keywords": [
+    "확률"
+   ],
+   "event_count": 23,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "파세오(PASEO)",
+     "title": "파세오 12월 팔로워 감사 이벤트",
+     "official_url": "https://www.instagram.com/p/Dg9LEscAujs/"
+    },
+    {
+     "organizer": "해태제과식품",
+     "title": "해태제과 윈터 체크인 여행 상품권 댓글 이벤트",
+     "official_url": "https://www.instagram.com/p/DhAGgYmmmpY/"
+    },
+    {
+     "organizer": "진안군",
+     "title": "진안군 고향사랑기부 홍삼빌 호텔 숙박권 추첨 이벤트",
+     "official_url": "https://www.ilovegohyang.go.kr/featured/eventDetail.html?pages=6257"
+    },
+    {
+     "organizer": "소담상회 with LOTTE ON",
+     "title": "화이트 크리스마스 YES/NO 맞히기 댓글 이벤트",
+     "official_url": "https://www.instagram.com/p/DhMe9oaMKmN/"
+    },
+    {
+     "organizer": "엑스지미(XGIMI) 코리아",
+     "title": "엑스지미 크리스마스 리그램 이벤트",
+     "official_url": "https://www.instagram.com/p/DgfCsCwE7Mc/"
+    }
+   ]
+  },
+  {
    "key": "candidate:응모권",
    "label": "응모권",
    "keywords": [
@@ -363,48 +399,12 @@
    ]
   },
   {
-   "key": "candidate:확률",
-   "label": "확률",
-   "keywords": [
-    "확률"
-   ],
-   "event_count": 22,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "파세오(PASEO)",
-     "title": "파세오 12월 팔로워 감사 이벤트",
-     "official_url": "https://www.instagram.com/p/Dg9LEscAujs/"
-    },
-    {
-     "organizer": "해태제과식품",
-     "title": "해태제과 윈터 체크인 여행 상품권 댓글 이벤트",
-     "official_url": "https://www.instagram.com/p/DhAGgYmmmpY/"
-    },
-    {
-     "organizer": "진안군",
-     "title": "진안군 고향사랑기부 홍삼빌 호텔 숙박권 추첨 이벤트",
-     "official_url": "https://www.ilovegohyang.go.kr/featured/eventDetail.html?pages=6257"
-    },
-    {
-     "organizer": "소담상회 with LOTTE ON",
-     "title": "화이트 크리스마스 YES/NO 맞히기 댓글 이벤트",
-     "official_url": "https://www.instagram.com/p/DhMe9oaMKmN/"
-    },
-    {
-     "organizer": "엑스지미(XGIMI) 코리아",
-     "title": "엑스지미 크리스마스 리그램 이벤트",
-     "official_url": "https://www.instagram.com/p/DgfCsCwE7Mc/"
-    }
-   ]
-  },
-  {
    "key": "candidate:상승",
    "label": "상승",
    "keywords": [
     "상승"
    ],
-   "event_count": 20,
+   "event_count": 21,
    "source": "auto",
    "examples": [
     {
@@ -440,7 +440,7 @@
    "keywords": [
     "팔로워"
    ],
-   "event_count": 20,
+   "event_count": 21,
    "source": "auto",
    "examples": [
     {
@@ -467,6 +467,42 @@
      "organizer": "한국지역난방공사",
      "title": "따소미 2026 결산 퀴즈 이벤트",
      "official_url": "https://www.instagram.com/p/Dg850LEj1e9/"
+    }
+   ]
+  },
+  {
+   "key": "candidate:없음",
+   "label": "없음",
+   "keywords": [
+    "없음"
+   ],
+   "event_count": 20,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "소담상회 with LOTTE ON",
+     "title": "화이트 크리스마스 YES/NO 맞히기 댓글 이벤트",
+     "official_url": "https://www.instagram.com/p/DhMe9oaMKmN/"
+    },
+    {
+     "organizer": "은평구청",
+     "title": "은평구 인스타그램 감사 이벤트",
+     "official_url": "https://www.instagram.com/p/DhAIPLWkzs9/"
+    },
+    {
+     "organizer": "이마트",
+     "title": "이마트 인스타그램 100만 팔로워 기념 100만 이마트 카트 이벤트",
+     "official_url": "https://www.instagram.com/p/DhHGVKLGLL_/"
+    },
+    {
+     "organizer": "킨도",
+     "title": "킨도의 꿈꾸는 소원트리 OPEN!",
+     "official_url": "https://www.instagram.com/p/DgeAaodnAka/"
+    },
+    {
+     "organizer": "LG유플러스",
+     "title": "[Simple. Lab Interview] EP. 07 스마트폰 AI부터 보이스피싱 예방까지, 어르신과 함께한 U+ 스마트폰 AI 교실 댓글 이벤트",
+     "official_url": "https://www.youtube.com/watch?v=0gV6LgqUE38"
     }
    ]
   },
@@ -579,6 +615,78 @@
    ]
   },
   {
+   "key": "candidate:프로필",
+   "label": "프로필",
+   "keywords": [
+    "프로필"
+   ],
+   "event_count": 18,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "맘잉(MOM:ENG)",
+     "title": "맘잉 MOM:ENG 롯데호텔월드 숙박권 선물쌓기 이벤트",
+     "official_url": "https://www.instagram.com/p/DhM_L3HH7vl/"
+    },
+    {
+     "organizer": "에르르(errr.)",
+     "title": "에르르 MERRRY PATCHMAS 크리스마스 게임 이벤트",
+     "official_url": "https://www.instagram.com/p/DhE199LGIRk/"
+    },
+    {
+     "organizer": "네추럴라이즈",
+     "title": "네추럴라이즈 Goodbye 2026 연말감사제",
+     "official_url": "https://www.instagram.com/p/Dgwrs81n_6g/"
+    },
+    {
+     "organizer": "러븀(LUVUM)",
+     "title": "러븀 2027 뷰티 서베이",
+     "official_url": "https://docs.google.com/forms/d/e/1FAIpQLScdZQzT7mmaKz76dp2LjzsVCF6GnG6R0f1YowzZPhnqVk2VXg/viewform"
+    },
+    {
+     "organizer": "신사약방 선릉본점",
+     "title": "신사약방 선릉본점 연말 선물 이벤트",
+     "official_url": "https://www.instagram.com/reel/Dg5foEiv0W5/"
+    }
+   ]
+  },
+  {
+   "key": "candidate:홈페이지",
+   "label": "홈페이지",
+   "keywords": [
+    "홈페이지"
+   ],
+   "event_count": 18,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "구몬학습",
+     "title": "구몬학습×워크맨 무료체험 아이패드 이벤트",
+     "official_url": "https://www.kumon.co.kr/event/kumonpackage"
+    },
+    {
+     "organizer": "KCC창호",
+     "title": "KCC 이맥스클럽 스마트견적 럭키티켓 PICK!",
+     "official_url": "https://www.instagram.com/p/DgGsqOcCjF9/"
+    },
+    {
+     "organizer": "샤오미코리아",
+     "title": "샤오미코리아 사진 공모전 투표 이벤트",
+     "official_url": "https://www.instagram.com/p/DhMdqrygf0U/"
+    },
+    {
+     "organizer": "킨도",
+     "title": "킨도의 꿈꾸는 소원트리 OPEN!",
+     "official_url": "https://www.instagram.com/p/DgeAaodnAka/"
+    },
+    {
+     "organizer": "에어부산",
+     "title": "에어부산 2026 FINAL CALL 호텔 숙박권 경품",
+     "official_url": "https://www.instagram.com/p/DhPrpwunyz7/"
+    }
+   ]
+  },
+  {
    "key": "candidate:모두",
    "label": "모두",
    "keywords": [
@@ -687,78 +795,6 @@
    ]
   },
   {
-   "key": "candidate:홈페이지",
-   "label": "홈페이지",
-   "keywords": [
-    "홈페이지"
-   ],
-   "event_count": 17,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "구몬학습",
-     "title": "구몬학습×워크맨 무료체험 아이패드 이벤트",
-     "official_url": "https://www.kumon.co.kr/event/kumonpackage"
-    },
-    {
-     "organizer": "KCC창호",
-     "title": "KCC 이맥스클럽 스마트견적 럭키티켓 PICK!",
-     "official_url": "https://www.instagram.com/p/DgGsqOcCjF9/"
-    },
-    {
-     "organizer": "샤오미코리아",
-     "title": "샤오미코리아 사진 공모전 투표 이벤트",
-     "official_url": "https://www.instagram.com/p/DhMdqrygf0U/"
-    },
-    {
-     "organizer": "에어부산",
-     "title": "에어부산 2026 FINAL CALL 호텔 숙박권 경품",
-     "official_url": "https://www.instagram.com/p/DhPrpwunyz7/"
-    },
-    {
-     "organizer": "한국수산자원공단",
-     "title": "「어구는 돌아오는거야!」 영상·사진 공모전 영상 부문",
-     "official_url": "https://www.renet-contest.com/summary"
-    }
-   ]
-  },
-  {
-   "key": "candidate:없음",
-   "label": "없음",
-   "keywords": [
-    "없음"
-   ],
-   "event_count": 16,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "소담상회 with LOTTE ON",
-     "title": "화이트 크리스마스 YES/NO 맞히기 댓글 이벤트",
-     "official_url": "https://www.instagram.com/p/DhMe9oaMKmN/"
-    },
-    {
-     "organizer": "이마트",
-     "title": "이마트 인스타그램 100만 팔로워 기념 100만 이마트 카트 이벤트",
-     "official_url": "https://www.instagram.com/p/DhHGVKLGLL_/"
-    },
-    {
-     "organizer": "종로구의회",
-     "title": "종로구의회 홍보 캐릭터 공모전",
-     "official_url": "https://council.jongno.go.kr/council/bbs/BBSMSTR_000000000524/view.do?menuNo=400039&nttId=244196"
-    },
-    {
-     "organizer": "대한씨름협회",
-     "title": "[구독&댓글 이벤트🎉] 내가 생각하는 씨름의 매력은🥹?",
-     "official_url": "https://www.youtube.com/watch?v=XeODkDEjG8k"
-    },
-    {
-     "organizer": "진천군",
-     "title": "12월 진천군 SNS 친구맺는 날 EVENT",
-     "official_url": "https://www.instagram.com/p/DgtafvLySZm/"
-    }
-   ]
-  },
-  {
    "key": "candidate:이전",
    "label": "이전",
    "keywords": [
@@ -795,38 +831,110 @@
    ]
   },
   {
-   "key": "candidate:프로필",
-   "label": "프로필",
+   "key": "candidate:거주",
+   "label": "거주",
    "keywords": [
-    "프로필"
+    "거주"
    ],
-   "event_count": 16,
+   "event_count": 15,
    "source": "auto",
    "examples": [
     {
-     "organizer": "맘잉(MOM:ENG)",
-     "title": "맘잉 MOM:ENG 롯데호텔월드 숙박권 선물쌓기 이벤트",
-     "official_url": "https://www.instagram.com/p/DhM_L3HH7vl/"
+     "organizer": "오늘의천안",
+     "title": "오늘의천안 첫 번째 크리스마스 이벤트",
+     "official_url": "https://www.instagram.com/p/DgxqXQczt0Q/"
     },
     {
-     "organizer": "에르르(errr.)",
-     "title": "에르르 MERRRY PATCHMAS 크리스마스 게임 이벤트",
-     "official_url": "https://www.instagram.com/p/DhE199LGIRk/"
+     "organizer": "진안군",
+     "title": "진안군 고향사랑기부 홍삼빌 호텔 숙박권 추첨 이벤트",
+     "official_url": "https://www.ilovegohyang.go.kr/featured/eventDetail.html?pages=6257"
     },
     {
-     "organizer": "네추럴라이즈",
-     "title": "네추럴라이즈 Goodbye 2026 연말감사제",
-     "official_url": "https://www.instagram.com/p/Dgwrs81n_6g/"
+     "organizer": "사천시",
+     "title": "연말 걱정 Bye, 행운 On! 사천시 고향사랑기부제 이벤트",
+     "official_url": "https://www.ilovegohyang.go.kr/featured/eventDetail.html?pages=5053"
     },
     {
-     "organizer": "러븀(LUVUM)",
-     "title": "러븀 2027 뷰티 서베이",
-     "official_url": "https://docs.google.com/forms/d/e/1FAIpQLScdZQzT7mmaKz76dp2LjzsVCF6GnG6R0f1YowzZPhnqVk2VXg/viewform"
+     "organizer": "은평구청",
+     "title": "은평구 인스타그램 감사 이벤트",
+     "official_url": "https://www.instagram.com/p/DhAIPLWkzs9/"
     },
     {
-     "organizer": "신사약방 선릉본점",
-     "title": "신사약방 선릉본점 연말 선물 이벤트",
-     "official_url": "https://www.instagram.com/reel/Dg5foEiv0W5/"
+     "organizer": "킨도",
+     "title": "킨도의 꿈꾸는 소원트리 OPEN!",
+     "official_url": "https://www.instagram.com/p/DgeAaodnAka/"
+    }
+   ]
+  },
+  {
+   "key": "candidate:부담",
+   "label": "부담",
+   "keywords": [
+    "부담"
+   ],
+   "event_count": 15,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "트리니티항공",
+     "title": "트리니티항공 자카르타 왕복 항공권 이벤트",
+     "official_url": "https://www.instagram.com/p/DgwWmIVEqTt/"
+    },
+    {
+     "organizer": "RSSR",
+     "title": "RSSR 럭키드로우 친구 초대 스페셜",
+     "official_url": "https://www.rssr.co.kr/event/lucky-draw"
+    },
+    {
+     "organizer": "프린스 와이키키 한국사무소",
+     "title": "프린스 와이키키 홀리데이 선물 이벤트",
+     "official_url": "https://www.instagram.com/p/DhSJiiSxA0y/"
+    },
+    {
+     "organizer": "하나카드",
+     "title": "하나카드 꽝없는 혜택 매주 2회 100% 당첨 랜덤박스",
+     "official_url": "https://m.hanacard.co.kr/MKEVT1010M.web?EVN_SEQ=7254"
+    },
+    {
+     "organizer": "현대프리미엄아울렛 송도점",
+     "title": "현대프리미엄아울렛 송도점 송현아 크리스마스 인증샷 이벤트",
+     "official_url": "https://www.instagram.com/p/DgPoPP7D_ZZ/"
+    }
+   ]
+  },
+  {
+   "key": "candidate:비공개",
+   "label": "비공개",
+   "keywords": [
+    "비공개"
+   ],
+   "event_count": 15,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "코아스",
+     "title": "코아스 Merry KOAS-MAS 에테르 의자 이벤트",
+     "official_url": "https://www.instagram.com/p/DhCYKgBiN88/"
+    },
+    {
+     "organizer": "트리니티항공",
+     "title": "트리니티항공 자카르타 왕복 항공권 이벤트",
+     "official_url": "https://www.instagram.com/p/DgwWmIVEqTt/"
+    },
+    {
+     "organizer": "파세오(PASEO)",
+     "title": "파세오 12월 팔로워 감사 이벤트",
+     "official_url": "https://www.instagram.com/p/Dg9LEscAujs/"
+    },
+    {
+     "organizer": "아스릭손",
+     "title": "아스릭손 인스타그램 연말 팔로우 이벤트",
+     "official_url": "https://www.instagram.com/p/Dg6OSW_D-t0/"
+    },
+    {
+     "organizer": "엑스지미(XGIMI) 코리아",
+     "title": "엑스지미 크리스마스 리그램 이벤트",
+     "official_url": "https://www.instagram.com/p/DgfCsCwE7Mc/"
     }
    ]
   },
@@ -903,78 +1011,6 @@
    ]
   },
   {
-   "key": "candidate:부담",
-   "label": "부담",
-   "keywords": [
-    "부담"
-   ],
-   "event_count": 14,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "트리니티항공",
-     "title": "트리니티항공 자카르타 왕복 항공권 이벤트",
-     "official_url": "https://www.instagram.com/p/DgwWmIVEqTt/"
-    },
-    {
-     "organizer": "RSSR",
-     "title": "RSSR 럭키드로우 친구 초대 스페셜",
-     "official_url": "https://www.rssr.co.kr/event/lucky-draw"
-    },
-    {
-     "organizer": "하나카드",
-     "title": "하나카드 꽝없는 혜택 매주 2회 100% 당첨 랜덤박스",
-     "official_url": "https://m.hanacard.co.kr/MKEVT1010M.web?EVN_SEQ=7254"
-    },
-    {
-     "organizer": "현대프리미엄아울렛 송도점",
-     "title": "현대프리미엄아울렛 송도점 송현아 크리스마스 인증샷 이벤트",
-     "official_url": "https://www.instagram.com/p/DgPoPP7D_ZZ/"
-    },
-    {
-     "organizer": "케이뱅크",
-     "title": "26년 연말 선물 이벤트 - 산타의 특별 선물",
-     "official_url": "https://m.kbanknow.com/banking/k/jNxz4xQ"
-    }
-   ]
-  },
-  {
-   "key": "candidate:비공개",
-   "label": "비공개",
-   "keywords": [
-    "비공개"
-   ],
-   "event_count": 14,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "코아스",
-     "title": "코아스 Merry KOAS-MAS 에테르 의자 이벤트",
-     "official_url": "https://www.instagram.com/p/DhCYKgBiN88/"
-    },
-    {
-     "organizer": "트리니티항공",
-     "title": "트리니티항공 자카르타 왕복 항공권 이벤트",
-     "official_url": "https://www.instagram.com/p/DgwWmIVEqTt/"
-    },
-    {
-     "organizer": "파세오(PASEO)",
-     "title": "파세오 12월 팔로워 감사 이벤트",
-     "official_url": "https://www.instagram.com/p/Dg9LEscAujs/"
-    },
-    {
-     "organizer": "아스릭손",
-     "title": "아스릭손 인스타그램 연말 팔로우 이벤트",
-     "official_url": "https://www.instagram.com/p/Dg6OSW_D-t0/"
-    },
-    {
-     "organizer": "엑스지미(XGIMI) 코리아",
-     "title": "엑스지미 크리스마스 리그램 이벤트",
-     "official_url": "https://www.instagram.com/p/DgfCsCwE7Mc/"
-    }
-   ]
-  },
-  {
    "key": "candidate:작품",
    "label": "작품",
    "keywords": [
@@ -1047,42 +1083,6 @@
    ]
   },
   {
-   "key": "candidate:거주",
-   "label": "거주",
-   "keywords": [
-    "거주"
-   ],
-   "event_count": 13,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "오늘의천안",
-     "title": "오늘의천안 첫 번째 크리스마스 이벤트",
-     "official_url": "https://www.instagram.com/p/DgxqXQczt0Q/"
-    },
-    {
-     "organizer": "진안군",
-     "title": "진안군 고향사랑기부 홍삼빌 호텔 숙박권 추첨 이벤트",
-     "official_url": "https://www.ilovegohyang.go.kr/featured/eventDetail.html?pages=6257"
-    },
-    {
-     "organizer": "사천시",
-     "title": "연말 걱정 Bye, 행운 On! 사천시 고향사랑기부제 이벤트",
-     "official_url": "https://www.ilovegohyang.go.kr/featured/eventDetail.html?pages=5053"
-    },
-    {
-     "organizer": "KB증권",
-     "title": "KB증권 매일, 대장주 0원에 득템 기회!",
-     "official_url": "https://blog.kbsec.com/about/kb%ec%a6%9d%ea%b6%8c-11%ec%9b%94-%ec%9d%b4%eb%b2%a4%ed%8a%b8-%ed%98%9c%ed%83%9d-%eb%a7%88%ea%b0%90/"
-    },
-    {
-     "organizer": "부산광역시",
-     "title": "[연말정산 막차 찬스] 2026 부산 고향사랑기부 연말 이벤트",
-     "official_url": "https://www.ilovegohyang.go.kr/featured/eventDetail.html?pages=6219"
-    }
-   ]
-  },
-  {
    "key": "candidate:구간",
    "label": "구간",
    "keywords": [
@@ -1115,6 +1115,42 @@
      "organizer": "신한카드/LG전자",
      "title": "LGE.COM 플러스 서비스 캐시백 이벤트",
      "official_url": "https://www.lge.co.kr/benefits/card-discount"
+    }
+   ]
+  },
+  {
+   "key": "candidate:유튜브",
+   "label": "유튜브",
+   "keywords": [
+    "유튜브"
+   ],
+   "event_count": 13,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "주연 ZUYONI",
+     "title": "주연 ZUYONI 연말 구독자 이벤트",
+     "official_url": "https://www.youtube.com/watch?v=rMoh0UF4uf0"
+    },
+    {
+     "organizer": "LG유플러스",
+     "title": "LG유플러스 '모두의 AI' 기대평 유튜브 댓글 이벤트",
+     "official_url": "https://www.youtube.com/watch?v=PkdmrDL31mg"
+    },
+    {
+     "organizer": "충청북도",
+     "title": "충북 유튜브 BEST 콘텐츠 어워드 이벤트",
+     "official_url": "https://www.youtube.com/post/UgkxPy3BnLjHqmYzLJZKJl7LUbFmnZ4D-KIo"
+    },
+    {
+     "organizer": "전북특별자치도의회",
+     "title": "전북특별자치도의회 구독자 이벤트",
+     "official_url": "https://www.youtube.com/watch?v=O47GYu3F_wo"
+    },
+    {
+     "organizer": "남북하나재단",
+     "title": "남북하나재단 친절한 하나씨 유튜브 구독자 만족도 조사 이벤트",
+     "official_url": "https://www.instagram.com/p/DhPQG5dBJrU/"
     }
    ]
   },
@@ -1191,6 +1227,42 @@
    ]
   },
   {
+   "key": "candidate:캡처",
+   "label": "캡처",
+   "keywords": [
+    "캡처"
+   ],
+   "event_count": 13,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "주연 ZUYONI",
+     "title": "주연 ZUYONI 연말 구독자 이벤트",
+     "official_url": "https://www.youtube.com/watch?v=rMoh0UF4uf0"
+    },
+    {
+     "organizer": "은평구청",
+     "title": "은평구 인스타그램 감사 이벤트",
+     "official_url": "https://www.instagram.com/p/DhAIPLWkzs9/"
+    },
+    {
+     "organizer": "KREAM(크림)",
+     "title": "2026 KREAM LOG 스토리 공유 이벤트",
+     "official_url": "https://www.instagram.com/reel/DhNLOdVtyFQ/"
+    },
+    {
+     "organizer": "한화자산운용",
+     "title": "PLUS ETF 월배당 시리즈 보유 인증 이벤트",
+     "official_url": "https://blog.naver.com/hanwhaasset/224506757929"
+    },
+    {
+     "organizer": "신한자산운용",
+     "title": "신한자산운용 SOL 마이크론커버드콜채권혼합 ETF 상장 기념 순매수 인증 이벤트",
+     "official_url": "https://www.instagram.com/p/Dgqtv1KAIS6/"
+    }
+   ]
+  },
+  {
    "key": "candidate:한정",
    "label": "한정",
    "keywords": [
@@ -1259,6 +1331,114 @@
      "organizer": "함평군·함평축제관광재단",
      "title": "2026 함평 겨울빛축제 행운소비뽑기·순금 1돈 황박이 특별추첨",
      "official_url": "https://www.instagram.com/p/DhE9O4_zLpD/"
+    }
+   ]
+  },
+  {
+   "key": "candidate:official",
+   "label": "official",
+   "keywords": [
+    "official"
+   ],
+   "event_count": 12,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "코아스",
+     "title": "코아스 Merry KOAS-MAS 에테르 의자 이벤트",
+     "official_url": "https://www.instagram.com/p/DhCYKgBiN88/"
+    },
+    {
+     "organizer": "엔투엔바이오",
+     "title": "[런칭 기념] 인스타그램 팔로우 이벤트 · 총 66명 당첨 (12.24까지)",
+     "official_url": "https://ntonmaster.cafe24.com/article/%EC%9D%B4%EB%B2%A4%ED%8A%B8/2/378/"
+    },
+    {
+     "organizer": "아스릭손",
+     "title": "아스릭손 인스타그램 연말 팔로우 이벤트",
+     "official_url": "https://www.instagram.com/p/Dg6OSW_D-t0/"
+    },
+    {
+     "organizer": "은평구청",
+     "title": "은평구 인스타그램 감사 이벤트",
+     "official_url": "https://www.instagram.com/p/DhAIPLWkzs9/"
+    },
+    {
+     "organizer": "YES24",
+     "title": "제24회 예스24 올해의 책 읽는 사이 후기 이벤트",
+     "official_url": "https://www.instagram.com/p/DgwPtoDiczQ/"
+    }
+   ]
+  },
+  {
+   "key": "candidate:남긴다",
+   "label": "남긴다",
+   "keywords": [
+    "남긴다"
+   ],
+   "event_count": 12,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "웰퍼니쳐",
+     "title": "웰퍼니쳐 크리스마스에 소파를 선물로 이벤트",
+     "official_url": "https://www.instagram.com/p/DhCKdrDk5s7/"
+    },
+    {
+     "organizer": "코아스",
+     "title": "코아스 Merry KOAS-MAS 에테르 의자 이벤트",
+     "official_url": "https://www.instagram.com/p/DhCYKgBiN88/"
+    },
+    {
+     "organizer": "러븀(LUVUM)",
+     "title": "러븀 2027 뷰티 서베이",
+     "official_url": "https://docs.google.com/forms/d/e/1FAIpQLScdZQzT7mmaKz76dp2LjzsVCF6GnG6R0f1YowzZPhnqVk2VXg/viewform"
+    },
+    {
+     "organizer": "YES24",
+     "title": "제24회 예스24 올해의 책 읽는 사이 후기 이벤트",
+     "official_url": "https://www.instagram.com/p/DgwPtoDiczQ/"
+    },
+    {
+     "organizer": "LG유플러스",
+     "title": "[Simple. Lab Interview] EP. 07 스마트폰 AI부터 보이스피싱 예방까지, 어르신과 함께한 U+ 스마트폰 AI 교실 댓글 이벤트",
+     "official_url": "https://www.youtube.com/watch?v=0gV6LgqUE38"
+    }
+   ]
+  },
+  {
+   "key": "candidate:사람",
+   "label": "사람",
+   "keywords": [
+    "사람"
+   ],
+   "event_count": 12,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "파세오(PASEO)",
+     "title": "파세오 12월 팔로워 감사 이벤트",
+     "official_url": "https://www.instagram.com/p/Dg9LEscAujs/"
+    },
+    {
+     "organizer": "스웰풀빌라",
+     "title": "스웰풀빌라 홍천 1월 평일 무료 숙박권 이벤트",
+     "official_url": "https://www.threads.com/@swellpoolvilla/post/DhFpQMOGKAd"
+    },
+    {
+     "organizer": "진안군",
+     "title": "진안군 고향사랑기부 홍삼빌 호텔 숙박권 추첨 이벤트",
+     "official_url": "https://www.ilovegohyang.go.kr/featured/eventDetail.html?pages=6257"
+    },
+    {
+     "organizer": "소담상회 with LOTTE ON",
+     "title": "화이트 크리스마스 YES/NO 맞히기 댓글 이벤트",
+     "official_url": "https://www.instagram.com/p/DhMe9oaMKmN/"
+    },
+    {
+     "organizer": "러븀(LUVUM)",
+     "title": "러븀 2027 뷰티 서베이",
+     "official_url": "https://docs.google.com/forms/d/e/1FAIpQLScdZQzT7mmaKz76dp2LjzsVCF6GnG6R0f1YowzZPhnqVk2VXg/viewform"
     }
    ]
   },
@@ -1335,42 +1515,6 @@
    ]
   },
   {
-   "key": "candidate:유튜브",
-   "label": "유튜브",
-   "keywords": [
-    "유튜브"
-   ],
-   "event_count": 12,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "주연 ZUYONI",
-     "title": "주연 ZUYONI 연말 구독자 이벤트",
-     "official_url": "https://www.youtube.com/watch?v=rMoh0UF4uf0"
-    },
-    {
-     "organizer": "LG유플러스",
-     "title": "LG유플러스 '모두의 AI' 기대평 유튜브 댓글 이벤트",
-     "official_url": "https://www.youtube.com/watch?v=PkdmrDL31mg"
-    },
-    {
-     "organizer": "충청북도",
-     "title": "충북 유튜브 BEST 콘텐츠 어워드 이벤트",
-     "official_url": "https://www.youtube.com/post/UgkxPy3BnLjHqmYzLJZKJl7LUbFmnZ4D-KIo"
-    },
-    {
-     "organizer": "전북특별자치도의회",
-     "title": "전북특별자치도의회 구독자 이벤트",
-     "official_url": "https://www.youtube.com/watch?v=O47GYu3F_wo"
-    },
-    {
-     "organizer": "남북하나재단",
-     "title": "남북하나재단 친절한 하나씨 유튜브 구독자 만족도 조사 이벤트",
-     "official_url": "https://www.instagram.com/p/DhPQG5dBJrU/"
-    }
-   ]
-  },
-  {
    "key": "candidate:이미지",
    "label": "이미지",
    "keywords": [
@@ -1443,42 +1587,6 @@
    ]
   },
   {
-   "key": "candidate:캡처",
-   "label": "캡처",
-   "keywords": [
-    "캡처"
-   ],
-   "event_count": 12,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "주연 ZUYONI",
-     "title": "주연 ZUYONI 연말 구독자 이벤트",
-     "official_url": "https://www.youtube.com/watch?v=rMoh0UF4uf0"
-    },
-    {
-     "organizer": "KREAM(크림)",
-     "title": "2026 KREAM LOG 스토리 공유 이벤트",
-     "official_url": "https://www.instagram.com/reel/DhNLOdVtyFQ/"
-    },
-    {
-     "organizer": "한화자산운용",
-     "title": "PLUS ETF 월배당 시리즈 보유 인증 이벤트",
-     "official_url": "https://blog.naver.com/hanwhaasset/224506757929"
-    },
-    {
-     "organizer": "신한자산운용",
-     "title": "신한자산운용 SOL 마이크론커버드콜채권혼합 ETF 상장 기념 순매수 인증 이벤트",
-     "official_url": "https://www.instagram.com/p/Dgqtv1KAIS6/"
-    },
-    {
-     "organizer": "올웨이즈샤브",
-     "title": "올웨이즈샤브 산타가 두고간 럭키박스 연말 경품 이벤트",
-     "official_url": "https://www.instagram.com/p/Dgz5Yg7SKoP/"
-    }
-   ]
-  },
-  {
    "key": "candidate:타사",
    "label": "타사",
    "keywords": [
@@ -1511,42 +1619,6 @@
      "organizer": "신한투자증권",
      "title": "신한투자증권 연금저축 보너스 이벤트",
      "official_url": "https://www.shinhansec.com/cms/contents/event/260922_pensionBonus_pc.html"
-    }
-   ]
-  },
-  {
-   "key": "candidate:official",
-   "label": "official",
-   "keywords": [
-    "official"
-   ],
-   "event_count": 11,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "코아스",
-     "title": "코아스 Merry KOAS-MAS 에테르 의자 이벤트",
-     "official_url": "https://www.instagram.com/p/DhCYKgBiN88/"
-    },
-    {
-     "organizer": "엔투엔바이오",
-     "title": "[런칭 기념] 인스타그램 팔로우 이벤트 · 총 66명 당첨 (12.24까지)",
-     "official_url": "https://ntonmaster.cafe24.com/article/%EC%9D%B4%EB%B2%A4%ED%8A%B8/2/378/"
-    },
-    {
-     "organizer": "아스릭손",
-     "title": "아스릭손 인스타그램 연말 팔로우 이벤트",
-     "official_url": "https://www.instagram.com/p/Dg6OSW_D-t0/"
-    },
-    {
-     "organizer": "YES24",
-     "title": "제24회 예스24 올해의 책 읽는 사이 후기 이벤트",
-     "official_url": "https://www.instagram.com/p/DgwPtoDiczQ/"
-    },
-    {
-     "organizer": "한화자산운용 (PLUS ETF)",
-     "title": "한화자산운용 실전!연금상담소 기말고사 이벤트",
-     "official_url": "https://www.instagram.com/p/Dg7FP-hk-lc/"
     }
    ]
   },
@@ -1659,6 +1731,42 @@
    ]
   },
   {
+   "key": "candidate:기존",
+   "label": "기존",
+   "keywords": [
+    "기존"
+   ],
+   "event_count": 11,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "SK증권·넥슨",
+     "title": "SK증권·넥슨 템빨: 오버기어드 인기주식 및 현금 증정 이벤트",
+     "official_url": "https://temppal.nexon.com/event/2026/stock"
+    },
+    {
+     "organizer": "진천군",
+     "title": "12월 진천군 SNS 친구맺는 날 EVENT",
+     "official_url": "https://www.instagram.com/p/DgtafvLySZm/"
+    },
+    {
+     "organizer": "LG전자",
+     "title": "LG전자 LGE.COM 엘라쇼 구독 SALE(첫 구독 10만P·3% 쿠폰·교원 캐시백 등)",
+     "official_url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE01063003"
+    },
+    {
+     "organizer": "에어부산·부산은행",
+     "title": "에어부산×부산은행 출석 럭키드로우 동남아 왕복 항공권 추첨",
+     "official_url": "https://www.instagram.com/p/DgMu_kRH1Zt/"
+    },
+    {
+     "organizer": "키움증권",
+     "title": "최대 502만원+삼전·닉스 드림! 중개형 ISA 혜자 이벤트 시즌3",
+     "official_url": "https://www.kiwoom.com/e/m/common/event/VIngEventView"
+    }
+   ]
+  },
+  {
    "key": "candidate:누적",
    "label": "누적",
    "keywords": [
@@ -1763,42 +1871,6 @@
      "organizer": "SK텔레콤·삼성전자",
      "title": "SKT Merry T-mas! 갤럭시 럭키드로우 이벤트",
      "official_url": "https://skt-event.co.kr/galaxytmas1/"
-    }
-   ]
-  },
-  {
-   "key": "candidate:사람",
-   "label": "사람",
-   "keywords": [
-    "사람"
-   ],
-   "event_count": 11,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "파세오(PASEO)",
-     "title": "파세오 12월 팔로워 감사 이벤트",
-     "official_url": "https://www.instagram.com/p/Dg9LEscAujs/"
-    },
-    {
-     "organizer": "스웰풀빌라",
-     "title": "스웰풀빌라 홍천 1월 평일 무료 숙박권 이벤트",
-     "official_url": "https://www.threads.com/@swellpoolvilla/post/DhFpQMOGKAd"
-    },
-    {
-     "organizer": "진안군",
-     "title": "진안군 고향사랑기부 홍삼빌 호텔 숙박권 추첨 이벤트",
-     "official_url": "https://www.ilovegohyang.go.kr/featured/eventDetail.html?pages=6257"
-    },
-    {
-     "organizer": "소담상회 with LOTTE ON",
-     "title": "화이트 크리스마스 YES/NO 맞히기 댓글 이벤트",
-     "official_url": "https://www.instagram.com/p/DhMe9oaMKmN/"
-    },
-    {
-     "organizer": "러븀(LUVUM)",
-     "title": "러븀 2027 뷰티 서베이",
-     "official_url": "https://docs.google.com/forms/d/e/1FAIpQLScdZQzT7mmaKz76dp2LjzsVCF6GnG6R0f1YowzZPhnqVk2VXg/viewform"
     }
    ]
   },
@@ -1911,6 +1983,42 @@
    ]
   },
   {
+   "key": "candidate:숙박",
+   "label": "숙박",
+   "keywords": [
+    "숙박"
+   ],
+   "event_count": 11,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "스웰풀빌라",
+     "title": "스웰풀빌라 홍천 1월 평일 무료 숙박권 이벤트",
+     "official_url": "https://www.threads.com/@swellpoolvilla/post/DhFpQMOGKAd"
+    },
+    {
+     "organizer": "경남사천와이너리 오름주가",
+     "title": "오름주가 크리스마스 특별 이벤트 - 서울신라호텔 숙박권",
+     "official_url": "https://www.idus.com/v2/feed/3488eeb6-44f7-434c-95cb-dbd02e3c8e9f"
+    },
+    {
+     "organizer": "프린스 와이키키 한국사무소",
+     "title": "프린스 와이키키 홀리데이 선물 이벤트",
+     "official_url": "https://www.instagram.com/p/DhSJiiSxA0y/"
+    },
+    {
+     "organizer": "스테이픽",
+     "title": "스테이픽 대전 날아오름 스테이 숙박권 이벤트",
+     "official_url": "https://www.instagram.com/p/DhFRhubEz67/"
+    },
+    {
+     "organizer": "OONA 오오나트립",
+     "title": "오오나트립 마카오 5성급 호텔 2박 숙박권 이벤트",
+     "official_url": "https://www.instagram.com/p/DhLqtrjE4Y5/"
+    }
+   ]
+  },
+  {
    "key": "candidate:순입금",
    "label": "순입금",
    "keywords": [
@@ -2019,6 +2127,42 @@
    ]
   },
   {
+   "key": "candidate:이메일",
+   "label": "이메일",
+   "keywords": [
+    "이메일"
+   ],
+   "event_count": 11,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "신안군",
+     "title": "1004섬 분재정원 새 이름 공모",
+     "official_url": "https://www.facebook.com/1004shinan/posts/pfbid02QTyjFdKgaTMLH4fhESKmdtMUrwp9b7X54a85zhvrjVwPPJhE4Aw6hkdjEibCUc3Xl"
+    },
+    {
+     "organizer": "평화시장 닭똥집명물거리 골목형상점가",
+     "title": "평화시장 닭똥집명물거리 숏폼공모전",
+     "official_url": "https://www.deeds.co.kr/event1"
+    },
+    {
+     "organizer": "종로구의회",
+     "title": "종로구의회 홍보 캐릭터 공모전",
+     "official_url": "https://council.jongno.go.kr/council/bbs/BBSMSTR_000000000524/view.do?menuNo=400039&nttId=244196"
+    },
+    {
+     "organizer": "(사)한국녹색플랜연구원",
+     "title": "2026 제1회 KIBE 융합디자인 공모전",
+     "official_url": "https://landkibe.or.kr"
+    },
+    {
+     "organizer": "한국비파괴검사학회",
+     "title": "제2회 비파괴검사기술 쇼츠 영상 공모전",
+     "official_url": "https://ksnt.or.kr/UploadData/Editor/BBS1/202609/345A2A5A391040B4928981494E315C18.pdf"
+    }
+   ]
+  },
+  {
    "key": "candidate:있음",
    "label": "있음",
    "keywords": [
@@ -2123,6 +2267,42 @@
      "organizer": "한화자산운용",
      "title": "PLUS ETF 월배당 시리즈 보유 인증 이벤트",
      "official_url": "https://blog.naver.com/hanwhaasset/224506757929"
+    }
+   ]
+  },
+  {
+   "key": "candidate:화면",
+   "label": "화면",
+   "keywords": [
+    "화면"
+   ],
+   "event_count": 11,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "KT에스테이트·유니크굿컴퍼니",
+     "title": "KT에스테이트·유니크굿컴퍼니 '환상 탐정단: Episode 1. 산타 실종 사건' AI 방탈출 경품",
+     "official_url": "https://business.realworld.to/blog/42c18b2e-ed60-81e5-9cf6-e7651bb47785"
+    },
+    {
+     "organizer": "에르르(errr.)",
+     "title": "에르르 MERRRY PATCHMAS 크리스마스 게임 이벤트",
+     "official_url": "https://www.instagram.com/p/DhE199LGIRk/"
+    },
+    {
+     "organizer": "은평구청",
+     "title": "은평구 인스타그램 감사 이벤트",
+     "official_url": "https://www.instagram.com/p/DhAIPLWkzs9/"
+    },
+    {
+     "organizer": "롯데하이마트",
+     "title": "롯데하이마트 젤다의 전설 40주년 구매 인증 이벤트",
+     "official_url": "https://www.instagram.com/reel/DgzO9JLSspC/"
+    },
+    {
+     "organizer": "신한자산운용",
+     "title": "신한자산운용 SOL 마이크론커버드콜채권혼합 ETF 상장 기념 순매수 인증 이벤트",
+     "official_url": "https://www.instagram.com/p/Dgqtv1KAIS6/"
     }
    ]
   },
@@ -2307,78 +2487,6 @@
    ]
   },
   {
-   "key": "candidate:기존",
-   "label": "기존",
-   "keywords": [
-    "기존"
-   ],
-   "event_count": 10,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "SK증권·넥슨",
-     "title": "SK증권·넥슨 템빨: 오버기어드 인기주식 및 현금 증정 이벤트",
-     "official_url": "https://temppal.nexon.com/event/2026/stock"
-    },
-    {
-     "organizer": "진천군",
-     "title": "12월 진천군 SNS 친구맺는 날 EVENT",
-     "official_url": "https://www.instagram.com/p/DgtafvLySZm/"
-    },
-    {
-     "organizer": "LG전자",
-     "title": "LG전자 LGE.COM 엘라쇼 구독 SALE(첫 구독 10만P·3% 쿠폰·교원 캐시백 등)",
-     "official_url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE01063003"
-    },
-    {
-     "organizer": "에어부산·부산은행",
-     "title": "에어부산×부산은행 출석 럭키드로우 동남아 왕복 항공권 추첨",
-     "official_url": "https://www.instagram.com/p/DgMu_kRH1Zt/"
-    },
-    {
-     "organizer": "키움증권",
-     "title": "최대 502만원+삼전·닉스 드림! 중개형 ISA 혜자 이벤트 시즌3",
-     "official_url": "https://www.kiwoom.com/e/m/common/event/VIngEventView"
-    }
-   ]
-  },
-  {
-   "key": "candidate:남긴다",
-   "label": "남긴다",
-   "keywords": [
-    "남긴다"
-   ],
-   "event_count": 10,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "웰퍼니쳐",
-     "title": "웰퍼니쳐 크리스마스에 소파를 선물로 이벤트",
-     "official_url": "https://www.instagram.com/p/DhCKdrDk5s7/"
-    },
-    {
-     "organizer": "코아스",
-     "title": "코아스 Merry KOAS-MAS 에테르 의자 이벤트",
-     "official_url": "https://www.instagram.com/p/DhCYKgBiN88/"
-    },
-    {
-     "organizer": "러븀(LUVUM)",
-     "title": "러븀 2027 뷰티 서베이",
-     "official_url": "https://docs.google.com/forms/d/e/1FAIpQLScdZQzT7mmaKz76dp2LjzsVCF6GnG6R0f1YowzZPhnqVk2VXg/viewform"
-    },
-    {
-     "organizer": "YES24",
-     "title": "제24회 예스24 올해의 책 읽는 사이 후기 이벤트",
-     "official_url": "https://www.instagram.com/p/DgwPtoDiczQ/"
-    },
-    {
-     "organizer": "한화자산운용 (PLUS ETF)",
-     "title": "한화자산운용 실전!연금상담소 기말고사 이벤트",
-     "official_url": "https://www.instagram.com/p/Dg7FP-hk-lc/"
-    }
-   ]
-  },
-  {
    "key": "candidate:따라",
    "label": "따라",
    "keywords": [
@@ -2447,42 +2555,6 @@
      "organizer": "호텔 더 보타닉 세운 명동",
      "title": "호텔 더 보타닉 개관 2주년 무료 숙박권 이벤트",
      "official_url": "https://www.instagram.com/p/DhJ7GtACLT8/"
-    }
-   ]
-  },
-  {
-   "key": "candidate:숙박",
-   "label": "숙박",
-   "keywords": [
-    "숙박"
-   ],
-   "event_count": 10,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "스웰풀빌라",
-     "title": "스웰풀빌라 홍천 1월 평일 무료 숙박권 이벤트",
-     "official_url": "https://www.threads.com/@swellpoolvilla/post/DhFpQMOGKAd"
-    },
-    {
-     "organizer": "경남사천와이너리 오름주가",
-     "title": "오름주가 크리스마스 특별 이벤트 - 서울신라호텔 숙박권",
-     "official_url": "https://www.idus.com/v2/feed/3488eeb6-44f7-434c-95cb-dbd02e3c8e9f"
-    },
-    {
-     "organizer": "스테이픽",
-     "title": "스테이픽 대전 날아오름 스테이 숙박권 이벤트",
-     "official_url": "https://www.instagram.com/p/DhFRhubEz67/"
-    },
-    {
-     "organizer": "OONA 오오나트립",
-     "title": "오오나트립 마카오 5성급 호텔 2박 숙박권 이벤트",
-     "official_url": "https://www.instagram.com/p/DhLqtrjE4Y5/"
-    },
-    {
-     "organizer": "트립베이(팀플러스)",
-     "title": "트립베이 런칭 기념 판매 등록 이벤트",
-     "official_url": "https://trip.ticketbay.co.kr/event/launch"
     }
    ]
   },
@@ -2595,42 +2667,6 @@
    ]
   },
   {
-   "key": "candidate:이메일",
-   "label": "이메일",
-   "keywords": [
-    "이메일"
-   ],
-   "event_count": 10,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "신안군",
-     "title": "1004섬 분재정원 새 이름 공모",
-     "official_url": "https://www.facebook.com/1004shinan/posts/pfbid02QTyjFdKgaTMLH4fhESKmdtMUrwp9b7X54a85zhvrjVwPPJhE4Aw6hkdjEibCUc3Xl"
-    },
-    {
-     "organizer": "평화시장 닭똥집명물거리 골목형상점가",
-     "title": "평화시장 닭똥집명물거리 숏폼공모전",
-     "official_url": "https://www.deeds.co.kr/event1"
-    },
-    {
-     "organizer": "종로구의회",
-     "title": "종로구의회 홍보 캐릭터 공모전",
-     "official_url": "https://council.jongno.go.kr/council/bbs/BBSMSTR_000000000524/view.do?menuNo=400039&nttId=244196"
-    },
-    {
-     "organizer": "(사)한국녹색플랜연구원",
-     "title": "2026 제1회 KIBE 융합디자인 공모전",
-     "official_url": "https://landkibe.or.kr"
-    },
-    {
-     "organizer": "한국비파괴검사학회",
-     "title": "제2회 비파괴검사기술 쇼츠 영상 공모전",
-     "official_url": "https://ksnt.or.kr/UploadData/Editor/BBS1/202609/345A2A5A391040B4928981494E315C18.pdf"
-    }
-   ]
-  },
-  {
    "key": "candidate:이유",
    "label": "이유",
    "keywords": [
@@ -2663,6 +2699,42 @@
      "organizer": "웰리스에어",
      "title": "웰리스에어 WADU-03 사전예약 소문내기 이벤트",
      "official_url": "https://www.instagram.com/p/DgoNB5Fk72n/"
+    }
+   ]
+  },
+  {
+   "key": "candidate:자격",
+   "label": "자격",
+   "keywords": [
+    "자격"
+   ],
+   "event_count": 10,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "이마트",
+     "title": "이마트 인스타그램 100만 팔로워 기념 100만 이마트 카트 이벤트",
+     "official_url": "https://www.instagram.com/p/DhHGVKLGLL_/"
+    },
+    {
+     "organizer": "LG유플러스",
+     "title": "[Simple. Lab Interview] EP. 07 스마트폰 AI부터 보이스피싱 예방까지, 어르신과 함께한 U+ 스마트폰 AI 교실 댓글 이벤트",
+     "official_url": "https://www.youtube.com/watch?v=0gV6LgqUE38"
+    },
+    {
+     "organizer": "(사)한국녹색플랜연구원",
+     "title": "2026 제1회 KIBE 융합디자인 공모전",
+     "official_url": "https://landkibe.or.kr"
+    },
+    {
+     "organizer": "KT",
+     "title": "KT Y수능 페스타",
+     "official_url": "https://event.kt.com/html/event/ongoing_event_view.html?pcEvtNo=14022"
+    },
+    {
+     "organizer": "엠베스트·엘리하이·엘리하이 키즈",
+     "title": "엠베스트·엘리하이·엘리하이 키즈 친구추천 추천왕 이벤트",
+     "official_url": "https://www.mbest.co.kr/Pub_event/event/00000241/"
     }
    ]
   },
@@ -2847,6 +2919,42 @@
    ]
   },
   {
+   "key": "candidate:항공권",
+   "label": "항공권",
+   "keywords": [
+    "항공권"
+   ],
+   "event_count": 10,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "트리니티항공",
+     "title": "트리니티항공 자카르타 왕복 항공권 이벤트",
+     "official_url": "https://www.instagram.com/p/DgwWmIVEqTt/"
+    },
+    {
+     "organizer": "프린스 와이키키 한국사무소",
+     "title": "프린스 와이키키 홀리데이 선물 이벤트",
+     "official_url": "https://www.instagram.com/p/DhSJiiSxA0y/"
+    },
+    {
+     "organizer": "에어부산",
+     "title": "에어부산 2026 FINAL CALL 호텔 숙박권 경품",
+     "official_url": "https://www.instagram.com/p/DhPrpwunyz7/"
+    },
+    {
+     "organizer": "마이리얼트립",
+     "title": "마이리얼트립 MY GOLDEN TICKET 무료 항공권 추첨",
+     "official_url": "https://www.instagram.com/p/DgWWa0NDxNI/"
+    },
+    {
+     "organizer": "OONA 오오나트립",
+     "title": "오오나트립 마카오 5성급 호텔 2박 숙박권 이벤트",
+     "official_url": "https://www.instagram.com/p/DhLqtrjE4Y5/"
+    }
+   ]
+  },
+  {
    "key": "candidate:행사",
    "label": "행사",
    "keywords": [
@@ -2879,42 +2987,6 @@
      "organizer": "SK스토아",
      "title": "SK스토아 메가진 적립금 100만원 경품",
      "official_url": "https://www.skstoa.com/plan/planshop/detail/2026083311"
-    }
-   ]
-  },
-  {
-   "key": "candidate:화면",
-   "label": "화면",
-   "keywords": [
-    "화면"
-   ],
-   "event_count": 10,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "KT에스테이트·유니크굿컴퍼니",
-     "title": "KT에스테이트·유니크굿컴퍼니 '환상 탐정단: Episode 1. 산타 실종 사건' AI 방탈출 경품",
-     "official_url": "https://business.realworld.to/blog/42c18b2e-ed60-81e5-9cf6-e7651bb47785"
-    },
-    {
-     "organizer": "에르르(errr.)",
-     "title": "에르르 MERRRY PATCHMAS 크리스마스 게임 이벤트",
-     "official_url": "https://www.instagram.com/p/DhE199LGIRk/"
-    },
-    {
-     "organizer": "롯데하이마트",
-     "title": "롯데하이마트 젤다의 전설 40주년 구매 인증 이벤트",
-     "official_url": "https://www.instagram.com/reel/DgzO9JLSspC/"
-    },
-    {
-     "organizer": "신한자산운용",
-     "title": "신한자산운용 SOL 마이크론커버드콜채권혼합 ETF 상장 기념 순매수 인증 이벤트",
-     "official_url": "https://www.instagram.com/p/Dgqtv1KAIS6/"
-    },
-    {
-     "organizer": "에스엠 욕실리모델링",
-     "title": "전주 에스엠 욕실리모델링 연말 고객 감사 이벤트",
-     "official_url": "https://www.daangn.com/kr/business-post/2026-%EC%97%B0%EB%A7%90-%EA%B3%A0%EA%B0%9D-%EA%B0%AC%EC%82%AC-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EC%A3%BC%EC%9D%98%EA%B3%B5-%EC%B0%BE%EC%8A%B5%EB%8B%88%EB%8B%A4-qo89wb6uuged/"
     }
    ]
   },
@@ -3063,42 +3135,6 @@
    ]
   },
   {
-   "key": "candidate:자격",
-   "label": "자격",
-   "keywords": [
-    "자격"
-   ],
-   "event_count": 9,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "이마트",
-     "title": "이마트 인스타그램 100만 팔로워 기념 100만 이마트 카트 이벤트",
-     "official_url": "https://www.instagram.com/p/DhHGVKLGLL_/"
-    },
-    {
-     "organizer": "(사)한국녹색플랜연구원",
-     "title": "2026 제1회 KIBE 융합디자인 공모전",
-     "official_url": "https://landkibe.or.kr"
-    },
-    {
-     "organizer": "KT",
-     "title": "KT Y수능 페스타",
-     "official_url": "https://event.kt.com/html/event/ongoing_event_view.html?pcEvtNo=14022"
-    },
-    {
-     "organizer": "엠베스트·엘리하이·엘리하이 키즈",
-     "title": "엠베스트·엘리하이·엘리하이 키즈 친구추천 추천왕 이벤트",
-     "official_url": "https://www.mbest.co.kr/Pub_event/event/00000241/"
-    },
-    {
-     "organizer": "한진트래블",
-     "title": "한진트래블 2026 트래블 아카이브 '산타의 선물보따리' 경품 이벤트",
-     "official_url": "https://www.instagram.com/p/DhNBJbknUve/"
-    }
-   ]
-  },
-  {
    "key": "candidate:지역",
    "label": "지역",
    "keywords": [
@@ -3135,38 +3171,74 @@
    ]
   },
   {
-   "key": "candidate:항공권",
-   "label": "항공권",
+   "key": "candidate:지정",
+   "label": "지정",
    "keywords": [
-    "항공권"
+    "지정"
    ],
    "event_count": 9,
    "source": "auto",
    "examples": [
     {
-     "organizer": "트리니티항공",
-     "title": "트리니티항공 자카르타 왕복 항공권 이벤트",
-     "official_url": "https://www.instagram.com/p/DgwWmIVEqTt/"
+     "organizer": "중소벤처기업부 주최, 중소기업기술정보진흥원·한국전파진흥협회 주관",
+     "title": "2026 지역 중소기업 숏폼 영상 공모전 「우리 지역 알짜 챔피언」",
+     "official_url": "https://m.smtech.go.kr/front/ifg/no/notice03_detail.do?bitmSeq=558226"
     },
     {
-     "organizer": "에어부산",
-     "title": "에어부산 2026 FINAL CALL 호텔 숙박권 경품",
-     "official_url": "https://www.instagram.com/p/DhPrpwunyz7/"
+     "organizer": "진안군",
+     "title": "진안군 고향사랑기부 홍삼빌 호텔 숙박권 추첨 이벤트",
+     "official_url": "https://www.ilovegohyang.go.kr/featured/eventDetail.html?pages=6257"
     },
     {
-     "organizer": "마이리얼트립",
-     "title": "마이리얼트립 MY GOLDEN TICKET 무료 항공권 추첨",
-     "official_url": "https://www.instagram.com/p/DgWWa0NDxNI/"
+     "organizer": "타코벨코리아",
+     "title": "타코벨 LET IT DRIP HOUSE OF CHEESE 럭키드로우",
+     "official_url": "https://www.instagram.com/p/DhAR0hLCWYW/"
     },
     {
-     "organizer": "OONA 오오나트립",
-     "title": "오오나트립 마카오 5성급 호텔 2박 숙박권 이벤트",
-     "official_url": "https://www.instagram.com/p/DhLqtrjE4Y5/"
+     "organizer": "넥센타이어",
+     "title": "넥센타이어 강남 미디어 윈터페스타 SNS 인증 이벤트",
+     "official_url": "https://www.instagram.com/p/DgewkS7PuJn/"
     },
     {
-     "organizer": "대한항공",
-     "title": "대한항공 히로시마 프로모션 항공권 추첨 EVENT 2",
-     "official_url": "https://www.koreanair.com/contents/promotion/list/2026/hij2026?utm_source=mt&utm_medium=da&utm_campaign=dqd_261027_hij2026&utm_content=ko&utm_id=120249159723450278&utm_term=120249159723460278"
+     "organizer": "LG유플러스",
+     "title": "[Simple. Lab Interview] EP. 07 스마트폰 AI부터 보이스피싱 예방까지, 어르신과 함께한 U+ 스마트폰 AI 교실 댓글 이벤트",
+     "official_url": "https://www.youtube.com/watch?v=0gV6LgqUE38"
+    }
+   ]
+  },
+  {
+   "key": "candidate:포인트",
+   "label": "포인트",
+   "keywords": [
+    "포인트"
+   ],
+   "event_count": 9,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "한화자산운용 (PLUS ETF)",
+     "title": "한화자산운용 실전!연금상담소 기말고사 이벤트",
+     "official_url": "https://www.instagram.com/p/Dg7FP-hk-lc/"
+    },
+    {
+     "organizer": "SK매직",
+     "title": "SK매직 연말감사 페스타",
+     "official_url": "https://www.instagram.com/p/Dg61fi8n0Fc/"
+    },
+    {
+     "organizer": "GS25",
+     "title": "GS25 Google Play 기프트카드 경품 이벤트",
+     "official_url": "https://www.instagram.com/p/DhCwLnZh12F/"
+    },
+    {
+     "organizer": "신한카드/LG전자",
+     "title": "LGE.COM 플러스 서비스 캐시백 이벤트",
+     "official_url": "https://www.lge.co.kr/benefits/card-discount"
+    },
+    {
+     "organizer": "LG전자",
+     "title": "LG전자 LGE.COM 엘라쇼 구독 SALE(첫 구독 10만P·3% 쿠폰·교원 캐시백 등)",
+     "official_url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE01063003"
     }
    ]
   },
@@ -3203,6 +3275,42 @@
      "organizer": "밀리토피아호텔 바이 마린 위례",
      "title": "밀리토피아호텔 바이 마린 위례 팔로우 숙박권 이벤트",
      "official_url": "https://www.instagram.com/p/Db4Y0a3hVe-/"
+    }
+   ]
+  },
+  {
+   "key": "candidate:가장",
+   "label": "가장",
+   "keywords": [
+    "가장"
+   ],
+   "event_count": 8,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "한양증권",
+     "title": "한양증권 하이 시그널(HY SIGNAL)",
+     "official_url": "https://www.instagram.com/p/DhRR6Bmk5WQ/"
+    },
+    {
+     "organizer": "휘닉스 호텔앤드리조트",
+     "title": "휘닉스 호텔앤드리조트 최애 프렌즈 뽑기 숙박권 이벤트",
+     "official_url": "https://www.instagram.com/p/DgzW7T0Eh6O/"
+    },
+    {
+     "organizer": "은평구청",
+     "title": "은평구 인스타그램 감사 이벤트",
+     "official_url": "https://www.instagram.com/p/DhAIPLWkzs9/"
+    },
+    {
+     "organizer": "LG유플러스",
+     "title": "[Simple. Lab Interview] EP. 07 스마트폰 AI부터 보이스피싱 예방까지, 어르신과 함께한 U+ 스마트폰 AI 교실 댓글 이벤트",
+     "official_url": "https://www.youtube.com/watch?v=0gV6LgqUE38"
+    },
+    {
+     "organizer": "한화자산운용 (PLUS ETF)",
+     "title": "한화자산운용 실전!연금상담소 기말고사 이벤트",
+     "official_url": "https://www.instagram.com/p/Dg7FP-hk-lc/"
     }
    ]
   },
@@ -3279,6 +3387,42 @@
    ]
   },
   {
+   "key": "candidate:누른다",
+   "label": "누른다",
+   "keywords": [
+    "누른다"
+   ],
+   "event_count": 8,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "프린스 와이키키 한국사무소",
+     "title": "프린스 와이키키 홀리데이 선물 이벤트",
+     "official_url": "https://www.instagram.com/p/DhSJiiSxA0y/"
+    },
+    {
+     "organizer": "쿠쿠(CUCKOO)",
+     "title": "#EVENT 김고메 님을 찾습니다!",
+     "official_url": "https://www.instagram.com/p/DhSHAGbmOGT/"
+    },
+    {
+     "organizer": "GS25",
+     "title": "GS25 Google Play 기프트카드 경품 이벤트",
+     "official_url": "https://www.instagram.com/p/DhCwLnZh12F/"
+    },
+    {
+     "organizer": "모인",
+     "title": "연말 남은 한도 송금 이벤트｜12월 500만 원 이상 송금하고 백화점 상품권 추첨 받자!",
+     "official_url": "https://www.themoin.com/blog/%eb%aa%a8%ec%9d%b8-%ec%97%b0%eb%a7%90-%eb%82%a8%ec%9d%80-%ed%95%9c%eb%8f%84-%ec%86%a1%ea%b8%88-%ec%9d%b4%eb%b2%a4%ed%8a%b8/"
+    },
+    {
+     "organizer": "워너비홈케어",
+     "title": "워너비홈케어 연말맞이 팔로우 이벤트",
+     "official_url": "https://www.instagram.com/p/Dgr9mQutTLm/"
+    }
+   ]
+  },
+  {
    "key": "candidate:대학원생",
    "label": "대학원생",
    "keywords": [
@@ -3311,6 +3455,42 @@
      "organizer": "무신사 스튜디오",
      "title": "무신사 스튜디오 대학생 AI 브랜드 필름 공모전",
      "official_url": "https://www.instagram.com/p/Dg6L8GjSeLI/"
+    }
+   ]
+  },
+  {
+   "key": "candidate:대한민국",
+   "label": "대한민국",
+   "keywords": [
+    "대한민국"
+   ],
+   "event_count": 8,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "중소벤처기업부 주최, 중소기업기술정보진흥원·한국전파진흥협회 주관",
+     "title": "2026 지역 중소기업 숏폼 영상 공모전 「우리 지역 알짜 챔피언」",
+     "official_url": "https://m.smtech.go.kr/front/ifg/no/notice03_detail.do?bitmSeq=558226"
+    },
+    {
+     "organizer": "프린스 와이키키 한국사무소",
+     "title": "프린스 와이키키 홀리데이 선물 이벤트",
+     "official_url": "https://www.instagram.com/p/DhSJiiSxA0y/"
+    },
+    {
+     "organizer": "국가유산청",
+     "title": "국가유산 재난안전 공모전",
+     "official_url": "https://www.국가유산재난안전공모전.com/summary"
+    },
+    {
+     "organizer": "한국벤처투자(KVIC)",
+     "title": "2026년 한국벤처투자 「스타트업에 날개를!」 AI 숏폼영상 공모전",
+     "official_url": "https://www.kvic.or.kr/notice/kvic-notice/other-notice"
+    },
+    {
+     "organizer": "한국수산자원공단",
+     "title": "「어구는 돌아오는거야!」 영상·사진 공모전 영상 부문",
+     "official_url": "https://www.renet-contest.com/summary"
     }
    ]
   },
@@ -3423,6 +3603,42 @@
    ]
   },
   {
+   "key": "candidate:임직원",
+   "label": "임직원",
+   "keywords": [
+    "임직원"
+   ],
+   "event_count": 8,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "중소벤처기업부 주최, 중소기업기술정보진흥원·한국전파진흥협회 주관",
+     "title": "2026 지역 중소기업 숏폼 영상 공모전 「우리 지역 알짜 챔피언」",
+     "official_url": "https://m.smtech.go.kr/front/ifg/no/notice03_detail.do?bitmSeq=558226"
+    },
+    {
+     "organizer": "프린스 와이키키 한국사무소",
+     "title": "프린스 와이키키 홀리데이 선물 이벤트",
+     "official_url": "https://www.instagram.com/p/DhSJiiSxA0y/"
+    },
+    {
+     "organizer": "미래에셋증권",
+     "title": "개인연금 입금 이벤트 - 타사 연금 가져오기/ISA 연금 전환",
+     "official_url": "https://digital.securities.miraeasset.com/personal-pension/"
+    },
+    {
+     "organizer": "키움증권",
+     "title": "연금저축 연말혜택 페스타",
+     "official_url": "https://www.kiwoom.com/e/wm/event/evtUserEC260073View"
+    },
+    {
+     "organizer": "키움증권",
+     "title": "최대 502만원+삼전·닉스 드림! 중개형 ISA 혜자 이벤트 시즌3",
+     "official_url": "https://www.kiwoom.com/e/m/common/event/VIngEventView"
+    }
+   ]
+  },
+  {
    "key": "candidate:적립",
    "label": "적립",
    "keywords": [
@@ -3495,74 +3711,38 @@
    ]
   },
   {
-   "key": "candidate:지정",
-   "label": "지정",
+   "key": "candidate:피드",
+   "label": "피드",
    "keywords": [
-    "지정"
+    "피드"
    ],
    "event_count": 8,
    "source": "auto",
    "examples": [
     {
-     "organizer": "중소벤처기업부 주최, 중소기업기술정보진흥원·한국전파진흥협회 주관",
-     "title": "2026 지역 중소기업 숏폼 영상 공모전 「우리 지역 알짜 챔피언」",
-     "official_url": "https://m.smtech.go.kr/front/ifg/no/notice03_detail.do?bitmSeq=558226"
+     "organizer": "아임보틀",
+     "title": "아임보틀 칭찬 이벤트",
+     "official_url": "https://www.instagram.com/p/DgGp_8HkyEf/"
     },
     {
-     "organizer": "진안군",
-     "title": "진안군 고향사랑기부 홍삼빌 호텔 숙박권 추첨 이벤트",
-     "official_url": "https://www.ilovegohyang.go.kr/featured/eventDetail.html?pages=6257"
+     "organizer": "엑스지미(XGIMI) 코리아",
+     "title": "엑스지미 크리스마스 리그램 이벤트",
+     "official_url": "https://www.instagram.com/p/DgfCsCwE7Mc/"
     },
     {
-     "organizer": "타코벨코리아",
-     "title": "타코벨 LET IT DRIP HOUSE OF CHEESE 럭키드로우",
-     "official_url": "https://www.instagram.com/p/DhAR0hLCWYW/"
+     "organizer": "베스트교육 호매실캠퍼스",
+     "title": "베스트교육 호매실캠퍼스 크리스마스 에어팟5 이벤트",
+     "official_url": "https://www.instagram.com/p/DhCrRrsB4un/"
     },
     {
-     "organizer": "넥센타이어",
-     "title": "넥센타이어 강남 미디어 윈터페스타 SNS 인증 이벤트",
-     "official_url": "https://www.instagram.com/p/DgewkS7PuJn/"
+     "organizer": "YES24",
+     "title": "제24회 예스24 올해의 책 읽는 사이 후기 이벤트",
+     "official_url": "https://www.instagram.com/p/DgwPtoDiczQ/"
     },
     {
-     "organizer": "스테이픽",
-     "title": "스테이픽 대전 날아오름 스테이 숙박권 이벤트",
-     "official_url": "https://www.instagram.com/p/DhFRhubEz67/"
-    }
-   ]
-  },
-  {
-   "key": "candidate:포인트",
-   "label": "포인트",
-   "keywords": [
-    "포인트"
-   ],
-   "event_count": 8,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "한화자산운용 (PLUS ETF)",
-     "title": "한화자산운용 실전!연금상담소 기말고사 이벤트",
-     "official_url": "https://www.instagram.com/p/Dg7FP-hk-lc/"
-    },
-    {
-     "organizer": "SK매직",
-     "title": "SK매직 연말감사 페스타",
-     "official_url": "https://www.instagram.com/p/Dg61fi8n0Fc/"
-    },
-    {
-     "organizer": "GS25",
-     "title": "GS25 Google Play 기프트카드 경품 이벤트",
-     "official_url": "https://www.instagram.com/p/DhCwLnZh12F/"
-    },
-    {
-     "organizer": "신한카드/LG전자",
-     "title": "LGE.COM 플러스 서비스 캐시백 이벤트",
-     "official_url": "https://www.lge.co.kr/benefits/card-discount"
-    },
-    {
-     "organizer": "LG전자",
-     "title": "LG전자 LGE.COM 엘라쇼 구독 SALE(첫 구독 10만P·3% 쿠폰·교원 캐시백 등)",
-     "official_url": "https://www.lge.co.kr/benefits/exhibitions/detail-PE01063003"
+     "organizer": "킨도",
+     "title": "킨도의 꿈꾸는 소원트리 OPEN!",
+     "official_url": "https://www.instagram.com/p/DgeAaodnAka/"
     }
    ]
   },
@@ -3675,6 +3855,114 @@
    ]
   },
   {
+   "key": "candidate:가고",
+   "label": "가고",
+   "keywords": [
+    "가고"
+   ],
+   "event_count": 7,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "오늘의천안",
+     "title": "오늘의천안 첫 번째 크리스마스 이벤트",
+     "official_url": "https://www.instagram.com/p/DgxqXQczt0Q/"
+    },
+    {
+     "organizer": "트리니티항공",
+     "title": "트리니티항공 자카르타 왕복 항공권 이벤트",
+     "official_url": "https://www.instagram.com/p/DgwWmIVEqTt/"
+    },
+    {
+     "organizer": "해태제과식품",
+     "title": "해태제과 윈터 체크인 여행 상품권 댓글 이벤트",
+     "official_url": "https://www.instagram.com/p/DhAGgYmmmpY/"
+    },
+    {
+     "organizer": "프린스 와이키키 한국사무소",
+     "title": "프린스 와이키키 홀리데이 선물 이벤트",
+     "official_url": "https://www.instagram.com/p/DhSJiiSxA0y/"
+    },
+    {
+     "organizer": "OONA 오오나트립",
+     "title": "오오나트립 마카오 5성급 호텔 2박 숙박권 이벤트",
+     "official_url": "https://www.instagram.com/p/DhLqtrjE4Y5/"
+    }
+   ]
+  },
+  {
+   "key": "candidate:가족",
+   "label": "가족",
+   "keywords": [
+    "가족"
+   ],
+   "event_count": 7,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "코아스",
+     "title": "코아스 Merry KOAS-MAS 에테르 의자 이벤트",
+     "official_url": "https://www.instagram.com/p/DhCYKgBiN88/"
+    },
+    {
+     "organizer": "파세오(PASEO)",
+     "title": "파세오 12월 팔로워 감사 이벤트",
+     "official_url": "https://www.instagram.com/p/Dg9LEscAujs/"
+    },
+    {
+     "organizer": "프린스 와이키키 한국사무소",
+     "title": "프린스 와이키키 홀리데이 선물 이벤트",
+     "official_url": "https://www.instagram.com/p/DhSJiiSxA0y/"
+    },
+    {
+     "organizer": "LG유플러스",
+     "title": "[Simple. Lab Interview] EP. 07 스마트폰 AI부터 보이스피싱 예방까지, 어르신과 함께한 U+ 스마트폰 AI 교실 댓글 이벤트",
+     "official_url": "https://www.youtube.com/watch?v=0gV6LgqUE38"
+    },
+    {
+     "organizer": "현대카드·대한항공",
+     "title": "대한항공카드 누적 40만원 이용 시 런던·푸켓 왕복 항공권 추첨",
+     "official_url": "https://www.hyundaicard.com/cpb/ev/CPBEV0101_06.hc?bnftWebEvntCd=R41053&searchWord="
+    }
+   ]
+  },
+  {
+   "key": "candidate:거주자",
+   "label": "거주자",
+   "keywords": [
+    "거주자"
+   ],
+   "event_count": 7,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "오늘의천안",
+     "title": "오늘의천안 첫 번째 크리스마스 이벤트",
+     "official_url": "https://www.instagram.com/p/DgxqXQczt0Q/"
+    },
+    {
+     "organizer": "프린스 와이키키 한국사무소",
+     "title": "프린스 와이키키 홀리데이 선물 이벤트",
+     "official_url": "https://www.instagram.com/p/DhSJiiSxA0y/"
+    },
+    {
+     "organizer": "부산광역시",
+     "title": "[연말정산 막차 찬스] 2026 부산 고향사랑기부 연말 이벤트",
+     "official_url": "https://www.ilovegohyang.go.kr/featured/eventDetail.html?pages=6219"
+    },
+    {
+     "organizer": "에스엠 욕실리모델링",
+     "title": "전주 에스엠 욕실리모델링 연말 고객 감사 이벤트",
+     "official_url": "https://www.daangn.com/kr/business-post/2026-%EC%97%B0%EB%A7%90-%EA%B3%A0%EA%B0%9D-%EA%B0%AC%EC%82%AC-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EC%A3%BC%EC%9D%98%EA%B3%B5-%EC%B0%BE%EC%8A%B5%EB%8B%88%EB%8B%A4-qo89wb6uuged/"
+    },
+    {
+     "organizer": "진에어",
+     "title": "통합 진에어 항공기 디자인 & 기내 음원 공모전",
+     "official_url": "https://www.instagram.com/p/DguHgpDFihx/"
+    }
+   ]
+  },
+  {
    "key": "candidate:국내",
    "label": "국내",
    "keywords": [
@@ -3747,6 +4035,42 @@
    ]
   },
   {
+   "key": "candidate:네이버",
+   "label": "네이버",
+   "keywords": [
+    "네이버"
+   ],
+   "event_count": 7,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "웰퍼니쳐",
+     "title": "웰퍼니쳐 크리스마스에 소파를 선물로 이벤트",
+     "official_url": "https://www.instagram.com/p/DhCKdrDk5s7/"
+    },
+    {
+     "organizer": "KTX매거진",
+     "title": "KTX매거진 독자 설문 조사 이벤트",
+     "official_url": "https://www.instagram.com/p/DgXG1Laj5I0/"
+    },
+    {
+     "organizer": "레스틸렌",
+     "title": "레스틸렌 차주영 검색 그랜드 하얏트 서울 숙박권 이벤트",
+     "official_url": "https://www.instagram.com/p/Dgyoo9uTJSV/"
+    },
+    {
+     "organizer": "은평구청",
+     "title": "은평구 인스타그램 감사 이벤트",
+     "official_url": "https://www.instagram.com/p/DhAIPLWkzs9/"
+    },
+    {
+     "organizer": "외교부",
+     "title": "외교부 SNS 콘텐츠 만족도 조사 설문 이벤트",
+     "official_url": "https://www.instagram.com/p/DhPXjVJEhRi/"
+    }
+   ]
+  },
+  {
    "key": "candidate:단말",
    "label": "단말",
    "keywords": [
@@ -3783,42 +4107,6 @@
    ]
   },
   {
-   "key": "candidate:대한민국",
-   "label": "대한민국",
-   "keywords": [
-    "대한민국"
-   ],
-   "event_count": 7,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "중소벤처기업부 주최, 중소기업기술정보진흥원·한국전파진흥협회 주관",
-     "title": "2026 지역 중소기업 숏폼 영상 공모전 「우리 지역 알짜 챔피언」",
-     "official_url": "https://m.smtech.go.kr/front/ifg/no/notice03_detail.do?bitmSeq=558226"
-    },
-    {
-     "organizer": "국가유산청",
-     "title": "국가유산 재난안전 공모전",
-     "official_url": "https://www.국가유산재난안전공모전.com/summary"
-    },
-    {
-     "organizer": "한국벤처투자(KVIC)",
-     "title": "2026년 한국벤처투자 「스타트업에 날개를!」 AI 숏폼영상 공모전",
-     "official_url": "https://www.kvic.or.kr/notice/kvic-notice/other-notice"
-    },
-    {
-     "organizer": "한국수산자원공단",
-     "title": "「어구는 돌아오는거야!」 영상·사진 공모전 영상 부문",
-     "official_url": "https://www.renet-contest.com/summary"
-    },
-    {
-     "organizer": "Mixtape(믹스테이프)",
-     "title": "믹스테이프로 마음 전하기",
-     "official_url": "https://www.instagram.com/p/Dg2u45-Bk6b/"
-    }
-   ]
-  },
-  {
    "key": "candidate:디자인",
    "label": "디자인",
    "keywords": [
@@ -3851,6 +4139,42 @@
      "organizer": "화이트샌즈",
      "title": "제2회 화이트샌즈 우양산 패턴 디자인 공모전",
      "official_url": "https://linkareer.com/activity/371829"
+    }
+   ]
+  },
+  {
+   "key": "candidate:명시",
+   "label": "명시",
+   "keywords": [
+    "명시"
+   ],
+   "event_count": 7,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "은평구청",
+     "title": "은평구 인스타그램 감사 이벤트",
+     "official_url": "https://www.instagram.com/p/DhAIPLWkzs9/"
+    },
+    {
+     "organizer": "이마트",
+     "title": "이마트 인스타그램 100만 팔로워 기념 100만 이마트 카트 이벤트",
+     "official_url": "https://www.instagram.com/p/DhHGVKLGLL_/"
+    },
+    {
+     "organizer": "킨도",
+     "title": "킨도의 꿈꾸는 소원트리 OPEN!",
+     "official_url": "https://www.instagram.com/p/DgeAaodnAka/"
+    },
+    {
+     "organizer": "하나카드",
+     "title": "하나카드 꽝없는 혜택 매주 2회 100% 당첨 랜덤박스",
+     "official_url": "https://m.hanacard.co.kr/MKEVT1010M.web?EVN_SEQ=7254"
+    },
+    {
+     "organizer": "쿠쿠(CUCKOO)",
+     "title": "#EVENT 김고메 님을 찾습니다!",
+     "official_url": "https://www.instagram.com/p/DhSHAGbmOGT/"
     }
    ]
   },
@@ -3963,6 +4287,42 @@
    ]
   },
   {
+   "key": "candidate:숙박권",
+   "label": "숙박권",
+   "keywords": [
+    "숙박권"
+   ],
+   "event_count": 7,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "CU",
+     "title": "CU 포켓CU 크리스마스 어드벤트 캘린더",
+     "official_url": "https://www.instagram.com/p/DgwPtuDvkLc/"
+    },
+    {
+     "organizer": "프린스 와이키키 한국사무소",
+     "title": "프린스 와이키키 홀리데이 선물 이벤트",
+     "official_url": "https://www.instagram.com/p/DhSJiiSxA0y/"
+    },
+    {
+     "organizer": "에어부산",
+     "title": "에어부산 2026 FINAL CALL 호텔 숙박권 경품",
+     "official_url": "https://www.instagram.com/p/DhPrpwunyz7/"
+    },
+    {
+     "organizer": "BMW 코리아",
+     "title": "BMW Premium Selection 12월 BPS 이달의 주인공",
+     "official_url": "https://bmwexperience.bmw.co.kr/ko/campaign/07ff0cd1-7ed5-48de-ba1f-73286b19f88d"
+    },
+    {
+     "organizer": "열무맨션",
+     "title": "열무맨션 강릉 1월 숙박권 이벤트",
+     "official_url": "https://www.instagram.com/p/DgtsxdCJ1U-/"
+    }
+   ]
+  },
+  {
    "key": "candidate:신한",
    "label": "신한",
    "keywords": [
@@ -3995,6 +4355,42 @@
      "organizer": "신한카드",
      "title": "최대 2만원 돌려받고 100만원 찬스! (생활요금 정기결제)",
      "official_url": "https://www.shinhancard.com/pconts/html/benefit/event/2014978_2239.html"
+    }
+   ]
+  },
+  {
+   "key": "candidate:연령",
+   "label": "연령",
+   "keywords": [
+    "연령"
+   ],
+   "event_count": 7,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "소담상회 with LOTTE ON",
+     "title": "화이트 크리스마스 YES/NO 맞히기 댓글 이벤트",
+     "official_url": "https://www.instagram.com/p/DhMe9oaMKmN/"
+    },
+    {
+     "organizer": "은평구청",
+     "title": "은평구 인스타그램 감사 이벤트",
+     "official_url": "https://www.instagram.com/p/DhAIPLWkzs9/"
+    },
+    {
+     "organizer": "킨도",
+     "title": "킨도의 꿈꾸는 소원트리 OPEN!",
+     "official_url": "https://www.instagram.com/p/DgeAaodnAka/"
+    },
+    {
+     "organizer": "대한씨름협회",
+     "title": "[구독&댓글 이벤트🎉] 내가 생각하는 씨름의 매력은🥹?",
+     "official_url": "https://www.youtube.com/watch?v=XeODkDEjG8k"
+    },
+    {
+     "organizer": "올리브영",
+     "title": "수능 OFF, 혜택 ON!",
+     "official_url": "https://corp.oliveyoung.com/ko/newsroom/editorial/365"
     }
    ]
   },
@@ -4143,6 +4539,42 @@
    ]
   },
   {
+   "key": "candidate:주제",
+   "label": "주제",
+   "keywords": [
+    "주제"
+   ],
+   "event_count": 7,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "국가유산청",
+     "title": "국가유산 재난안전 공모전",
+     "official_url": "https://www.국가유산재난안전공모전.com/summary"
+    },
+    {
+     "organizer": "LG유플러스",
+     "title": "[Simple. Lab Interview] EP. 07 스마트폰 AI부터 보이스피싱 예방까지, 어르신과 함께한 U+ 스마트폰 AI 교실 댓글 이벤트",
+     "official_url": "https://www.youtube.com/watch?v=0gV6LgqUE38"
+    },
+    {
+     "organizer": "대한씨름협회",
+     "title": "[구독&댓글 이벤트🎉] 내가 생각하는 씨름의 매력은🥹?",
+     "official_url": "https://www.youtube.com/watch?v=XeODkDEjG8k"
+    },
+    {
+     "organizer": "한국수산자원공단",
+     "title": "「어구는 돌아오는거야!」 영상·사진 공모전 영상 부문",
+     "official_url": "https://www.renet-contest.com/summary"
+    },
+    {
+     "organizer": "한국비파괴검사학회",
+     "title": "제2회 비파괴검사기술 쇼츠 영상 공모전",
+     "official_url": "https://ksnt.or.kr/UploadData/Editor/BBS1/202609/345A2A5A391040B4928981494E315C18.pdf"
+    }
+   ]
+  },
+  {
    "key": "candidate:직접",
    "label": "직접",
    "keywords": [
@@ -4215,38 +4647,38 @@
    ]
   },
   {
-   "key": "candidate:피드",
-   "label": "피드",
+   "key": "candidate:콘텐츠",
+   "label": "콘텐츠",
    "keywords": [
-    "피드"
+    "콘텐츠"
    ],
    "event_count": 7,
    "source": "auto",
    "examples": [
     {
-     "organizer": "아임보틀",
-     "title": "아임보틀 칭찬 이벤트",
-     "official_url": "https://www.instagram.com/p/DgGp_8HkyEf/"
+     "organizer": "충청북도",
+     "title": "충북 유튜브 BEST 콘텐츠 어워드 이벤트",
+     "official_url": "https://www.youtube.com/post/UgkxPy3BnLjHqmYzLJZKJl7LUbFmnZ4D-KIo"
     },
     {
-     "organizer": "엑스지미(XGIMI) 코리아",
-     "title": "엑스지미 크리스마스 리그램 이벤트",
-     "official_url": "https://www.instagram.com/p/DgfCsCwE7Mc/"
+     "organizer": "은평구청",
+     "title": "은평구 인스타그램 감사 이벤트",
+     "official_url": "https://www.instagram.com/p/DhAIPLWkzs9/"
     },
     {
-     "organizer": "베스트교육 호매실캠퍼스",
-     "title": "베스트교육 호매실캠퍼스 크리스마스 에어팟5 이벤트",
-     "official_url": "https://www.instagram.com/p/DhCrRrsB4un/"
+     "organizer": "진천군",
+     "title": "12월 진천군 SNS 친구맺는 날 EVENT",
+     "official_url": "https://www.instagram.com/p/DgtafvLySZm/"
     },
     {
-     "organizer": "YES24",
-     "title": "제24회 예스24 올해의 책 읽는 사이 후기 이벤트",
-     "official_url": "https://www.instagram.com/p/DgwPtoDiczQ/"
+     "organizer": "열무맨션",
+     "title": "열무맨션 강릉 1월 숙박권 이벤트",
+     "official_url": "https://www.instagram.com/p/DgtsxdCJ1U-/"
     },
     {
-     "organizer": "tvN",
-     "title": "tvN 20주년 즐거움 체크인 시청 인증 이벤트",
-     "official_url": "https://tvn.cjenm.com/ko/20tvN-Joy-Check-in/"
+     "organizer": "멜론(카카오엔터테인먼트)",
+     "title": "2026 연말결산 (멜론 스탬프 미션 이벤트)",
+     "official_url": "https://www.melon.com/event/detail.htm?eventId=38245&category=100065&keyword=&pageIndex=1"
     }
    ]
   },
@@ -4283,6 +4715,42 @@
      "organizer": "EBS스마트리스닝",
      "title": "EBS스마트리스닝 연말 럭키드로우",
      "official_url": "https://www.instagram.com/p/DhRkZWujsL8/"
+    }
+   ]
+  },
+  {
+   "key": "candidate:현금",
+   "label": "현금",
+   "keywords": [
+    "현금"
+   ],
+   "event_count": 7,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "넥슨(템빨: 오버기어드)·SK증권",
+     "title": "템빨: 오버기어드 X SK증권 인기 주식 추첨 이벤트",
+     "official_url": "https://temppal.nexon.com/event/in-progress/3586593"
+    },
+    {
+     "organizer": "SK증권·넥슨",
+     "title": "SK증권·넥슨 템빨: 오버기어드 인기주식 및 현금 증정 이벤트",
+     "official_url": "https://temppal.nexon.com/event/2026/stock"
+    },
+    {
+     "organizer": "프린스 와이키키 한국사무소",
+     "title": "프린스 와이키키 홀리데이 선물 이벤트",
+     "official_url": "https://www.instagram.com/p/DhSJiiSxA0y/"
+    },
+    {
+     "organizer": "SK스토아",
+     "title": "SK스토아 메가진 적립금 100만원 경품",
+     "official_url": "https://www.skstoa.com/plan/planshop/detail/2026083311"
+    },
+    {
+     "organizer": "신한투자증권",
+     "title": "신한투자증권 중개형ISA 신규·이전고객 최대 111만원 혜택",
+     "official_url": "https://www.instagram.com/p/DgJ1vmUn6gW/"
     }
    ]
   },
@@ -4431,110 +4899,38 @@
    ]
   },
   {
-   "key": "candidate:가고",
-   "label": "가고",
+   "key": "candidate:가입자",
+   "label": "가입자",
    "keywords": [
-    "가고"
+    "가입자"
    ],
    "event_count": 6,
    "source": "auto",
    "examples": [
     {
-     "organizer": "오늘의천안",
-     "title": "오늘의천안 첫 번째 크리스마스 이벤트",
-     "official_url": "https://www.instagram.com/p/DgxqXQczt0Q/"
+     "organizer": "미스찌언니",
+     "title": "미스찌언니(MISSZZIE) 12월 감사이벤트",
+     "official_url": "https://www.instagram.com/p/DgetSBSH81p/"
     },
     {
-     "organizer": "트리니티항공",
-     "title": "트리니티항공 자카르타 왕복 항공권 이벤트",
-     "official_url": "https://www.instagram.com/p/DgwWmIVEqTt/"
-    },
-    {
-     "organizer": "해태제과식품",
-     "title": "해태제과 윈터 체크인 여행 상품권 댓글 이벤트",
-     "official_url": "https://www.instagram.com/p/DhAGgYmmmpY/"
-    },
-    {
-     "organizer": "OONA 오오나트립",
-     "title": "오오나트립 마카오 5성급 호텔 2박 숙박권 이벤트",
-     "official_url": "https://www.instagram.com/p/DhLqtrjE4Y5/"
-    },
-    {
-     "organizer": "마이리얼트립·하와이 관광청",
-     "title": "마이리얼트립×하와이 관광청 2인 하와이 여행 이벤트",
-     "official_url": "https://www.instagram.com/p/DhPt0YMmNoQ/"
-    }
-   ]
-  },
-  {
-   "key": "candidate:가장",
-   "label": "가장",
-   "keywords": [
-    "가장"
-   ],
-   "event_count": 6,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "한양증권",
-     "title": "한양증권 하이 시그널(HY SIGNAL)",
-     "official_url": "https://www.instagram.com/p/DhRR6Bmk5WQ/"
-    },
-    {
-     "organizer": "휘닉스 호텔앤드리조트",
-     "title": "휘닉스 호텔앤드리조트 최애 프렌즈 뽑기 숙박권 이벤트",
-     "official_url": "https://www.instagram.com/p/DgzW7T0Eh6O/"
-    },
-    {
-     "organizer": "한화자산운용 (PLUS ETF)",
-     "title": "한화자산운용 실전!연금상담소 기말고사 이벤트",
-     "official_url": "https://www.instagram.com/p/Dg7FP-hk-lc/"
-    },
-    {
-     "organizer": "진천군",
-     "title": "12월 진천군 SNS 친구맺는 날 EVENT",
-     "official_url": "https://www.instagram.com/p/DgtafvLySZm/"
+     "organizer": "우정사업본부(우체국 알뜰폰)",
+     "title": "우체국 알뜰폰 신규 가입 이벤트 '통신비는 가볍게, 연말혜택은 풍성하게'",
+     "official_url": "https://www.instagram.com/p/DhCZdPgSuqe/"
     },
     {
      "organizer": "이야기모바일",
      "title": "이야기모바일 12월 친구추천 1위 여행상품권 이벤트",
      "official_url": "https://www.eyagi.co.kr/shop/board/evt_notice_view.php?no=621"
-    }
-   ]
-  },
-  {
-   "key": "candidate:거주자",
-   "label": "거주자",
-   "keywords": [
-    "거주자"
-   ],
-   "event_count": 6,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "오늘의천안",
-     "title": "오늘의천안 첫 번째 크리스마스 이벤트",
-     "official_url": "https://www.instagram.com/p/DgxqXQczt0Q/"
     },
     {
-     "organizer": "부산광역시",
-     "title": "[연말정산 막차 찬스] 2026 부산 고향사랑기부 연말 이벤트",
-     "official_url": "https://www.ilovegohyang.go.kr/featured/eventDetail.html?pages=6219"
+     "organizer": "메가스터디",
+     "title": "메가스터디 신규가입 꽝 없는 선물 뽑기",
+     "official_url": "https://m.megastudy.net/mobile/smart/event/2026/m_1201_nw35610/main.asp"
     },
     {
-     "organizer": "에스엠 욕실리모델링",
-     "title": "전주 에스엠 욕실리모델링 연말 고객 감사 이벤트",
-     "official_url": "https://www.daangn.com/kr/business-post/2026-%EC%97%B0%EB%A7%90-%EA%B3%A0%EA%B0%9D-%EA%B0%AC%EC%82%AC-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EC%A3%BC%EC%9D%98%EA%B3%B5-%EC%B0%BE%EC%8A%B5%EB%8B%88%EB%8B%A4-qo89wb6uuged/"
-    },
-    {
-     "organizer": "진에어",
-     "title": "통합 진에어 항공기 디자인 & 기내 음원 공모전",
-     "official_url": "https://www.instagram.com/p/DguHgpDFihx/"
-    },
-    {
-     "organizer": "어크로스(GenRank.com)",
-     "title": "GenRank.com 개발·영상 공모전 2027",
-     "official_url": "https://www.genrank.com/ko-kr/contest"
+     "organizer": "MSI",
+     "title": "MSI Christmas 2026 – Play, Win & Explore Holiday Deals (The Gingerbread House)",
+     "official_url": "https://www.msi.com/Landing/2026-merry-christmas"
     }
    ]
   },
@@ -4575,38 +4971,38 @@
    ]
   },
   {
-   "key": "candidate:네이버",
-   "label": "네이버",
+   "key": "candidate:교환",
+   "label": "교환",
    "keywords": [
-    "네이버"
+    "교환"
    ],
    "event_count": 6,
    "source": "auto",
    "examples": [
     {
-     "organizer": "웰퍼니쳐",
-     "title": "웰퍼니쳐 크리스마스에 소파를 선물로 이벤트",
-     "official_url": "https://www.instagram.com/p/DhCKdrDk5s7/"
+     "organizer": "넥센타이어",
+     "title": "넥센타이어 강남 미디어 윈터페스타 SNS 인증 이벤트",
+     "official_url": "https://www.instagram.com/p/DgewkS7PuJn/"
     },
     {
-     "organizer": "KTX매거진",
-     "title": "KTX매거진 독자 설문 조사 이벤트",
-     "official_url": "https://www.instagram.com/p/DgXG1Laj5I0/"
+     "organizer": "프린스 와이키키 한국사무소",
+     "title": "프린스 와이키키 홀리데이 선물 이벤트",
+     "official_url": "https://www.instagram.com/p/DhSJiiSxA0y/"
     },
     {
-     "organizer": "레스틸렌",
-     "title": "레스틸렌 차주영 검색 그랜드 하얏트 서울 숙박권 이벤트",
-     "official_url": "https://www.instagram.com/p/Dgyoo9uTJSV/"
+     "organizer": "현대카드·대한항공",
+     "title": "대한항공카드 누적 40만원 이용 시 런던·푸켓 왕복 항공권 추첨",
+     "official_url": "https://www.hyundaicard.com/cpb/ev/CPBEV0101_06.hc?bnftWebEvntCd=R41053&searchWord="
     },
     {
-     "organizer": "외교부",
-     "title": "외교부 SNS 콘텐츠 만족도 조사 설문 이벤트",
-     "official_url": "https://www.instagram.com/p/DhPXjVJEhRi/"
+     "organizer": "LUNATALK(루나톡)",
+     "title": "LUNATALK 크리스마스 이벤트 RTX 5080 특별 추첨",
+     "official_url": "https://lunatalk.chat/b/v/notice/581"
     },
     {
-     "organizer": "올웨이즈샤브",
-     "title": "올웨이즈샤브 산타가 두고간 럭키박스 연말 경품 이벤트",
-     "official_url": "https://www.instagram.com/p/Dgz5Yg7SKoP/"
+     "organizer": "MSI",
+     "title": "MSI Christmas 2026 – Play, Win & Explore Holiday Deals (The Gingerbread House)",
+     "official_url": "https://www.msi.com/Landing/2026-merry-christmas"
     }
    ]
   },
@@ -4643,42 +5039,6 @@
      "organizer": "평창관광문화재단",
      "title": "평창관광문화재단 인스타그램 1만 팔로워 달성 기념 이벤트",
      "official_url": "https://www.instagram.com/p/DhPizJEkreX/"
-    }
-   ]
-  },
-  {
-   "key": "candidate:누른다",
-   "label": "누른다",
-   "keywords": [
-    "누른다"
-   ],
-   "event_count": 6,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "GS25",
-     "title": "GS25 Google Play 기프트카드 경품 이벤트",
-     "official_url": "https://www.instagram.com/p/DhCwLnZh12F/"
-    },
-    {
-     "organizer": "모인",
-     "title": "연말 남은 한도 송금 이벤트｜12월 500만 원 이상 송금하고 백화점 상품권 추첨 받자!",
-     "official_url": "https://www.themoin.com/blog/%eb%aa%a8%ec%9d%b8-%ec%97%b0%eb%a7%90-%eb%82%a8%ec%9d%80-%ed%95%9c%eb%8f%84-%ec%86%a1%ea%b8%88-%ec%9d%b4%eb%b2%a4%ed%8a%b8/"
-    },
-    {
-     "organizer": "워너비홈케어",
-     "title": "워너비홈케어 연말맞이 팔로우 이벤트",
-     "official_url": "https://www.instagram.com/p/Dgr9mQutTLm/"
-    },
-    {
-     "organizer": "웰리스에어",
-     "title": "웰리스에어 WADU-03 사전예약 소문내기 이벤트",
-     "official_url": "https://www.instagram.com/p/DgoNB5Fk72n/"
-    },
-    {
-     "organizer": "줄눈워크",
-     "title": "줄눈워크 팔로워 1,000명 성원 이벤트",
-     "official_url": "https://www.instagram.com/reel/DghnLCGSA4u/"
     }
    ]
   },
@@ -5007,42 +5367,6 @@
    ]
   },
   {
-   "key": "candidate:숙박권",
-   "label": "숙박권",
-   "keywords": [
-    "숙박권"
-   ],
-   "event_count": 6,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "CU",
-     "title": "CU 포켓CU 크리스마스 어드벤트 캘린더",
-     "official_url": "https://www.instagram.com/p/DgwPtuDvkLc/"
-    },
-    {
-     "organizer": "에어부산",
-     "title": "에어부산 2026 FINAL CALL 호텔 숙박권 경품",
-     "official_url": "https://www.instagram.com/p/DhPrpwunyz7/"
-    },
-    {
-     "organizer": "BMW 코리아",
-     "title": "BMW Premium Selection 12월 BPS 이달의 주인공",
-     "official_url": "https://bmwexperience.bmw.co.kr/ko/campaign/07ff0cd1-7ed5-48de-ba1f-73286b19f88d"
-    },
-    {
-     "organizer": "열무맨션",
-     "title": "열무맨션 강릉 1월 숙박권 이벤트",
-     "official_url": "https://www.instagram.com/p/DgtsxdCJ1U-/"
-    },
-    {
-     "organizer": "평창관광문화재단",
-     "title": "평창관광문화재단 인스타그램 1만 팔로워 달성 기념 이벤트",
-     "official_url": "https://www.instagram.com/p/DhPizJEkreX/"
-    }
-   ]
-  },
-  {
    "key": "candidate:순입금액",
    "label": "순입금액",
    "keywords": [
@@ -5223,42 +5547,6 @@
    ]
   },
   {
-   "key": "candidate:임직원",
-   "label": "임직원",
-   "keywords": [
-    "임직원"
-   ],
-   "event_count": 6,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "중소벤처기업부 주최, 중소기업기술정보진흥원·한국전파진흥협회 주관",
-     "title": "2026 지역 중소기업 숏폼 영상 공모전 「우리 지역 알짜 챔피언」",
-     "official_url": "https://m.smtech.go.kr/front/ifg/no/notice03_detail.do?bitmSeq=558226"
-    },
-    {
-     "organizer": "미래에셋증권",
-     "title": "개인연금 입금 이벤트 - 타사 연금 가져오기/ISA 연금 전환",
-     "official_url": "https://digital.securities.miraeasset.com/personal-pension/"
-    },
-    {
-     "organizer": "키움증권",
-     "title": "연금저축 연말혜택 페스타",
-     "official_url": "https://www.kiwoom.com/e/wm/event/evtUserEC260073View"
-    },
-    {
-     "organizer": "키움증권",
-     "title": "최대 502만원+삼전·닉스 드림! 중개형 ISA 혜자 이벤트 시즌3",
-     "official_url": "https://www.kiwoom.com/e/m/common/event/VIngEventView"
-    },
-    {
-     "organizer": "LG유플러스",
-     "title": "LG U+ 인터넷+IPTV 직장인 BIG FESTA 경품 추첨",
-     "official_url": "https://www.lguplus.com/benefit-event/lifecare/home/81609"
-    }
-   ]
-  },
-  {
    "key": "candidate:전용",
    "label": "전용",
    "keywords": [
@@ -5327,42 +5615,6 @@
      "organizer": "제주특별자치도",
      "title": "제주특별자치도 고향사랑기부 그랜드하얏트 숙박권 추첨 이벤트",
      "official_url": "https://www.ilovegohyang.go.kr/featured/eventDetail.html?pages=6123"
-    }
-   ]
-  },
-  {
-   "key": "candidate:주제",
-   "label": "주제",
-   "keywords": [
-    "주제"
-   ],
-   "event_count": 6,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "국가유산청",
-     "title": "국가유산 재난안전 공모전",
-     "official_url": "https://www.국가유산재난안전공모전.com/summary"
-    },
-    {
-     "organizer": "대한씨름협회",
-     "title": "[구독&댓글 이벤트🎉] 내가 생각하는 씨름의 매력은🥹?",
-     "official_url": "https://www.youtube.com/watch?v=XeODkDEjG8k"
-    },
-    {
-     "organizer": "한국수산자원공단",
-     "title": "「어구는 돌아오는거야!」 영상·사진 공모전 영상 부문",
-     "official_url": "https://www.renet-contest.com/summary"
-    },
-    {
-     "organizer": "한국비파괴검사학회",
-     "title": "제2회 비파괴검사기술 쇼츠 영상 공모전",
-     "official_url": "https://ksnt.or.kr/UploadData/Editor/BBS1/202609/345A2A5A391040B4928981494E315C18.pdf"
-    },
-    {
-     "organizer": "한국표준과학연구원(KRISS)",
-     "title": "2027 KRISS 60초 숏폼 공모전 「측정으로 소개해요」",
-     "official_url": "https://www.kriss.re.kr/board.es?mid=a10503000000&bid=0002&list_no=63973&act=view"
     }
    ]
   },
@@ -5547,42 +5799,6 @@
    ]
   },
   {
-   "key": "candidate:콘텐츠",
-   "label": "콘텐츠",
-   "keywords": [
-    "콘텐츠"
-   ],
-   "event_count": 6,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "충청북도",
-     "title": "충북 유튜브 BEST 콘텐츠 어워드 이벤트",
-     "official_url": "https://www.youtube.com/post/UgkxPy3BnLjHqmYzLJZKJl7LUbFmnZ4D-KIo"
-    },
-    {
-     "organizer": "진천군",
-     "title": "12월 진천군 SNS 친구맺는 날 EVENT",
-     "official_url": "https://www.instagram.com/p/DgtafvLySZm/"
-    },
-    {
-     "organizer": "열무맨션",
-     "title": "열무맨션 강릉 1월 숙박권 이벤트",
-     "official_url": "https://www.instagram.com/p/DgtsxdCJ1U-/"
-    },
-    {
-     "organizer": "멜론(카카오엔터테인먼트)",
-     "title": "2026 연말결산 (멜론 스탬프 미션 이벤트)",
-     "official_url": "https://www.melon.com/event/detail.htm?eventId=38245&category=100065&keyword=&pageIndex=1"
-    },
-    {
-     "organizer": "엘리하이(메가스터디교육)",
-     "title": "엘리하이 비포&애프터 인증샷 순금 골드바 이벤트",
-     "official_url": "https://junior.mbest.co.kr/pub_event/event/00000876/"
-    }
-   ]
-  },
-  {
    "key": "candidate:표기",
    "label": "표기",
    "keywords": [
@@ -5651,42 +5867,6 @@
      "organizer": "쿠팡페이",
      "title": "쿠팡 와우카드 3주년 고객 감사 경품 행사",
      "official_url": "https://news.coupang.com/archives/69418/"
-    }
-   ]
-  },
-  {
-   "key": "candidate:현금",
-   "label": "현금",
-   "keywords": [
-    "현금"
-   ],
-   "event_count": 6,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "넥슨(템빨: 오버기어드)·SK증권",
-     "title": "템빨: 오버기어드 X SK증권 인기 주식 추첨 이벤트",
-     "official_url": "https://temppal.nexon.com/event/in-progress/3586593"
-    },
-    {
-     "organizer": "SK증권·넥슨",
-     "title": "SK증권·넥슨 템빨: 오버기어드 인기주식 및 현금 증정 이벤트",
-     "official_url": "https://temppal.nexon.com/event/2026/stock"
-    },
-    {
-     "organizer": "SK스토아",
-     "title": "SK스토아 메가진 적립금 100만원 경품",
-     "official_url": "https://www.skstoa.com/plan/planshop/detail/2026083311"
-    },
-    {
-     "organizer": "신한투자증권",
-     "title": "신한투자증권 중개형ISA 신규·이전고객 최대 111만원 혜택",
-     "official_url": "https://www.instagram.com/p/DgJ1vmUn6gW/"
-    },
-    {
-     "organizer": "키움증권",
-     "title": "최대 502만원+삼전·닉스 드림! 중개형 ISA 혜자 이벤트 시즌3",
-     "official_url": "https://www.kiwoom.com/e/m/common/event/VIngEventView"
     }
    ]
   },
@@ -5939,78 +6119,6 @@
      "organizer": "엘리하이(메가스터디교육)",
      "title": "엘리하이 비포&애프터 인증샷 순금 골드바 이벤트",
      "official_url": "https://junior.mbest.co.kr/pub_event/event/00000876/"
-    }
-   ]
-  },
-  {
-   "key": "candidate:가입자",
-   "label": "가입자",
-   "keywords": [
-    "가입자"
-   ],
-   "event_count": 5,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "미스찌언니",
-     "title": "미스찌언니(MISSZZIE) 12월 감사이벤트",
-     "official_url": "https://www.instagram.com/p/DgetSBSH81p/"
-    },
-    {
-     "organizer": "우정사업본부(우체국 알뜰폰)",
-     "title": "우체국 알뜰폰 신규 가입 이벤트 '통신비는 가볍게, 연말혜택은 풍성하게'",
-     "official_url": "https://www.instagram.com/p/DhCZdPgSuqe/"
-    },
-    {
-     "organizer": "이야기모바일",
-     "title": "이야기모바일 12월 친구추천 1위 여행상품권 이벤트",
-     "official_url": "https://www.eyagi.co.kr/shop/board/evt_notice_view.php?no=621"
-    },
-    {
-     "organizer": "메가스터디",
-     "title": "메가스터디 신규가입 꽝 없는 선물 뽑기",
-     "official_url": "https://m.megastudy.net/mobile/smart/event/2026/m_1201_nw35610/main.asp"
-    },
-    {
-     "organizer": "스피킹맥스",
-     "title": "스피킹맥스 돈이 되는 학습 스페셜 추첨 - 항공권 지원금 130만원",
-     "official_url": "https://ra.speakingmax.com/DA/landing/nc2368/index.html?_NC=2368"
-    }
-   ]
-  },
-  {
-   "key": "candidate:가족",
-   "label": "가족",
-   "keywords": [
-    "가족"
-   ],
-   "event_count": 5,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "코아스",
-     "title": "코아스 Merry KOAS-MAS 에테르 의자 이벤트",
-     "official_url": "https://www.instagram.com/p/DhCYKgBiN88/"
-    },
-    {
-     "organizer": "파세오(PASEO)",
-     "title": "파세오 12월 팔로워 감사 이벤트",
-     "official_url": "https://www.instagram.com/p/Dg9LEscAujs/"
-    },
-    {
-     "organizer": "현대카드·대한항공",
-     "title": "대한항공카드 누적 40만원 이용 시 런던·푸켓 왕복 항공권 추첨",
-     "official_url": "https://www.hyundaicard.com/cpb/ev/CPBEV0101_06.hc?bnftWebEvntCd=R41053&searchWord="
-    },
-    {
-     "organizer": "이야기모바일",
-     "title": "이야기모바일 12월 친구추천 1위 여행상품권 이벤트",
-     "official_url": "https://www.eyagi.co.kr/shop/board/evt_notice_view.php?no=621"
-    },
-    {
-     "organizer": "신한카드",
-     "title": "최대 2만원 돌려받고 100만원 찬스! (생활요금 정기결제)",
-     "official_url": "https://www.shinhancard.com/pconts/html/benefit/event/2014978_2239.html"
     }
    ]
   },
@@ -6551,42 +6659,6 @@
      "organizer": "카카오뱅크",
      "title": "카카오뱅크 트래블 체크카드 출시 기념 이벤트",
      "official_url": "https://kakaobankcontent.com/services/campaigns/2612-travel"
-    }
-   ]
-  },
-  {
-   "key": "candidate:연령",
-   "label": "연령",
-   "keywords": [
-    "연령"
-   ],
-   "event_count": 5,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "소담상회 with LOTTE ON",
-     "title": "화이트 크리스마스 YES/NO 맞히기 댓글 이벤트",
-     "official_url": "https://www.instagram.com/p/DhMe9oaMKmN/"
-    },
-    {
-     "organizer": "대한씨름협회",
-     "title": "[구독&댓글 이벤트🎉] 내가 생각하는 씨름의 매력은🥹?",
-     "official_url": "https://www.youtube.com/watch?v=XeODkDEjG8k"
-    },
-    {
-     "organizer": "올리브영",
-     "title": "수능 OFF, 혜택 ON!",
-     "official_url": "https://corp.oliveyoung.com/ko/newsroom/editorial/365"
-    },
-    {
-     "organizer": "상상인",
-     "title": "2027년 상상인 신춘문예 공모",
-     "official_url": "https://jaemisupil.com/board_qtxR89/94988"
-    },
-    {
-     "organizer": "SK텔레콤",
-     "title": "SKT T로밍 여행일정 등록 이벤트",
-     "official_url": "https://troaming-event.co.kr/mytrip"
     }
    ]
   },
@@ -7426,37 +7498,6 @@
    ]
   },
   {
-   "key": "candidate:교환",
-   "label": "교환",
-   "keywords": [
-    "교환"
-   ],
-   "event_count": 4,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "넥센타이어",
-     "title": "넥센타이어 강남 미디어 윈터페스타 SNS 인증 이벤트",
-     "official_url": "https://www.instagram.com/p/DgewkS7PuJn/"
-    },
-    {
-     "organizer": "현대카드·대한항공",
-     "title": "대한항공카드 누적 40만원 이용 시 런던·푸켓 왕복 항공권 추첨",
-     "official_url": "https://www.hyundaicard.com/cpb/ev/CPBEV0101_06.hc?bnftWebEvntCd=R41053&searchWord="
-    },
-    {
-     "organizer": "LUNATALK(루나톡)",
-     "title": "LUNATALK 크리스마스 이벤트 RTX 5080 특별 추첨",
-     "official_url": "https://lunatalk.chat/b/v/notice/581"
-    },
-    {
-     "organizer": "넥슨",
-     "title": "넥슨 오버워치 그랜드 갈라 2026: 허드슨의 탐정 수첩",
-     "official_url": "https://overwatch.nexon.com/event/s6-gate"
-    }
-   ]
-  },
-  {
    "key": "candidate:국내주식",
    "label": "국내주식",
    "keywords": [
@@ -7794,37 +7835,6 @@
      "organizer": "일룸(퍼시스그룹)",
      "title": "일룸 영업사원 변우석과 지금 책상 쓰러 갑니다 AI 참여 이벤트",
      "official_url": "https://iloom-desk-run.com/"
-    }
-   ]
-  },
-  {
-   "key": "candidate:명시",
-   "label": "명시",
-   "keywords": [
-    "명시"
-   ],
-   "event_count": 4,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "이마트",
-     "title": "이마트 인스타그램 100만 팔로워 기념 100만 이마트 카트 이벤트",
-     "official_url": "https://www.instagram.com/p/DhHGVKLGLL_/"
-    },
-    {
-     "organizer": "하나카드",
-     "title": "하나카드 꽝없는 혜택 매주 2회 100% 당첨 랜덤박스",
-     "official_url": "https://m.hanacard.co.kr/MKEVT1010M.web?EVN_SEQ=7254"
-    },
-    {
-     "organizer": "양산도·화담장어",
-     "title": "양산도·화담장어 전 지점 연말 고객감사 이벤트",
-     "official_url": "https://www.instagram.com/p/DgE0QJCkoqZ/"
-    },
-    {
-     "organizer": "한진트래블",
-     "title": "한진트래블 2026 트래블 아카이브 '산타의 선물보따리' 경품 이벤트",
-     "official_url": "https://www.instagram.com/p/DhNBJbknUve/"
     }
    ]
   },
@@ -8321,6 +8331,68 @@
      "organizer": "메가스터디",
      "title": "메가스터디 장유리 한국사 첫 만남 댓글 이벤트",
      "official_url": "https://www.megastudy.net/teacher_v2/t_promotion/202612_pr/1215_khs_jyr/main.asp"
+    }
+   ]
+  },
+  {
+   "key": "candidate:소비자",
+   "label": "소비자",
+   "keywords": [
+    "소비자"
+   ],
+   "event_count": 4,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "마켓보로(CJ프레시웨이 식봄)",
+     "title": "2026 우리가게 식봄 연말 결산",
+     "official_url": "https://www.foodspring.co.kr/event/2612_yearend"
+    },
+    {
+     "organizer": "코지마 공식 제주직영점(코지마안마의자 제주갤러리)",
+     "title": "코지마 제주갤러리 2026 연말 감사 이벤트 노바X 구매·렌탈 하이팝 증정",
+     "official_url": "https://www.instagram.com/p/Dg4i2s4ERNM/"
+    },
+    {
+     "organizer": "MSI",
+     "title": "MSI Christmas 2026 – Play, Win & Explore Holiday Deals (The Gingerbread House)",
+     "official_url": "https://www.msi.com/Landing/2026-merry-christmas"
+    },
+    {
+     "organizer": "롯데웰푸드",
+     "title": "10명의 악당 칸쵸를 찾아라!",
+     "official_url": "https://kancho-event.com"
+    }
+   ]
+  },
+  {
+   "key": "candidate:소원",
+   "label": "소원",
+   "keywords": [
+    "소원"
+   ],
+   "event_count": 4,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "킨도",
+     "title": "킨도의 꿈꾸는 소원트리 OPEN!",
+     "official_url": "https://www.instagram.com/p/DgeAaodnAka/"
+    },
+    {
+     "organizer": "EDIFIER 코리아·C.E.dot",
+     "title": "EDIFIER x C.E.dot 크리스마스 콜라보 Giveaway",
+     "official_url": "https://www.instagram.com/p/Dg_idHcGIYV/"
+    },
+    {
+     "organizer": "카드고릴라",
+     "title": "카드고릴라 누적 방문자 1억 명 돌파 기념 새해 소원 댓글 이벤트 (골드바 1돈)",
+     "official_url": "https://www.instagram.com/p/Dg9qD2Wn931/"
+    },
+    {
+     "organizer": "밀리의서재",
+     "title": "밀리의서재 해피 북 이어 2027 이북리더기 이벤트",
+     "official_url": "https://www.millie.co.kr/v4/event/happy-book-year?book=6112076&letter=f9lme9mp"
     }
    ]
   },
@@ -9007,6 +9079,37 @@
    ]
   },
   {
+   "key": "candidate:최종",
+   "label": "최종",
+   "keywords": [
+    "최종"
+   ],
+   "event_count": 4,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "KT에스테이트·유니크굿컴퍼니",
+     "title": "KT에스테이트·유니크굿컴퍼니 '환상 탐정단: Episode 1. 산타 실종 사건' AI 방탈출 경품",
+     "official_url": "https://business.realworld.to/blog/42c18b2e-ed60-81e5-9cf6-e7651bb47785"
+    },
+    {
+     "organizer": "신한카드/LG전자",
+     "title": "LGE.COM 플러스 서비스 캐시백 이벤트",
+     "official_url": "https://www.lge.co.kr/benefits/card-discount"
+    },
+    {
+     "organizer": "MSI",
+     "title": "MSI Christmas 2026 – Play, Win & Explore Holiday Deals (The Gingerbread House)",
+     "official_url": "https://www.msi.com/Landing/2026-merry-christmas"
+    },
+    {
+     "organizer": "고신대학교",
+     "title": "2026 고신대 수시 지원자 이벤트",
+     "official_url": "https://www.kosin.ac.kr/myw/index.php?pCode=MN9000040&mode=view&idx=47185"
+    }
+   ]
+  },
+  {
    "key": "candidate:출금",
    "label": "출금",
    "keywords": [
@@ -9034,6 +9137,37 @@
      "organizer": "KB증권",
      "title": "중개형ISA 순입금(이전) 이벤트 시즌1",
      "official_url": "https://etcimg.kbsec.com/html/design/20261112140216/notice.html"
+    }
+   ]
+  },
+  {
+   "key": "candidate:태그해",
+   "label": "태그해",
+   "keywords": [
+    "태그해"
+   ],
+   "event_count": 4,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "파세오(PASEO)",
+     "title": "파세오 12월 팔로워 감사 이벤트",
+     "official_url": "https://www.instagram.com/p/Dg9LEscAujs/"
+    },
+    {
+     "organizer": "킨도",
+     "title": "킨도의 꿈꾸는 소원트리 OPEN!",
+     "official_url": "https://www.instagram.com/p/DgeAaodnAka/"
+    },
+    {
+     "organizer": "한국건강증진개발원·보건복지부",
+     "title": "금연 구독 PLUS 나만의 금연 구독 찾기 테스트 이벤트",
+     "official_url": "https://www.instagram.com/p/DgroB1HyM2z/"
+    },
+    {
+     "organizer": "밀리의서재",
+     "title": "밀리의서재 해피 북 이어 2027 이북리더기 이벤트",
+     "official_url": "https://www.millie.co.kr/v4/event/happy-book-year?book=6112076&letter=f9lme9mp"
     }
    ]
   },
@@ -9096,6 +9230,37 @@
      "organizer": "모나리자(파세오)",
      "title": "PASEO 브랜드 패키지 디자인 공모전",
      "official_url": "https://www.instagram.com/p/DhMYAynAgNL/"
+    }
+   ]
+  },
+  {
+   "key": "candidate:한국",
+   "label": "한국",
+   "keywords": [
+    "한국"
+   ],
+   "event_count": 4,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "프린스 와이키키 한국사무소",
+     "title": "프린스 와이키키 홀리데이 선물 이벤트",
+     "official_url": "https://www.instagram.com/p/DhSJiiSxA0y/"
+    },
+    {
+     "organizer": "MSI",
+     "title": "MSI Christmas 2026 – Play, Win & Explore Holiday Deals (The Gingerbread House)",
+     "official_url": "https://www.msi.com/Landing/2026-merry-christmas"
+    },
+    {
+     "organizer": "필리핀항공 한국지사",
+     "title": "필리핀항공 Tag & Go to the Philippines 항공권 증정 이벤트",
+     "official_url": "https://www.instagram.com/p/DghHqDNCHDk/"
+    },
+    {
+     "organizer": "마이리얼트립·하와이 관광청",
+     "title": "마이리얼트립×하와이 관광청 2인 하와이 여행 이벤트",
+     "official_url": "https://www.instagram.com/p/DhPt0YMmNoQ/"
     }
    ]
   },
@@ -10899,6 +11064,32 @@
    ]
   },
   {
+   "key": "candidate:설명",
+   "label": "설명",
+   "keywords": [
+    "설명"
+   ],
+   "event_count": 3,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "LG유플러스",
+     "title": "[Simple. Lab Interview] EP. 07 스마트폰 AI부터 보이스피싱 예방까지, 어르신과 함께한 U+ 스마트폰 AI 교실 댓글 이벤트",
+     "official_url": "https://www.youtube.com/watch?v=0gV6LgqUE38"
+    },
+    {
+     "organizer": "종로구의회",
+     "title": "종로구의회 홍보 캐릭터 공모전",
+     "official_url": "https://council.jongno.go.kr/council/bbs/BBSMSTR_000000000524/view.do?menuNo=400039&nttId=244196"
+    },
+    {
+     "organizer": "어크로스(GenRank.com)",
+     "title": "GenRank.com 개발·영상 공모전 2027",
+     "official_url": "https://www.genrank.com/ko-kr/contest"
+    }
+   ]
+  },
+  {
    "key": "candidate:성인",
    "label": "성인",
    "keywords": [
@@ -10947,58 +11138,6 @@
      "organizer": "한국표준과학연구원(KRISS)",
      "title": "2027 KRISS 60초 숏폼 공모전 「측정으로 소개해요」",
      "official_url": "https://www.kriss.re.kr/board.es?mid=a10503000000&bid=0002&list_no=63973&act=view"
-    }
-   ]
-  },
-  {
-   "key": "candidate:소비자",
-   "label": "소비자",
-   "keywords": [
-    "소비자"
-   ],
-   "event_count": 3,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "마켓보로(CJ프레시웨이 식봄)",
-     "title": "2026 우리가게 식봄 연말 결산",
-     "official_url": "https://www.foodspring.co.kr/event/2612_yearend"
-    },
-    {
-     "organizer": "코지마 공식 제주직영점(코지마안마의자 제주갤러리)",
-     "title": "코지마 제주갤러리 2026 연말 감사 이벤트 노바X 구매·렌탈 하이팝 증정",
-     "official_url": "https://www.instagram.com/p/Dg4i2s4ERNM/"
-    },
-    {
-     "organizer": "롯데웰푸드",
-     "title": "10명의 악당 칸쵸를 찾아라!",
-     "official_url": "https://kancho-event.com"
-    }
-   ]
-  },
-  {
-   "key": "candidate:소원",
-   "label": "소원",
-   "keywords": [
-    "소원"
-   ],
-   "event_count": 3,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "EDIFIER 코리아·C.E.dot",
-     "title": "EDIFIER x C.E.dot 크리스마스 콜라보 Giveaway",
-     "official_url": "https://www.instagram.com/p/Dg_idHcGIYV/"
-    },
-    {
-     "organizer": "카드고릴라",
-     "title": "카드고릴라 누적 방문자 1억 명 돌파 기념 새해 소원 댓글 이벤트 (골드바 1돈)",
-     "official_url": "https://www.instagram.com/p/Dg9qD2Wn931/"
-    },
-    {
-     "organizer": "밀리의서재",
-     "title": "밀리의서재 해피 북 이어 2027 이북리더기 이벤트",
-     "official_url": "https://www.millie.co.kr/v4/event/happy-book-year?book=6112076&letter=f9lme9mp"
     }
    ]
   },
@@ -12121,32 +12260,6 @@
    ]
   },
   {
-   "key": "candidate:최종",
-   "label": "최종",
-   "keywords": [
-    "최종"
-   ],
-   "event_count": 3,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "KT에스테이트·유니크굿컴퍼니",
-     "title": "KT에스테이트·유니크굿컴퍼니 '환상 탐정단: Episode 1. 산타 실종 사건' AI 방탈출 경품",
-     "official_url": "https://business.realworld.to/blog/42c18b2e-ed60-81e5-9cf6-e7651bb47785"
-    },
-    {
-     "organizer": "신한카드/LG전자",
-     "title": "LGE.COM 플러스 서비스 캐시백 이벤트",
-     "official_url": "https://www.lge.co.kr/benefits/card-discount"
-    },
-    {
-     "organizer": "고신대학교",
-     "title": "2026 고신대 수시 지원자 이벤트",
-     "official_url": "https://www.kosin.ac.kr/myw/index.php?pCode=MN9000040&mode=view&idx=47185"
-    }
-   ]
-  },
-  {
    "key": "candidate:추첨권",
    "label": "추첨권",
    "keywords": [
@@ -12329,32 +12442,6 @@
    ]
   },
   {
-   "key": "candidate:태그해",
-   "label": "태그해",
-   "keywords": [
-    "태그해"
-   ],
-   "event_count": 3,
-   "source": "auto",
-   "examples": [
-    {
-     "organizer": "파세오(PASEO)",
-     "title": "파세오 12월 팔로워 감사 이벤트",
-     "official_url": "https://www.instagram.com/p/Dg9LEscAujs/"
-    },
-    {
-     "organizer": "한국건강증진개발원·보건복지부",
-     "title": "금연 구독 PLUS 나만의 금연 구독 찾기 테스트 이벤트",
-     "official_url": "https://www.instagram.com/p/DgroB1HyM2z/"
-    },
-    {
-     "organizer": "밀리의서재",
-     "title": "밀리의서재 해피 북 이어 2027 이북리더기 이벤트",
-     "official_url": "https://www.millie.co.kr/v4/event/happy-book-year?book=6112076&letter=f9lme9mp"
-    }
-   ]
-  },
-  {
    "key": "candidate:테스트",
    "label": "테스트",
    "keywords": [
@@ -12377,6 +12464,32 @@
      "organizer": "고신대학교",
      "title": "2026 고신대 수시 지원자 이벤트",
      "official_url": "https://www.kosin.ac.kr/myw/index.php?pCode=MN9000040&mode=view&idx=47185"
+    }
+   ]
+  },
+  {
+   "key": "candidate:투숙",
+   "label": "투숙",
+   "keywords": [
+    "투숙"
+   ],
+   "event_count": 3,
+   "source": "auto",
+   "examples": [
+    {
+     "organizer": "프린스 와이키키 한국사무소",
+     "title": "프린스 와이키키 홀리데이 선물 이벤트",
+     "official_url": "https://www.instagram.com/p/DhSJiiSxA0y/"
+    },
+    {
+     "organizer": "호텔락희광양",
+     "title": "호텔락희광양과 함께하는 소원카드 이벤트",
+     "official_url": "https://www.hotellackyae.com/design/subpage/community.php?table=UT1668479985&mode=view&id=171&page=1"
+    },
+    {
+     "organizer": "거제 프래밀리 풀빌라 & 호텔",
+     "title": "거제 프래밀리 풀빌라 & 호텔×NOMCARRIER 2027년 첫 여행 경품",
+     "official_url": "https://www.instagram.com/p/Dg97LS3EzhY/"
     }
    ]
   },
