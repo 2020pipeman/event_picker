@@ -75,3 +75,5 @@ export default{async fetch(req,env){
 }}
 
 // redeploy
+
+// redeploy admin
