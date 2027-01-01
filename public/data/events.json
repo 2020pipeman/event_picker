@@ -1880,7 +1880,7 @@
    "start_at": "2026-12-15",
    "deadline_at": "2027-01-11",
    "deadline_precision": "exact",
-   "announcement_at": null,
+   "announcement_at": "2027-01-23",
    "announcement_note": "",
    "winner_url": "",
    "logo_domain": "www.instagram.com",
@@ -2767,10 +2767,11 @@
    "official_url": "https://www.genrank.com/ko-kr/contest",
    "eligibility_summary": "만 14세 이상 국내 거주자(국적 무관), GenRank.com 운영사 임직원과 가족 제외",
    "participation_summary": [
-    "개인 또는 2~4인 팀으로 개발·영상 트랙 중 참여할 트랙을 골라 참가 등록하기 (팀은 대표 계정으로 등록·제출, 두 트랙 동시 참가 가능, 트랙마다 1작품)",
-    "개발 트랙은 GenRank.com API를 쓴 앱·웹 서비스·게임·봇을 만들어 누구나 쓸 수 있게 배포하고 화면에 출처를 표기한 뒤, 배포 주소·GitHub 공개 저장소 커밋 주소·공개 시연 영상 주소·작품 이름과 설명 제출하기",
-    "영상 트랙은 GenRank.com이 나오는 영상 1편을 만들어 필수 해시태그를 달아 공개 게시하고(인스타그램이면 지정 계정 태그, 데이터 사용 시 출처 표기), 공개 영상 주소·Google 드라이브 원본 영상 주소·작품 이름과 설명 제출하기",
-    "마감 전까지 몇 번이든 다시 제출해 작품 수정하기"
+    "참가 등록에서 개발 트랙·영상 트랙 중 참가할 트랙 고르기(두 트랙 동시 참가 가능, 트랙마다 1작품)",
+    "개발 트랙 참가 시 GenRank.com API를 쓴 앱·웹 서비스·게임·봇을 만들어 누구나 쓸 수 있게 배포하기",
+    "개발 트랙 작품의 배포 주소, GitHub 공개 저장소 커밋 주소, 공개 시연 영상 주소, 작품 이름·설명을 제출하기(화면에 출처: GenRank.com 표기)",
+    "영상 트랙 참가 시 GenRank.com이 나오는 영상 1편을 만들어 필수 해시태그를 달아 공개로 게시하기",
+    "영상 트랙 작품의 공개 영상 주소, Google 드라이브 원본 영상 주소, 작품 이름·설명을 제출하기(제출한 작품은 마감 전까지 몇 번이든 다시 제출 가능)"
    ],
    "prerequisite_tags": [
     "만 14세 이상"
@@ -12937,7 +12938,7 @@
    "prizes": [
     {
      "rank_label": null,
-     "prize_name": "현금 최대 300만원 확인불가",
+     "prize_name": "현금 최대 300만원",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
@@ -12957,7 +12958,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "국내주식 평생 수수료 혜택 확인불가",
+     "prize_name": "국내주식 평생 수수료 혜택",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
@@ -13178,7 +13179,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "불멍히터 확인불가",
+     "prize_name": "불멍히터",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
@@ -13188,7 +13189,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "방한세트 확인불가",
+     "prize_name": "방한세트",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
@@ -13198,7 +13199,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "핸드워머 확인불가",
+     "prize_name": "핸드워머",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
@@ -13208,7 +13209,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "장갑 확인불가",
+     "prize_name": "장갑",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
@@ -13218,7 +13219,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "의림지쌀 500g 확인불가",
+     "prize_name": "의림지쌀 500g",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
@@ -13228,7 +13229,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "별도 보물찾기·의림지 추첨권 확인불가",
+     "prize_name": "별도 보물찾기·의림지 추첨권",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
@@ -13432,7 +13433,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "디올 립글로우 SET 인원 미공지",
+     "prize_name": "디올 립글로우 SET",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
@@ -13442,7 +13443,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "올리브영 또는 백화점 상품권 인원 미공지 금액 미공지",
+     "prize_name": "올리브영 또는 백화점 상품권",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
@@ -20505,7 +20506,7 @@
    "eligibility_summary": "만 19세 이상",
    "participation_summary": [
     "오프에고 공식 인스타그램 팔로우하기",
-    "이 게시물에 오프에고 모델 이름 남기기"
+    "이벤트 게시물에 오프에고 모델 이름 남기기"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -20746,10 +20747,10 @@
     },
     {
      "rank_label": null,
-     "prize_name": "골드플러스 멤버십 업그레이드(오프라인점 최대 15% 할인, 혜택 수령일로부터 1년간 유지) 조건 충족자 전원 가액 미표시",
+     "prize_name": "골드플러스 멤버십 업그레이드(오프라인점 최대 15% 할인, 혜택 수령일로부터 1년간 유지)",
      "prize_type": "other",
      "quantity": null,
-     "quantity_text": null,
+     "quantity_text": "조건 충족자 전원",
      "face_value_krw": null,
      "estimated_market_value_krw": null,
      "selection_method": null
