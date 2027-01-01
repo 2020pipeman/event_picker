@@ -1,6 +1,6 @@
 {
  "source": "admin export 2027-01-01 (ibenteu-db-gwanrija)",
- "count": 106,
+ "count": 105,
  "events": [
   {
    "dedupe_key": "kr-20261223-7848b59f363e5613",
@@ -20766,122 +20766,6 @@
     },
     {
      "key": "sns_post:comment",
-     "value": 1
-    },
-    {
-     "key": "invite:not_required",
-     "value": 1
-    },
-    {
-     "key": "share_boost:none",
-     "value": 1
-    },
-    {
-     "key": "new_signup_required:not_required",
-     "value": 1
-    },
-    {
-     "key": "transfer_required:not_required",
-     "value": 1
-    }
-   ]
-  },
-  {
-   "dedupe_key": "evt_20270101_7026cbe5741f0eb5",
-   "added_at": "2027-01-01",
-   "title": "SentBe–Kumari Bank New Year Promotion 2027",
-   "organizer": "Kumari Bank Limited, SentBe Remittance(대한민국)",
-   "category": "",
-   "event_type": "draw",
-   "start_at": "2027-01-01",
-   "deadline_at": "2027-03-31",
-   "deadline_precision": "day",
-   "announcement_at": null,
-   "announcement_note": "",
-   "winner_url": "",
-   "logo_domain": "www.kumaribank.com",
-   "logo_url": "",
-   "official_url": "http://www.kumaribank.com/offers/sentbe-kumari-bank-offer",
-   "eligibility_summary": "대한민국에서 네팔로 송금하는 고객",
-   "participation_summary": [
-    "행사 기간 중 SentBe로 대한민국에서 네팔로 송금해 누적 거래액 부문에 참여하기",
-    "건당 100,000원 이상으로 여러 번 송금해 거래 건수 부문에 참여하기",
-    "건당 1,000,000원 이상 송금해 iPhone 18 Pro 럭키드로우에 응모하기",
-    "SentBe 앱에 신규 가입하고 1,000,000원 이상 송금해 AirPods 럭키드로우에 응모하기"
-   ],
-   "prerequisite_tags": [],
-   "max_prize_value_krw": 1990000,
-   "confidence_score": null,
-   "needs_detail_check": false,
-   "prizes": [
-    {
-     "rank_label": null,
-     "prize_name": "iPhone 18 Pro",
-     "prize_type": "other",
-     "quantity": 3,
-     "quantity_text": null,
-     "face_value_krw": 1990000,
-     "estimated_market_value_krw": 1990000,
-     "selection_method": null
-    },
-    {
-     "rank_label": null,
-     "prize_name": "AirPods",
-     "prize_type": "other",
-     "quantity": 5,
-     "quantity_text": null,
-     "face_value_krw": 199000,
-     "estimated_market_value_krw": 199000,
-     "selection_method": null
-    }
-   ],
-   "conditions": [],
-   "resource_estimate": null,
-   "feature_candidates": [],
-   "features": {
-    "top_value": "199만원",
-    "guaranteed": "없음",
-    "repeat": "반복가능",
-    "additional_spend": "지출발생, 수단변경",
-    "locked": "없음",
-    "visit": "불필요",
-    "sns_post": "불필요",
-    "invite": "불필요",
-    "share_boost": "없음",
-    "new_signup_required": "필수아님",
-    "transfer_required": "필수아님"
-   },
-   "feature_inputs": [
-    {
-     "key": "top_value:100_500",
-     "value": 1
-    },
-    {
-     "key": "guaranteed:no",
-     "value": 1
-    },
-    {
-     "key": "repeat:optional",
-     "value": 1
-    },
-    {
-     "key": "additional_spend:extra",
-     "value": 1
-    },
-    {
-     "key": "additional_spend:substitute",
-     "value": 1
-    },
-    {
-     "key": "locked:no",
-     "value": 1
-    },
-    {
-     "key": "visit:not_required",
-     "value": 1
-    },
-    {
-     "key": "sns_post:not_required",
      "value": 1
     },
     {
