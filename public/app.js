@@ -1,5 +1,7 @@
-// 1단계: 로그인 없음. 사용자 상태는 localStorage에만 저장한다.
-// 2단계에서 Supabase Auth + user_event_states 동기화로 교체한다.
+// 사용자 상태는 localStorage에 저장하고, 로그인하면 /api/profile로
+// 동기화한다(auth.js). 특성 11개 가중치는 저장하지 않고 분류 스냅샷
+// (learning.classifications)을 weight-learning.js 규칙으로 재생해 만든다.
+const WL = window.RudolppuWeights;
 const LS_KEY = "event-service-v1";
 const LS_BACKUP_KEY = "event-service-v1-backup";
 const TABS = [["pending","검토 대기"],["joined","참여 완료"],["thinking","고민중"],
@@ -12,10 +14,19 @@ let serverJoinedCards = {};
 let ui = { tab: "pending", search: "", sort: "taste", interestOnly: false, cashEditorOpen: false, addingInterest: false, settingsRendered: false, expandedPrizes: new Set() };
 let me = load();
 let settingsDraft = null;
+// 가중치 학습 설정: 기본값은 관리자 DB 현재 값과 같고, 로드 뒤
+// /api/weight-settings에서 관리자 설정을 받아 교체한다.
+let weightSettings = { ...WL.DEFAULT_SETTINGS };
+let featureWeights = {};
+recomputeLearning();
 ui.sort = hasTasteBasis() ? "taste" : "prize";
 function emptyLearning() {
-  return { version: 1, weights: {}, eligibility: {}, snapshots: {}, tasteAutoText: "",
-           personalFeatures: [] };
+  // classifications: { [eventId]: { state, inputs, eligibilityTags, order } }
+  // inputs는 분류 당시 feature_inputs 스냅샷이라 이벤트가 목록에서
+  // 사라져도 가중치 재생에 남는다. eligibility는 classifications에서
+  // 파생해 다시 계산하므로 저장본은 캐시일 뿐이다.
+  return { version: 2, classifications: {}, eligibility: {}, tasteAutoText: "",
+           personalFeatures: [], historySeededAt: null };
 }
 function normalizeProfile(saved) {
   const base = fresh();
@@ -31,16 +42,33 @@ function normalizeProfile(saved) {
   saved.cash.enabled = Boolean(saved.cash.enabled);
   saved.cash.min = Number(saved.cash.min) || null;
   saved.cash.cats = Array.isArray(saved.cash.cats) ? saved.cash.cats : base.cash.cats;
-  const learning = saved.learning && typeof saved.learning === "object" ? saved.learning : emptyLearning();
-  learning.version = 1;
-  learning.weights = learning.weights && typeof learning.weights === "object" ? learning.weights : {};
-  learning.eligibility = learning.eligibility && typeof learning.eligibility === "object" ? learning.eligibility : {};
-  learning.snapshots = learning.snapshots && typeof learning.snapshots === "object" ? learning.snapshots : {};
-  if (typeof learning.tasteAutoText !== "string") learning.tasteAutoText = "";
-  learning.personalFeatures = Array.isArray(learning.personalFeatures)
-    ? learning.personalFeatures.filter((f) => f && f.key && f.label
+  const rawLearning = saved.learning && typeof saved.learning === "object" ? saved.learning : {};
+  const learning = emptyLearning();
+  // 옛 형식(version 1)의 canonical 특징 가중치(weights·snapshots 기여분)는
+  // 특성 11개 가중치와 같은 내용을 두 번 세므로 버린다. 분류 상태(states)와
+  // 참여불가 자격 태그는 ensureClassificationSnapshots가 스냅샷으로 옮긴다.
+  learning.legacySnapshots = rawLearning.snapshots && typeof rawLearning.snapshots === "object"
+    ? rawLearning.snapshots : {};
+  const classifications = rawLearning.classifications
+    && typeof rawLearning.classifications === "object" ? rawLearning.classifications : {};
+  for (const [id, row] of Object.entries(classifications)) {
+    if (!row || typeof row !== "object" || !row.state) continue;
+    learning.classifications[id] = {
+      state: String(row.state),
+      inputs: WL.validInputs(row.inputs),
+      eligibilityTags: Array.isArray(row.eligibilityTags)
+        ? row.eligibilityTags.filter((t) => typeof t === "string" && t) : [],
+      order: Number(row.order) || 0,
+    };
+  }
+  learning.eligibility = rawLearning.eligibility && typeof rawLearning.eligibility === "object"
+    ? rawLearning.eligibility : {};
+  if (typeof rawLearning.tasteAutoText === "string") learning.tasteAutoText = rawLearning.tasteAutoText;
+  learning.personalFeatures = Array.isArray(rawLearning.personalFeatures)
+    ? rawLearning.personalFeatures.filter((f) => f && f.key && f.label
         && Array.isArray(f.keywords) && f.keywords.length)
     : [];
+  learning.historySeededAt = rawLearning.historySeededAt || null;
   saved.learning = learning;
   return saved;
 }
@@ -76,6 +104,7 @@ window.addEventListener("storage", (ev) => {
     const saved = JSON.parse(ev.newValue);
     if (saved && typeof saved === "object") {
       me = normalizeProfile(saved);
+      recomputeLearning();
       if (typeof rebuildEvents === "function" && publicEvents.length) rebuildEvents();
       if (typeof render === "function" && events.length) render();
     }
@@ -158,11 +187,10 @@ function cashMatch(e) {
     return (p.face_value_krw || named || 0) >= me.cash.min;
   });
 }
-// 분류 누적 학습: 이벤트가 목록에서 사라져도 분류 당시의 특징 스냅샷과
-// 가중치가 사용자 프로필에 남는다. 참여 불가는 취향이 아니라 자격 제한으로 분리한다.
-const featureCache = new Map();
-const PRIZE_TYPE_LABELS = { cash: "현금 경품", gift_card: "상품권 경품", points: "포인트 경품",
-  cashback: "캐시백 경품", product: "실물 경품", travel: "여행 경품", other: "기타 경품" };
+// 분류 누적 학습: 이벤트가 목록에서 사라져도 분류 당시 feature_inputs
+// 스냅샷이 사용자 프로필에 남아 가중치 재생에 쓰인다. 참여 불가는
+// 취향이 아니라 자격 제한으로 분리한다.
+const personalFeatureCache = new Map();
 // 새 특징 자동 추가: 내 취향 문장에서 기존 고정 특징으로 설명되지 않는
 // 관점을 개인 특징으로 만들어 프로필에 저장한다. 이후 이벤트 텍스트에
 // 해당 키워드가 있으면 일치율 근거와 분류 누적 학습에 함께 반영된다.
@@ -177,6 +205,11 @@ const KNOWN_FEATURE_TOKENS = new Set([
   "항상", "기본", "기본적으로", "대체로", "주로", "특히", "가능하면", "되도록", "원해요",
   "좋아요", "싫어요", "선호해요", "피하고", "싶어요", "하고", "싶다", "좋다", "싫다", "피한다",
   "좋아", "끝나", "부담스러울", "어려워요", "어렵다", "힘들어요", "귀찮아요", "불편해요", "제외", "말고",
+  // 특성 11개 명칭·선택지: 자동 생성 취향 문장에 들어가는 말이라 개인
+  // 특징으로 다시 뽑히면 특성 가중치와 이중 계산된다.
+  "최고가액", "전원지급", "반복필수", "반복가능", "반복불가", "지출발생", "수단변경",
+  "묶이는", "방문필수", "게시물작성", "초대필수", "확률상승", "상승가능", "신규가입필수",
+  "신규필수", "타사이동필수", "이동필수", "필수아님", "불필요", "만원", "미만", "이상",
 ]);
 const TASTE_NEGATIVE_RE = /(싫|피하|부담|어렵|힘들|귀찮|불편|제외|말고|안\s*하|하지\s*않|없으면|없는\s*(것|참여|이벤트)|원하지\s*않|불가|못\s*하|안\s*됨|해당\s*없)/;
 const TASTE_POSITIVE_RE = /(좋|선호|관심|원해|하고\s*싶|즐기|자주|많이)/;
@@ -219,7 +252,7 @@ function syncPersonalFeatures(text = me.tasteText) {
     createdAt: previous.get(f.key)?.createdAt || now,
     updatedAt: now,
   }));
-  if (JSON.stringify(me.learning.personalFeatures) !== before) featureCache.clear();
+  if (JSON.stringify(me.learning.personalFeatures) !== before) personalFeatureCache.clear();
   return me.learning.personalFeatures;
 }
 function eventSearchText(e) {
@@ -230,115 +263,41 @@ function eventSearchText(e) {
     ...(e.feature_candidates || []).flatMap((f) => [f.label, ...(f.keywords || [])]),
   ].filter(Boolean).join(" ").toLowerCase();
 }
-function canonicalFeatures(e) {
-  if (featureCache.has(e.dedupe_key)) return featureCache.get(e.dedupe_key);
-  const r = e.resource_estimate || {};
-  const out = [];
-  const add = (key, label, kind, scale = 1) => {
-    if (!out.some((f) => f.key === key)) out.push({ key, label, kind, scale });
-  };
-  if (!r.visit_required && (r.minutes_max || 999) <= 10) add("short_online", "온라인에서 짧게 끝나는 참여", "absence", 0.62);
-  if (!r.upfront_spend_krw) add("no_spend", "추가 지출 없는 참여", "absence", 0.55);
-  if (!r.locked_amount_krw) add("no_locked", "자산 이동이나 잔고 유지가 없는 참여", "absence", 0.55);
-  if (!r.new_account_required && !r.new_card_required) add("no_new_financial", "신규 계좌·카드 발급이 없는 참여", "absence", 0.55);
-  if (!r.sns_public_required) add("no_public_sns", "공개 SNS 게시가 없는 참여", "absence", 0.5);
-  if (!r.visit_required) add("no_visit", "오프라인 방문이 없는 참여", "absence", 0.5);
-  if (r.upfront_spend_krw > 0) add("spend", "추가 지출", "burden", 0.95);
-  if (r.locked_amount_krw > 0) add("locked", "묶이는 돈·자산 이동", "burden", 1);
-  if (r.new_account_required) add("new_account", "신규 계좌 개설", "burden", 0.95);
-  if (r.new_card_required) add("new_card", "신규 카드 발급", "burden", 0.95);
-  if (r.sns_public_required) add("public_sns", "공개 SNS 게시", "burden", 0.9);
-  if (r.visit_required) add("visit", "오프라인 방문", "burden", 0.9);
-  if (r.repeat_required) add("repeat", "반복 참여", "burden", 0.75);
-  if ((r.minutes_max || 0) > 30) add("long_time", "30분 초과 소요", "burden", 0.7);
-  if ((r.privacy_level || 0) >= 4) add("privacy", "높은 수준의 개인정보 제출", "burden", 0.85);
-  const actionText = [...(e.participation_summary || []),
-    ...(e.conditions || []).map((c) => c.title || "")].join(" ");
-  const actions = [
-    ["friend_invite", "친구 초대", /친구\s*(초대|추천|태그)|지인\s*(초대|추천)/],
-    ["share", "공유 참여", /공유|리그램|스토리\s*공유/],
-    ["comment", "댓글 참여", /댓글/],
-    ["follow", "팔로우·구독 참여", /팔로우|구독|친구\s*추가/],
-    ["quiz", "퀴즈 참여", /퀴즈|정답/],
-    ["survey", "설문·투표 참여", /설문|투표|만족도/],
-    ["purchase", "구매·결제 참여", /구매|결제|주문/],
-    ["app_install", "앱 설치 참여", /앱\s*(설치|다운로드)|어플\s*(설치|다운로드)/],
-    ["signup", "회원가입 참여", /회원\s*가입|가입\s*후/],
-    ["submit_proof", "인증·제출 참여", /인증|캡처|스크린샷|제출|업로드/],
-  ];
-  actions.forEach(([key, label, pattern]) => {
-    if (pattern.test(actionText)) add(key, label, "action", 0.82);
-  });
-  if (e.category) add(`category:${e.category}`, `${e.category} 이벤트`, "category", 0.68);
-  [...new Set((e.prizes || []).map((p) => p.prize_type).filter(Boolean))].forEach((type) =>
-    add(`prize_type:${type}`, PRIZE_TYPE_LABELS[type] || `${type} 경품`, "prize", 0.68));
-  if (e.organizer) add(`organizer:${e.organizer}`, `${e.organizer} 이벤트`, "organizer", 0.42);
-  // 데이터 변환 단계에서 반복 키워드로 추출된 특징 후보도 학습 대상이다.
-  (e.feature_candidates || []).forEach((candidate) => {
-    if (!candidate?.key || !candidate?.label) return;
-    out.push({ key: candidate.key, label: candidate.label, kind: "candidate",
-               scale: 0.6, keywords: candidate.keywords || [candidate.label] });
-  });
+// 주관식 취향에서 뽑은 개인 특징 중 이 이벤트 텍스트에 나타나는 것만.
+// 특성 11개에 없는 관점이라 일치율에 따로 더한다(가중치 학습 대상은 아님).
+function personalFeaturesForEvent(e) {
+  const personal = me.learning.personalFeatures || [];
+  if (!personal.length) return [];
+  if (personalFeatureCache.has(e.dedupe_key)) return personalFeatureCache.get(e.dedupe_key);
   const haystack = eventSearchText(e);
-  (me.learning.personalFeatures || []).forEach((feature) => {
-    if ((feature.keywords || []).some((k) => k && haystack.includes(String(k).toLowerCase()))) {
-      out.push({ key: feature.key, label: feature.label, kind: "personal",
-                 scale: 0.82, polarity: feature.polarity || 1,
-                 keywords: feature.keywords });
-    }
-  });
-  // 같은 key가 후보와 개인 특징으로 겹치면 개인 특징을 우선한다.
-  const deduped = [...new Map(out.map((f) => [f.key, f])).values()];
-  featureCache.set(e.dedupe_key, deduped);
-  return deduped;
+  const found = personal.filter((feature) =>
+    (feature.keywords || []).some((k) => k && haystack.includes(String(k).toLowerCase())));
+  personalFeatureCache.set(e.dedupe_key, found);
+  return found;
 }
-const STATE_SIGNALS = {
-  joined: { signal: 1, evidence: 1 },
-  thinking: { signal: 0.38, evidence: 0.5 },
-  not_interested: { signal: -0.85, evidence: 1 },
-  cannot_join: { signal: 0, evidence: 0 },
-};
-function signalDirection(state, feature) {
-  if (state === "joined" || state === "thinking") return feature.kind === "burden" ? 0.28 : 1;
-  if (state === "not_interested") {
-    if (feature.kind === "absence") return 0;
-    return ["category", "prize", "organizer"].includes(feature.kind) ? 0.65 : 1;
-  }
-  return 0;
-}
-function reverseSnapshot(snapshot) {
-  Object.entries(snapshot.contributions || {}).forEach(([key, delta]) => {
-    const weight = me.learning.weights[key];
-    if (!weight) return;
-    weight.score -= delta;
-    weight.evidence -= snapshot.evidence?.[key] || 0;
-    if (delta > 0) weight.positive -= snapshot.evidence?.[key] || 0;
-    if (delta < 0) weight.negative -= snapshot.evidence?.[key] || 0;
-    if (Math.abs(weight.score) < 1e-9 && weight.evidence <= 1e-9) delete me.learning.weights[key];
-    else {
-      weight.evidence = Math.max(0, weight.evidence);
-      weight.positive = Math.max(0, weight.positive);
-      weight.negative = Math.max(0, weight.negative);
-    }
+// 분류 스냅샷 전체를 재생해 특성 가중치와 자격 제한 누적을 다시 만든다.
+// 가중치 계산은 weight-learning.js 한곳에서만 한다.
+function recomputeLearning() {
+  featureWeights = WL.replayWeights(me.learning.classifications, weightSettings).weights;
+  const eligibility = {};
+  Object.values(me.learning.classifications).forEach((row) => {
+    if (row.state !== "cannot_join") return;
+    (row.eligibilityTags || []).forEach((tag) => {
+      const item = eligibility[tag] || { label: tag, count: 0 };
+      item.count += 1;
+      eligibility[tag] = item;
+    });
   });
-  (snapshot.eligibilityTags || []).forEach((tag) => {
-    const item = me.learning.eligibility[tag];
-    if (!item) return;
-    item.count -= 1;
-    if (item.count <= 0) delete me.learning.eligibility[tag];
-  });
+  me.learning.eligibility = eligibility;
 }
 function applyClassification(e, nextState) {
   if (!e?.dedupe_key) return;
   const id = e.dedupe_key;
-  const previous = me.learning.snapshots[id];
-  if (previous) {
-    reverseSnapshot(previous);
-    delete me.learning.snapshots[id];
-  }
   if (!nextState) {
     delete me.states[id];
     delete me.joinedCards[id];
+    delete me.learning.classifications[id];
+    recomputeLearning();
     return;
   }
   me.states[id] = nextState;
@@ -351,73 +310,121 @@ function applyClassification(e, nextState) {
   } else {
     delete me.joinedCards[id];
   }
-  const features = canonicalFeatures(e);
-  const eligibilityTags = nextState === "cannot_join" ? [...new Set(e.prerequisite_tags || [])] : [];
-  const snapshot = {
-    dedupeKey: id, title: e.title || "", organizer: e.organizer || "", category: e.category || "",
-    state: nextState, classifiedAt: new Date().toISOString(),
-    features: features.map(({ key, label, kind }) => ({ key, label, kind })),
-    eligibilityTags, contributions: {}, evidence: {},
+  const previous = me.learning.classifications[id];
+  me.learning.classifications[id] = {
+    state: nextState,
+    // 판단불가·빈 특성은 feature_inputs에 없어 학습에서 건너뛴다.
+    inputs: WL.validInputs(e.feature_inputs),
+    eligibilityTags: nextState === "cannot_join"
+      ? [...new Set(e.prerequisite_tags || [])] : [],
+    // 재생 순서는 처음 분류한 시각 기준(관리자 이력 first_seen_at과 동일).
+    order: previous?.order || Date.now(),
   };
-  const config = STATE_SIGNALS[nextState] || { signal: 0, evidence: 0 };
-  features.forEach((feature) => {
-    const direction = signalDirection(nextState, feature);
-    if (!direction || !config.signal) return;
-    const prior = me.learning.weights[feature.key]?.evidence || 0;
-    // 표본이 적을 때는 작게, 같은 특징이 반복될수록 한 번의 변화폭도 커진다.
-    const confidence = 0.38 + 0.62 * (1 - Math.exp(-prior / 2.5));
-    const delta = config.signal * direction * feature.scale * confidence;
-    const evidence = config.evidence * direction;
-    snapshot.contributions[feature.key] = delta;
-    snapshot.evidence[feature.key] = evidence;
-    const weight = me.learning.weights[feature.key] || {
-      label: feature.label, kind: feature.kind, score: 0, evidence: 0, positive: 0, negative: 0,
-    };
-    weight.label = feature.label;
-    weight.kind = feature.kind;
-    weight.score += delta;
-    weight.evidence += evidence;
-    if (delta > 0) weight.positive += evidence;
-    if (delta < 0) weight.negative += evidence;
-    me.learning.weights[feature.key] = weight;
-  });
-  eligibilityTags.forEach((tag) => {
-    const item = me.learning.eligibility[tag] || { label: tag, count: 0, lastSeenAt: null };
-    item.count += 1;
-    item.lastSeenAt = snapshot.classifiedAt;
-    me.learning.eligibility[tag] = item;
-  });
-  me.learning.snapshots[id] = snapshot;
+  recomputeLearning();
 }
-function reconcileLearningSnapshots() {
+// 기존 분류(states)에 스냅샷이 없으면 지금 목록·참여완료 카드의
+// feature_inputs로 채운다. 목록에서 사라진 이벤트는 입력 없이 남겨
+// 학습에서 건너뛰고, 관리자 이력 시드(mergeHistorySeed)가 채운다.
+function ensureClassificationSnapshots() {
   let changed = false;
-  Object.keys(me.learning.snapshots).forEach((id) => {
-    if (!me.states[id]) {
-      reverseSnapshot(me.learning.snapshots[id]);
-      delete me.learning.snapshots[id];
-      changed = true;
+  const legacy = me.learning.legacySnapshots || {};
+  Object.entries(me.states).forEach(([id, state]) => {
+    const existing = me.learning.classifications[id];
+    if (existing && existing.state === state && existing.inputs.length) return;
+    const event = events.find((e) => e.dedupe_key === id);
+    const inputs = WL.validInputs(event?.feature_inputs
+      || me.joinedCards[id]?.feature_inputs);
+    if (existing && existing.state === state && !inputs.length) return;
+    const legacyRow = legacy[id];
+    me.learning.classifications[id] = {
+      state,
+      inputs: inputs.length ? inputs : (existing?.inputs || []),
+      eligibilityTags: state === "cannot_join"
+        ? [...new Set([...(event?.prerequisite_tags || []),
+            ...(legacyRow?.eligibilityTags || []),
+            ...(existing?.eligibilityTags || [])])]
+        : [],
+      order: existing?.order
+        || Date.parse(legacyRow?.classifiedAt || "") || 0,
+    };
+    changed = true;
+  });
+  // 상태가 사라진 스냅샷은 학습에 남기지 않는다.
+  Object.keys(me.learning.classifications).forEach((id) => {
+    if (!me.states[id]) { delete me.learning.classifications[id]; changed = true; }
+  });
+  if (me.learning.legacySnapshots) {
+    delete me.learning.legacySnapshots;
+    changed = true;
+  }
+  if (changed) { recomputeLearning(); save(); }
+  return changed;
+}
+// 관리자 분류 이력 시드 병합(로그인 시 1회). 상용 프로필에 스냅샷이
+// 없던 기존 분류의 feature_inputs를 채워 처음부터 가중치에 반영한다.
+// 이미 분류한 적 있는 프로필은 현재 상태(states)를 기준으로 입력만
+// 채우고, 빈 프로필(새 기기 첫 로그인 등)은 상태까지 받아온다.
+// 한 번 병합하면 historySeededAt을 남겨, 이후 분류 취소가 시드로
+// 되살아나지 않게 한다.
+function mergeHistorySeed(items) {
+  if (!Array.isArray(items) || !items.length || me.learning.historySeededAt) return false;
+  const adoptStates = !Object.keys(me.states).length;
+  let changed = false;
+  items.forEach((item) => {
+    const id = String(item?.event_key || "");
+    const state = String(item?.state || "");
+    if (!id || !["joined", "thinking", "not_interested", "cannot_join"].includes(state)) return;
+    if (adoptStates) {
+      if (!me.states[id]) { me.states[id] = state; changed = true; }
+    } else if (!me.states[id]) return; // 지금은 분류 안 한 건은 되살리지 않는다
+    const existing = me.learning.classifications[id];
+    const inputs = WL.validInputs(item.inputs);
+    if (existing && existing.inputs.length) return;
+    me.learning.classifications[id] = {
+      state: me.states[id],
+      inputs,
+      eligibilityTags: existing?.eligibilityTags || [],
+      order: existing?.order || Number(item.first_seen_at) || 0,
+    };
+    changed = true;
+  });
+  me.learning.historySeededAt = new Date().toISOString();
+  recomputeLearning();
+  save();
+  return changed;
+}
+// 관리자 '가중치 관리' 설정과 기존 분류 이력 시드를 받아온다.
+// 설정은 로그인 여부와 무관하게 받고(숫자 설정뿐), 시드는 로그인
+// 회원 본인 것만 받는다. 실패하면 기본 설정·로컬 스냅샷으로 진행한다.
+async function loadWeightSettingsAndSeed() {
+  try {
+    const res = await fetch("/api/weight-settings");
+    if (res.ok) {
+      const data = await res.json();
+      const settings = WL.validateSettings(data?.settings);
+      if (settings) { weightSettings = settings; recomputeLearning(); }
     }
-  });
-  events
-    .filter((e) => me.states[e.dedupe_key] && me.learning.snapshots[e.dedupe_key]?.state !== me.states[e.dedupe_key])
-    .sort((a, b) => String(a.deadline_at).localeCompare(String(b.deadline_at)))
-    .forEach((e) => { applyClassification(e, me.states[e.dedupe_key]); changed = true; });
-  if (changed) save();
+  } catch { /* 기본 설정 유지 */ }
+  if (!me.learning.historySeededAt) {
+    try {
+      const res = await fetch("/api/me/history-seed");
+      if (res.ok) {
+        const data = await res.json();
+        if (mergeHistorySeed(data?.items)) {
+          rebuildEvents();
+          if (!ui.sortChosen && hasTasteBasis()) ui.sort = "taste";
+        }
+      }
+    } catch { /* 비로그인 등: 시드 없이 진행 */ }
+  }
+  if (events.length) render();
 }
-function learnedFactors(e) {
-  return canonicalFeatures(e).flatMap((feature) => {
-    const weight = me.learning.weights[feature.key];
-    if (!weight || Math.abs(weight.score) < 0.03) return [];
-    const delta = 9 * Math.tanh(weight.score / 2.2);
-    return Math.abs(delta) >= 0.35 ? [{ label: feature.label, delta, learned: true }] : [];
-  });
-}
-// 내 취향 일치율: 중립 50%에서 시작. 당첨 인원은 반영하지 않고,
-// 공유 시 확률 상승은 기본 감점 0이다.
+// 내 취향 일치율의 근거가 있는지. 신규·비로그인 유저는 근거가 없어
+// 배지가 없고 기본 정렬이 경품 큰 순이다. 당첨 인원은 반영하지 않는다.
 function hasTasteBasis() {
   return Boolean((me.tasteText || "").trim() || me.interests.length || me.cash.enabled
     || (me.learning.personalFeatures || []).length
-    || Object.values(me.learning.weights).some((w) => Math.abs(w.score) > 0.03)
+    || WL.hasFeatureWeights(featureWeights)
     || Object.values(me.learning.eligibility || {}).some((item) => (item?.count || 0) > 0));
 }
 const ELIGIBILITY_GENERIC_TOKENS = new Set([
@@ -460,48 +467,20 @@ function eligibilityPenaltyFactors(e) {
   });
 }
 function tasteScore(e) {
-  if (!hasTasteBasis()) return { pct: 50, positive: [], negative: [], hasBasis: false };
-  let score = 50; const factorMap = new Map();
-  const add = (label, delta) => {
-    score += delta;
-    factorMap.set(label, (factorMap.get(label) || 0) + delta);
-  };
-  if (interestMatch(e)) add("관심 경품", 25);
-  if (cashMatch(e)) add("현금성 경품", 20);
-  const r = e.resource_estimate || {};
-  if (r.upfront_spend_krw > 0) add("추가 지출", -8);
-  if (r.locked_amount_krw > 0) add("묶이는 돈·자산 이동", -10);
-  if (r.new_account_required && r.new_card_required) add("신규 계좌·카드 발급", -8);
-  else if (r.new_account_required) add("신규 계좌 개설", -8);
-  else if (r.new_card_required) add("신규 카드 발급", -8);
-  if (r.sns_public_required) add("공개 SNS 게시", -6);
-  if (r.visit_required) add("오프라인 방문", -6);
-  if (r.repeat_required) add("반복 참여", -4);
-  if ((r.minutes_max || 0) > 30) add("30분 초과 소요", -4);
-  const tasteText = me.tasteText || "";
-  if (tasteText.includes("온라인에서 짧게 끝나는 참여") && !r.visit_required && (r.minutes_max || 999) <= 10)
-    add("온라인에서 짧게 끝나는 참여", 6);
-  if (tasteText.includes("추가 지출 없는 참여") && !r.upfront_spend_krw) add("추가 지출 없는 참여", 4);
-  if (tasteText.includes("공개 SNS 게시가 없는 참여") && !r.sns_public_required) add("공개 SNS 게시가 없는 참여", 4);
-  // 개인 특징은 취향 문장에서 직접 도출된 관점이라 근거로 바로 반영한다.
-  canonicalFeatures(e)
-    .filter((f) => f.kind === "personal")
-    .forEach((f) => add(f.label, (f.polarity || 1) * 8));
-  const learned = learnedFactors(e);
-  const learnedTotal = learned.reduce((sum, f) => sum + f.delta, 0);
-  const learnedScale = Math.abs(learnedTotal) > 18 ? 18 / Math.abs(learnedTotal) : 1;
-  learned.forEach((f) => add(f.label, f.delta * learnedScale));
-  const eligibilityPenalties = eligibilityPenaltyFactors(e);
-  const eligibilityTotal = eligibilityPenalties.reduce((sum, f) => sum + Math.abs(f.delta), 0);
-  const eligibilityScale = eligibilityTotal > 20 ? 20 / eligibilityTotal : 1;
-  eligibilityPenalties.forEach((f) => add(f.label, f.delta * eligibilityScale));
-  const factors = [...factorMap.entries()]
-    .map(([label, delta]) => ({ label, delta }))
-    .filter((f) => Math.abs(f.delta) >= 0.35);
-  const byImpact = (a, b) => Math.abs(b.delta) - Math.abs(a.delta);
-  return { pct: Math.max(0, Math.min(100, Math.round(score))), hasBasis: true,
-           positive: factors.filter((f) => f.delta > 0).sort(byImpact),
-           negative: factors.filter((f) => f.delta < 0).sort(byImpact) };
+  // 특성 11개 가중치가 본체다. 옛 고정 감점(resource_estimate 기반)과
+  // 옛 canonical 특징 가중치는 추가 지출·묶이는 돈·신규가입·SNS게시·
+  // 방문·반복을 특성 가중치와 두 번 세므로 넣지 않는다. 관심 경품,
+  // 주관식 개인 특징, 자격 제한 감점만 따로 더한다.
+  return WL.scoreEvent({
+    inputs: e.feature_inputs,
+    weights: featureWeights,
+    hasBasis: hasTasteBasis(),
+    interest: interestMatch(e),
+    cash: cashMatch(e),
+    personalFactors: personalFeaturesForEvent(e)
+      .map((f) => ({ label: f.label, delta: (f.polarity || 1) * 8 })),
+    eligibilityFactors: eligibilityPenaltyFactors(e),
+  });
 }
 // 공개 목록에 없는 참여완료 카드(스냅샷·서버 최소 카드)를 합친다.
 // 상태가 joined인 것만 합치고 _joinedOnly 표시를 붙여 참여완료 탭
@@ -653,8 +632,7 @@ function render() {
   renderTabs();
   $("sort").value = ui.sort;
   let list = events.filter(visible).map((e) => ({ e, t: tasteScore(e) }));
-  if (ui.sort === "taste") list.sort((a, b) => b.t.pct - a.t.pct
-    || (b.e.max_prize_value_krw || 0) - (a.e.max_prize_value_krw || 0));
+  if (ui.sort === "taste") list.sort(WL.compareTaste);
   if (ui.sort === "prize") list.sort((a, b) =>
     (b.e.max_prize_value_krw || 0) - (a.e.max_prize_value_krw || 0));
   if (ui.sort === "deadline") list.sort((a, b) =>
@@ -708,8 +686,21 @@ function render() {
       x.disabled = true;
     });
     if (event) { applyClassification(event, nextState); autoUpdateTaste(); }
-    else if (nextState) { me.states[id] = nextState; if (nextState !== "joined") delete me.joinedCards[id]; }
-    else { delete me.states[id]; delete me.joinedCards[id]; }
+    else if (nextState) {
+      me.states[id] = nextState;
+      if (nextState !== "joined") delete me.joinedCards[id];
+      const prev = me.learning.classifications[id];
+      me.learning.classifications[id] = { state: nextState, inputs: prev?.inputs || [],
+        eligibilityTags: nextState === "cannot_join" ? (prev?.eligibilityTags || []) : [],
+        order: prev?.order || Date.now() };
+      recomputeLearning();
+    }
+    else {
+      delete me.states[id];
+      delete me.joinedCards[id];
+      delete me.learning.classifications[id];
+      recomputeLearning();
+    }
     rebuildEvents();
     save();
     ui.classifying = true;
@@ -754,26 +745,25 @@ function autoUpdateTaste() {
 }
 function refreshTasteFromStates() {
   const draft = captureSettingsDraft();
-  reconcileLearningSnapshots();
-  const weights = Object.values(me.learning.weights);
+  ensureClassificationSnapshots();
+  // 특성 선택지 가중치에서 취향 문장을 만든다. 문장 속 특성 명칭은
+  // 개인 특징으로 다시 뽑히지 않게 KNOWN_FEATURE_TOKENS에 들어 있다.
+  const weights = Object.entries(featureWeights)
+    .map(([key, score]) => ({ key, score, label: WL.WEIGHT_LABELS[key] || key }));
   const eligibility = Object.values(me.learning.eligibility);
   if (!weights.length && !eligibility.length) return;
   const byScore = (a, b) => Math.abs(b.score) - Math.abs(a.score);
-  const preferred = weights
-    .filter((w) => w.score >= 0.16 && w.kind !== "burden")
-    .sort(byScore).slice(0, 5);
-  const disliked = weights
-    .filter((w) => w.score <= -0.16)
-    .sort(byScore).slice(0, 5);
+  const preferred = weights.filter((w) => w.score >= 0.16).sort(byScore).slice(0, 5);
+  const disliked = weights.filter((w) => w.score <= -0.16).sort(byScore).slice(0, 5);
   const additions = [];
   if (preferred.length) {
-    const weak = preferred.every((w) => w.evidence < 2 || w.score < 0.5);
+    const weak = preferred.every((w) => w.score < 0.5);
     additions.push(weak
       ? `${preferred.map((w) => w.label).join(", ")}에 관심이 있을 수 있어요.`
       : `${preferred.map((w) => w.label).join(", ")}을 선호해요.`);
   }
   if (disliked.length) {
-    const weak = disliked.every((w) => w.evidence < 2 || Math.abs(w.score) < 0.5);
+    const weak = disliked.every((w) => Math.abs(w.score) < 0.5);
     additions.push(weak
       ? `${disliked.map((w) => w.label).join(", ")}은 부담스러울 수 있어요.`
       : `${disliked.map((w) => w.label).join(", ")}은 피하고 싶어요.`);
@@ -833,7 +823,7 @@ $("searchClear").onclick = () => { $("search").value = ""; $("searchClear").clas
 $("settingsMenuBtn").onclick = (ev) => { ev.stopPropagation(); const m = $("settingsMenu"); m.hidden = !m.hidden; $("settingsMenuBtn").setAttribute("aria-expanded", String(!m.hidden)); };
 document.addEventListener("click", (ev) => { if (!$("settingsMenu").contains(ev.target)) $("settingsMenu").hidden = true; });
 $("search").oninput = (ev) => { $("searchClear").classList.toggle("show", !!ev.target.value); ui.search = ev.target.value.trim(); render(); };
-$("sort").onchange = (ev) => { ui.sort = ev.target.value; render(); };
+$("sort").onchange = (ev) => { ui.sort = ev.target.value; ui.sortChosen = true; render(); };
 $("interestOnly").onchange = (ev) => {
   if (ev.target.checked && !hasInterestSetting()) {
     ev.target.checked = false;
@@ -887,10 +877,12 @@ fetch("./data/events.json").then((r) => r.json()).then((d) => {
   publicEvents = d.events || [];
   rebuildEvents();
   syncPersonalFeatures(me.tasteText);
-  reconcileLearningSnapshots();
-  // reconcile에서 참여완료 스냅샷이 새로 생겼을 수 있어 다시 합친다.
+  // 기존 분류에 특성 스냅샷을 채우고 가중치를 재생한다.
+  ensureClassificationSnapshots();
   rebuildEvents();
   render();
+  // 관리자 가중치 설정·기존 분류 이력 시드를 받아 다시 재생한다.
+  loadWeightSettingsAndSeed();
   // 스냅샷이 없는 기존 참여완료(로그인 유저)는 서버 participations
   // 기록으로 최소 카드를 만들어 참여완료 탭에 보여준다.
   fetch("/api/participations").then((r) => (r.ok ? r.json() : null)).then((res) => {

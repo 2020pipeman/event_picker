@@ -10,7 +10,13 @@ async function ensureTables(env){if(!env.DB)return;await env.DB.batch([
  env.DB.prepare(`CREATE TABLE IF NOT EXISTS participations(provider TEXT,member_id TEXT,event_id TEXT,title TEXT,organizer TEXT,announcement_date TEXT,winner_url TEXT,notified_at TEXT,PRIMARY KEY(provider,member_id,event_id))`),
  env.DB.prepare(`CREATE TABLE IF NOT EXISTS profiles(provider TEXT,member_id TEXT,profile_json TEXT,updated_at TEXT,PRIMARY KEY(provider,member_id))`),
  env.DB.prepare(`CREATE TABLE IF NOT EXISTS classifications(provider TEXT,member_id TEXT,event_id TEXT,state TEXT,updated_at TEXT,PRIMARY KEY(provider,member_id,event_id))`),
- env.DB.prepare(`CREATE TABLE IF NOT EXISTS push_subscriptions(provider TEXT,member_id TEXT,endpoint TEXT PRIMARY KEY,p256dh TEXT,auth TEXT,created_at TEXT)`)
+ env.DB.prepare(`CREATE TABLE IF NOT EXISTS push_subscriptions(provider TEXT,member_id TEXT,endpoint TEXT PRIMARY KEY,p256dh TEXT,auth TEXT,created_at TEXT)`),
+ // 관리자 '가중치 관리' 설정과 기존 분류 이력 시드. 설정은 관리자가
+ // POST /api/admin/weight-settings로 밀어 넣고 클라이언트가 읽어
+ // 분류 스냅샷을 재생한다. 시드는 회원 본인이 로그인 후 1회 받아
+ // 프로필 스냅샷에 병합한다(가중치 계산은 클라이언트 한곳).
+ env.DB.prepare(`CREATE TABLE IF NOT EXISTS app_settings(key TEXT PRIMARY KEY,value TEXT,updated_at TEXT)`),
+ env.DB.prepare(`CREATE TABLE IF NOT EXISTS member_history_seed(provider TEXT,member_id TEXT,event_key TEXT,state TEXT,inputs_json TEXT,first_seen_at INTEGER,PRIMARY KEY(provider,member_id,event_key))`)
 ] );try{await env.DB.prepare(`ALTER TABLE participations ADD COLUMN organizer TEXT`).run()}catch(e){}}
 async function recordMember(env,u){if(!env.DB)return;await ensureTables(env);const now=new Date().toISOString();
  await env.DB.prepare(`INSERT INTO members VALUES(?,?,?,?,?,1) ON CONFLICT(provider,id) DO UPDATE SET nickname=excluded.nickname,last_login_at=excluded.last_login_at,login_count=login_count+1`).bind(u.provider,u.id,u.nickname,now,now).run()}
@@ -119,6 +125,62 @@ export default{scheduled:async(e,env)=>scheduled(env),async fetch(req,env){
   const subs=(await env.DB.prepare('SELECT * FROM push_subscriptions WHERE provider=? AND member_id=?').bind(u.provider,u.id).all()).results;
   let sent=0;for(const sub of subs){const r=await sendPush(env,sub,{title:'루돌뿌 테스트 알림',body:'푸시 알림이 정상 동작합니다.',url:'/'});if(r.ok||r.status===201)sent++}
   return Response.json({ok:true,subscriptions:subs.length,sent})}
+
+ // ---- 특성 가중치 설정·분류 이력 시드 -----------------------------------
+ // 기본값은 관리자 DB weight_learning_settings_v1 현재 값과 같다.
+ // 관리자에서 설정을 바꾸면 그쪽이 POST /api/admin/weight-settings로
+ // 새 설정을 밀어 넣어야 상용에 반영된다(반영 경로는 이 엔드포인트뿐).
+ const DEFAULT_WEIGHT_SETTINGS={joined_target:1,thinking_target:0.5,not_interested_target:0,thinking_strength:0.4,base_learning_rate:0.5,decay_base:10,weight_cap:3,regularization:0.01};
+ const WEIGHT_SETTING_RANGES={joined_target:[0,1],thinking_target:[0,1],not_interested_target:[0,1],thinking_strength:[0,1],base_learning_rate:[0.01,2],decay_base:[1,1000],weight_cap:[0.1,10],regularization:[0,0.1]};
+ const validWeightSettings=(raw)=>{if(!raw||typeof raw!=='object')return null;const out={};for(const[k,[min,max]]of Object.entries(WEIGHT_SETTING_RANGES)){const v=Number(raw[k]);if(!Number.isFinite(v)||v<min||v>max)return null;out[k]=v}return out};
+ if(url.pathname==='/api/weight-settings'&&req.method==='GET'){
+  if(!env.DB)return Response.json({ok:true,settings:DEFAULT_WEIGHT_SETTINGS,source:'default',updated_at:null});
+  await ensureTables(env);
+  const r=await env.DB.prepare("SELECT value,updated_at FROM app_settings WHERE key='weight_learning_settings'").first();
+  let settings=null;try{settings=r?validWeightSettings(JSON.parse(r.value)):null}catch(e){}
+  return Response.json({ok:true,settings:settings||DEFAULT_WEIGHT_SETTINGS,source:settings?'db':'default',updated_at:r?.updated_at||null});
+ }
+ if(url.pathname==='/api/admin/weight-settings'&&req.method==='POST'){
+  if(!env.ADMIN_TOKEN||req.headers.get('x-admin-token')!==env.ADMIN_TOKEN)return Response.json({ok:false},{status:403});
+  if(!env.DB)return Response.json({ok:false,error:'no db'},{status:503});
+  const body=await req.json().catch(()=>null);
+  const settings=validWeightSettings(body?.settings||body);
+  if(!settings)return Response.json({ok:false,error:'invalid settings'},{status:400});
+  await ensureTables(env);
+  const now=new Date().toISOString();
+  await env.DB.prepare("INSERT INTO app_settings VALUES('weight_learning_settings',?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at").bind(JSON.stringify(settings),now).run();
+  return Response.json({ok:true,settings,updated_at:now});
+ }
+ // 기존 분류 이력 시드 적재(관리자 전용). 회원 단위로 통째로 교체한다.
+ // body: {members:[{provider,member_id,classifications:[{event_key,state,
+ // inputs:[{key,value}],first_seen_at}]}]}
+ if(url.pathname==='/api/admin/member-history'&&req.method==='POST'){
+  if(!env.ADMIN_TOKEN||req.headers.get('x-admin-token')!==env.ADMIN_TOKEN)return Response.json({ok:false},{status:403});
+  if(!env.DB)return Response.json({ok:false,error:'no db'},{status:503});
+  const body=await req.json().catch(()=>null);
+  const members=Array.isArray(body?.members)?body.members:[];
+  await ensureTables(env);
+  let written=0;
+  for(const m of members){
+   const provider=String(m?.provider||''),memberId=String(m?.member_id||'');
+   if(!provider||!memberId)continue;
+   await env.DB.prepare('DELETE FROM member_history_seed WHERE provider=? AND member_id=?').bind(provider,memberId).run();
+   for(const c of Array.isArray(m.classifications)?m.classifications:[]){
+    const eventKey=String(c?.event_key||''),state=String(c?.state||'');
+    if(!eventKey||!['joined','thinking','not_interested','cannot_join'].includes(state))continue;
+    const inputs=(Array.isArray(c.inputs)?c.inputs:[]).filter(i=>i&&typeof i.key==='string'&&Number.isFinite(Number(i.value))).map(i=>({key:i.key,value:Number(i.value)}));
+    await env.DB.prepare('INSERT INTO member_history_seed VALUES(?,?,?,?,?,?)').bind(provider,memberId,eventKey,state,JSON.stringify(inputs),Number(c.first_seen_at)||0).run();
+    written++;
+   }
+  }
+  return Response.json({ok:true,members:members.length,written});
+ }
+ if(url.pathname==='/api/me/history-seed'&&req.method==='GET'){
+  const u=await readSession(env,req);if(!u||!env.DB)return Response.json({ok:false},{status:401});
+  await ensureTables(env);
+  const rows=(await env.DB.prepare('SELECT event_key,state,inputs_json,first_seen_at FROM member_history_seed WHERE provider=? AND member_id=? ORDER BY first_seen_at,event_key').bind(u.provider,u.id).all()).results;
+  return Response.json({ok:true,items:rows.map(r=>({event_key:r.event_key,state:r.state,inputs:JSON.parse(r.inputs_json||'[]'),first_seen_at:r.first_seen_at}))});
+ }
  return env.ASSETS.fetch(req);
 }}
 

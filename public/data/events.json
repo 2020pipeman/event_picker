@@ -891,7 +891,7 @@
    "dedupe_key": "kr-20261223-28e141af06a615d1",
    "added_at": "2026-12-23",
    "title": "2027 제17회 DB보험금융공모전(IFC)",
-   "organizer": "DB김준기문화재단",
+   "organizer": "DB Kim Jun Ki Cultural Foundation",
    "category": "공공·공모전",
    "event_type": "contest",
    "start_at": "2026-12-01",
@@ -903,10 +903,10 @@
    "logo_domain": "www.dbifc.co.kr",
    "logo_url": "",
    "official_url": "https://www.dbifc.co.kr/fec/fecInfo/handbook",
-   "eligibility_summary": "국내 및 해외 대학생(2026년 2학기 기준 재학·휴학·수료·졸업유예) 또는 대학원생(2026년 2학기 기준 석사과정·석박사 통합과정 4학기까지), 개인 또는 2인 1팀",
+   "eligibility_summary": "국내 및 해외 대학생(2026년 2학기 기준 재학·휴학·수료·졸업유예) 또는 대학원생(석사과정 또는 석박사 통합과정 4학기까지), 개인 또는 2인 1팀",
    "participation_summary": [
-    "경제·보험/은행·증권/자산운용 분야 중 하나를 선택해 금융 및 관련 분야 논문 또는 기획안 작성하기 (세부주제는 자율 선정)",
     "공모전 홈페이지에서 신청서 온라인 접수하기",
+    "경제·보험/은행·증권/자산운용 분야 중 선택해 금융 관련 주제로 논문(WORD) 또는 기획안(PPT) 작성하기",
     "공모전 홈페이지에 응모작 온라인 제출하기"
    ],
    "prerequisite_tags": [
@@ -918,7 +918,7 @@
    "prizes": [
     {
      "rank_label": "대상",
-     "prize_name": "장학금 500만원 및 Wall St. 탐방",
+     "prize_name": "500만원",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": "1팀",
@@ -928,7 +928,7 @@
     },
     {
      "rank_label": "최우수상",
-     "prize_name": "장학금 300만원 및 Wall St. 탐방",
+     "prize_name": "300만원",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": "3팀",
@@ -938,32 +938,82 @@
     },
     {
      "rank_label": "우수상",
-     "prize_name": "장학금 200만원 및 Wall St. 탐방",
+     "prize_name": "200만원",
      "prize_type": "other",
      "quantity": null,
-     "quantity_text": "1팀",
-     "face_value_krw": 2000000,
-     "estimated_market_value_krw": 2000000,
-     "selection_method": null
-    },
-    {
-     "rank_label": "우수상",
-     "prize_name": "장학금 200만원 및 ASSA 학술 탐방",
-     "prize_type": "other",
-     "quantity": null,
-     "quantity_text": "4팀",
+     "quantity_text": "5팀",
      "face_value_krw": 2000000,
      "estimated_market_value_krw": 2000000,
      "selection_method": null
     },
     {
      "rank_label": "장려상",
-     "prize_name": "장학금 100만원(아시아 탐방 5팀)",
+     "prize_name": "100만원",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": "10팀",
      "face_value_krw": 1000000,
      "estimated_market_value_krw": 1000000,
+     "selection_method": null
+    },
+    {
+     "rank_label": null,
+     "prize_name": "가작 50만원",
+     "prize_type": "other",
+     "quantity": null,
+     "quantity_text": "00팀",
+     "face_value_krw": 500000,
+     "estimated_market_value_krw": 500000,
+     "selection_method": null
+    },
+    {
+     "rank_label": null,
+     "prize_name": "미국 금융탐방",
+     "prize_type": "other",
+     "quantity": null,
+     "quantity_text": "5팀",
+     "face_value_krw": null,
+     "estimated_market_value_krw": null,
+     "selection_method": null
+    },
+    {
+     "rank_label": null,
+     "prize_name": "ASSA 해외학술 지원",
+     "prize_type": "other",
+     "quantity": null,
+     "quantity_text": "4팀",
+     "face_value_krw": null,
+     "estimated_market_value_krw": null,
+     "selection_method": null
+    },
+    {
+     "rank_label": null,
+     "prize_name": "아시아 금융탐방",
+     "prize_type": "other",
+     "quantity": null,
+     "quantity_text": "5팀",
+     "face_value_krw": null,
+     "estimated_market_value_krw": null,
+     "selection_method": null
+    },
+    {
+     "rank_label": null,
+     "prize_name": "동아리 논문 출품 시 성과 지원금",
+     "prize_type": "other",
+     "quantity": null,
+     "quantity_text": null,
+     "face_value_krw": null,
+     "estimated_market_value_krw": null,
+     "selection_method": null
+    },
+    {
+     "rank_label": "장려상",
+     "prize_name": "이상 입상자 전원 DB그룹 입사지원 시 우대",
+     "prize_type": "other",
+     "quantity": null,
+     "quantity_text": "전원",
+     "face_value_krw": null,
+     "estimated_market_value_krw": null,
      "selection_method": null
     }
    ],
@@ -2045,7 +2095,7 @@
   {
    "dedupe_key": "kr-20261223-0d2ea0fe47438922",
    "added_at": "2026-12-23",
-   "title": "닭도리탕은 도리당 연말 콘텐츠 공모전",
+   "title": "닭도리탕은 도리당 콘텐츠 공모전",
    "organizer": "(주)도리당",
    "category": "식품·외식",
    "event_type": "contest",
@@ -2060,9 +2110,10 @@
    "official_url": "https://www.gomlab.com/contest/detail?id=994",
    "eligibility_summary": "없음",
    "participation_summary": [
-    "도리당과 함께한 경험을 영상·이미지·AI영상 콘텐츠로 제작하기",
-    "인스타그램·네이버 클립·유튜브 중 하나에 필수 해시태그와 함께 공개 게시하거나, 배달의민족·쿠팡이츠에 사진 리뷰 작성하기",
-    "카카오톡에서 '도리당' 카카오채널 친구 추가 후 채팅으로 접수하기 (SNS 참여는 작품 제목·작품 의도·게시물 링크, 배달앱 참여는 리뷰 캡처화면 제출)"
+    "도리당과 함께한 경험을 영상·이미지·AI영상 등 콘텐츠로 제작하기",
+    "인스타그램·네이버 클립·유튜브에 필수 해시태그와 함께 공개 게시하거나, 배달의민족·쿠팡이츠에 사진 리뷰 작성하기",
+    "카카오톡에서 '도리당'을 검색해 카카오채널 친구 추가하고 채팅으로 접수하기",
+    "SNS 참여는 작품 제목·작품 의도·게시물 링크를, 배달앱 참여는 리뷰 캡처화면을 제출하기"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 2000000,
@@ -2070,7 +2121,7 @@
    "needs_detail_check": false,
    "prizes": [
     {
-     "rank_label": null,
+     "rank_label": "1등",
      "prize_name": "현금 200만원",
      "prize_type": "other",
      "quantity": 1,
@@ -2080,7 +2131,7 @@
      "selection_method": null
     },
     {
-     "rank_label": null,
+     "rank_label": "2등",
      "prize_name": "현금 50만원",
      "prize_type": "other",
      "quantity": 1,
@@ -2090,7 +2141,7 @@
      "selection_method": null
     },
     {
-     "rank_label": null,
+     "rank_label": "장려상",
      "prize_name": "배민상품권 10만원",
      "prize_type": "other",
      "quantity": 5,
@@ -2101,7 +2152,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "배민상품권 1만원",
+     "prize_name": "참가상 배민상품권 1만원",
      "prize_type": "other",
      "quantity": 200,
      "quantity_text": null,
@@ -2231,7 +2282,7 @@
     "sns_post": "게시물작성",
     "invite": "불필요",
     "share_boost": "상승가능",
-    "new_signup_required": "필수아님",
+    "new_signup_required": "신규필수",
     "transfer_required": "필수아님"
    },
    "feature_inputs": [
@@ -2272,7 +2323,7 @@
      "value": 1
     },
     {
-     "key": "new_signup_required:not_required",
+     "key": "new_signup_required:required",
      "value": 1
     },
     {
@@ -2702,7 +2753,7 @@
    "dedupe_key": "kr-20261223-4724d7a25dc2ced2",
    "added_at": "2026-12-23",
    "title": "GenRank.com 개발·영상 공모전 2027",
-   "organizer": "GenRank.com",
+   "organizer": "GenRank.com (운영사 Across Co., Ltd., 대표 이재홍)",
    "category": "플랫폼·SNS",
    "event_type": "contest",
    "start_at": "2026-12-21",
@@ -2714,13 +2765,12 @@
    "logo_domain": "www.genrank.com",
    "logo_url": "",
    "official_url": "https://www.genrank.com/ko-kr/contest",
-   "eligibility_summary": "만 14세 이상 국내 거주자(국적 무관), 개인 또는 2~4인 팀, GenRank.com 운영사 임직원과 가족 제외",
+   "eligibility_summary": "만 14세 이상 국내 거주자(국적 무관), GenRank.com 운영사 임직원과 가족 제외",
    "participation_summary": [
-    "개발·영상 중 참가 트랙을 골라 참가 등록하기 (두 트랙 동시 참가 가능)",
-    "개발 트랙은 GenRank.com API를 쓴 앱·웹 서비스·게임·봇을 만들어 누구나 쓸 수 있게 배포하기",
-    "배포 주소, GitHub 공개 저장소 커밋 주소, 공개 시연 영상 주소와 작품 이름·설명 제출하기 (화면에 '출처: GenRank.com' 표기)",
-    "영상 트랙은 GenRank.com이 나오는 영상 1편을 만들어 YouTube·인스타그램·틱톡 등에 필수 해시태그와 함께 공개로 올리기",
-    "공개 영상 주소, Google 드라이브 원본 영상 주소와 작품 이름·설명 제출하기"
+    "개인 또는 2~4인 팀으로 개발·영상 트랙 중 참여할 트랙을 골라 참가 등록하기 (팀은 대표 계정으로 등록·제출, 두 트랙 동시 참가 가능, 트랙마다 1작품)",
+    "개발 트랙은 GenRank.com API를 쓴 앱·웹 서비스·게임·봇을 만들어 누구나 쓸 수 있게 배포하고 화면에 출처를 표기한 뒤, 배포 주소·GitHub 공개 저장소 커밋 주소·공개 시연 영상 주소·작품 이름과 설명 제출하기",
+    "영상 트랙은 GenRank.com이 나오는 영상 1편을 만들어 필수 해시태그를 달아 공개 게시하고(인스타그램이면 지정 계정 태그, 데이터 사용 시 출처 표기), 공개 영상 주소·Google 드라이브 원본 영상 주소·작품 이름과 설명 제출하기",
+    "마감 전까지 몇 번이든 다시 제출해 작품 수정하기"
    ],
    "prerequisite_tags": [
     "만 14세 이상"
@@ -2781,7 +2831,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "영상 트랙 3위 상금 50만원",
+     "prize_name": "개발 트랙 인기상 상금 50만원",
      "prize_type": "other",
      "quantity": 1,
      "quantity_text": null,
@@ -2791,7 +2841,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "개발 트랙 인기상 상금 50만원",
+     "prize_name": "영상 트랙 3위 상금 50만원",
      "prize_type": "other",
      "quantity": 1,
      "quantity_text": null,
@@ -2931,14 +2981,14 @@
    "features": {
     "top_value": "300만원",
     "guaranteed": "없음",
-    "repeat": "반복가능",
+    "repeat": "반복불가",
     "additional_spend": "없음",
     "locked": "없음",
     "visit": "불필요",
     "sns_post": "게시물작성",
     "invite": "불필요",
     "share_boost": "상승가능",
-    "new_signup_required": "신규필수",
+    "new_signup_required": "필수아님",
     "transfer_required": "필수아님"
    },
    "feature_inputs": [
@@ -2951,7 +3001,7 @@
      "value": 1
     },
     {
-     "key": "repeat:optional",
+     "key": "repeat:impossible",
      "value": 1
     },
     {
@@ -2979,7 +3029,7 @@
      "value": 1
     },
     {
-     "key": "new_signup_required:required",
+     "key": "new_signup_required:not_required",
      "value": 1
     },
     {
@@ -3657,9 +3707,10 @@
    "official_url": "https://www.kriss.re.kr/board.es?mid=a10503000000&bid=0002&list_no=63973&act=view",
    "eligibility_summary": "대한민국 국민",
    "participation_summary": [
-    "2026년 연말결산 또는 2027년 신년계획 중 하나를 골라, 일상 측정 주제로 15~60초 세로형(9:16) FHD 이상 MP4 영상 제작하기",
-    "출품 영상 원본 파일과 참가신청서·작품설명서(동의서 포함) 준비하기",
-    "모든 제출물을 ZIP 파일 하나로 압축해 접수 이메일 de_official@de12.co.kr로 제출하기"
+    "공모 분야(2026년 연말결산 또는 2027년 신년계획) 중 하나 선택하기",
+    "일상 대상을 직접 측정하는 장면과 숫자와 단위를 명시하는 자막 또는 설명을 포함해 15초 이상 60초 이하의 세로형(9:16, FHD 이상) MP4 영상 제작하기",
+    "출품 영상 원본 파일과 참가신청서·작품설명서(동의서 포함) 준비하기(생성형 AI 활용 시 활용 여부·사용 도구명·작업 범위를 신청서에 기재하고, 미성년자는 법정대리인 동의서 추가 제출)",
+    "모든 제출물을 1개의 ZIP 파일로 압축해 이메일(de_official@de12.co.kr)로 제출하기"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -3804,13 +3855,13 @@
    "features": {
     "top_value": "100만원",
     "guaranteed": "없음",
-    "repeat": "반복불가",
+    "repeat": "반복가능",
     "additional_spend": "없음",
     "locked": "없음",
     "visit": "불필요",
     "sns_post": "불필요",
     "invite": "불필요",
-    "share_boost": "없음",
+    "share_boost": "상승가능",
     "new_signup_required": "필수아님",
     "transfer_required": "필수아님"
    },
@@ -3824,7 +3875,7 @@
      "value": 1
     },
     {
-     "key": "repeat:impossible",
+     "key": "repeat:optional",
      "value": 1
     },
     {
@@ -3848,7 +3899,7 @@
      "value": 1
     },
     {
-     "key": "share_boost:none",
+     "key": "share_boost:possible",
      "value": 1
     },
     {
@@ -4609,7 +4660,7 @@
    "dedupe_key": "kr-nc-20261223-60ba24aa60a1f0f0",
    "added_at": "2026-12-23",
    "title": "LG유플러스 × 갤럭시 유플러스 체인지 페스타",
-   "organizer": "LG유플러스",
+   "organizer": "LG유플러스(LG U+)",
    "category": "자동차·전자",
    "event_type": "mixed",
    "start_at": "2026-12-04",
@@ -4621,12 +4672,11 @@
    "logo_domain": "lguplus.com",
    "logo_url": "",
    "official_url": "https://www.lguplus.com/benefit-event/ongoing/82643?login_link=S",
-   "eligibility_summary": "자급제 단말 구매 고객 제외, 당첨자 발표 시점까지 대상 단말 사용 유지 필요",
+   "eligibility_summary": "없음",
    "participation_summary": [
-    "가까운 U+ 매장에 방문해 Galaxy와 Gemini로 콘텐츠 만들기",
-    "Gemini 결과물의 공개 공유 링크 복사하기",
-    "참여한 매장 코드와 Gemini 결과물 링크 제출하기",
-    "추가로 참여하려면 위 참여 후 U+ 매장에서 Galaxy Z Fold8 Ultra·Fold8·Flip8 중 하나 개통하기"
+    "Galaxy 기기에서 Gemini로 결과물 만들기",
+    "Gemini 결과의 공개 공유 링크를 복사해 참여 매장 코드와 함께 제출해 응모하기",
+    "이벤트 02 참여 시, U+ 매장에서 Galaxy Z Fold8 Ultra/Fold8/Flip8 개통하기"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 3000000,
@@ -4635,7 +4685,7 @@
    "prizes": [
     {
      "rank_label": null,
-     "prize_name": "신세계 백화점 상품권 300만원",
+     "prize_name": "신세계백화점 상품권 3,000,000원",
      "prize_type": "other",
      "quantity": 10,
      "quantity_text": null,
@@ -4645,27 +4695,47 @@
     },
     {
      "rank_label": null,
-     "prize_name": "비스포크AI 스팀 로봇청소기",
+     "prize_name": "Bespoke AI Steam 로봇청소기",
      "prize_type": "other",
      "quantity": 20,
      "quantity_text": null,
-     "face_value_krw": 1500000,
-     "estimated_market_value_krw": 1500000,
-     "selection_method": null
-    },
-    {
-     "rank_label": "3등",
-     "prize_name": "선택 경품(마샬 액톤 III 브라운 스피커 / 네스프레소 버츄오 업 펄 화이트 & 에어로치노4 / 갤럭시 워치9 셀룰러 40/44mm 중 택 1)",
-     "prize_type": "other",
-     "quantity": 30,
-     "quantity_text": null,
-     "face_value_krw": 550000,
-     "estimated_market_value_krw": 550000,
+     "face_value_krw": 1700000,
+     "estimated_market_value_krw": 1700000,
      "selection_method": null
     },
     {
      "rank_label": null,
-     "prize_name": "파리바게뜨 모바일 쿠폰 3만원",
+     "prize_name": "Galaxy Watch9 셀룰러 40/44mm(3등 경품 중 1개 선택)",
+     "prize_type": "other",
+     "quantity": 30,
+     "quantity_text": null,
+     "face_value_krw": 569800,
+     "estimated_market_value_krw": 569800,
+     "selection_method": null
+    },
+    {
+     "rank_label": null,
+     "prize_name": "Nespresso Vertuo Up 펄 화이트(Aeroccino 4 포함, 3등 경품 중 1개 선택)",
+     "prize_type": "other",
+     "quantity": 30,
+     "quantity_text": null,
+     "face_value_krw": 478000,
+     "estimated_market_value_krw": 478000,
+     "selection_method": null
+    },
+    {
+     "rank_label": null,
+     "prize_name": "Marshall Acton III 브라운 스피커(3등 경품 중 1개 선택)",
+     "prize_type": "other",
+     "quantity": 30,
+     "quantity_text": null,
+     "face_value_krw": 460000,
+     "estimated_market_value_krw": 460000,
+     "selection_method": null
+    },
+    {
+     "rank_label": null,
+     "prize_name": "파리바게뜨 모바일 쿠폰 30,000원",
      "prize_type": "other",
      "quantity": 1000,
      "quantity_text": null,
@@ -4675,7 +4745,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "다이소 모바일 금액권 3만원",
+     "prize_name": "다이소 모바일 금액권 30,000원",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": "전원",
@@ -4685,7 +4755,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "다이소 모바일 금액권 2만원",
+     "prize_name": "다이소 모바일 금액권 20,000원",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": "전원",
@@ -4808,7 +4878,7 @@
     "sns_post": "불필요",
     "invite": "불필요",
     "share_boost": "없음",
-    "new_signup_required": "필수아님",
+    "new_signup_required": "신규필수",
     "transfer_required": "필수아님"
    },
    "feature_inputs": [
@@ -4849,7 +4919,7 @@
      "value": 1
     },
     {
-     "key": "new_signup_required:not_required",
+     "key": "new_signup_required:required",
      "value": 1
     },
     {
@@ -4862,7 +4932,7 @@
    "dedupe_key": "kr-nc-20261223-b907dcc420a463e6",
    "added_at": "2026-12-23",
    "title": "리퍼니처 세온 12월 페스타 소파 경품 추첨",
-   "organizer": "리퍼니처 세온",
+   "organizer": "공간 디자인 세온 SE:ON (인스타그램 계정: refurnituregunsan)",
    "category": "브랜드·유통",
    "event_type": "draw",
    "start_at": "2026-12-12",
@@ -4876,7 +4946,8 @@
    "official_url": "https://www.instagram.com/reel/DgzVBFuTZJM/",
    "eligibility_summary": "없음",
    "participation_summary": [
-    "군산 매장 또는 홈페이지에서 구매하기 (구매 금액 50만원당 경품권 1장)"
+    "군산 매장·홈페이지·DM 중 어디서든 구매하기 (구매 금액 50만원당 경품권 1장 지급)",
+    "경품권으로 경품 추첨에 참여하기"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 2800000,
@@ -4885,7 +4956,7 @@
    "prizes": [
     {
      "rank_label": null,
-     "prize_name": "소파(또는 소파 소매가 상당 상품권)",
+     "prize_name": "280만원 소파",
      "prize_type": "other",
      "quantity": 1,
      "quantity_text": null,
@@ -4899,8 +4970,8 @@
      "prize_type": "other",
      "quantity": 2,
      "quantity_text": null,
-     "face_value_krw": 550000,
-     "estimated_market_value_krw": 550000,
+     "face_value_krw": 600000,
+     "estimated_market_value_krw": 600000,
      "selection_method": null
     },
     {
@@ -4909,8 +4980,8 @@
      "prize_type": "other",
      "quantity": 3,
      "quantity_text": null,
-     "face_value_krw": 200000,
-     "estimated_market_value_krw": 200000,
+     "face_value_krw": 180000,
+     "estimated_market_value_krw": 180000,
      "selection_method": null
     },
     {
@@ -5607,22 +5678,52 @@
    "official_url": "https://ra.speakingmax.com/DA/landing/nc2368/index.html?_NC=2368",
    "eligibility_summary": "없음",
    "participation_summary": [
-    "돈버는학습에 가입하기",
-    "이벤트 기간 내 연속일 필요 없이 누적 14일 이상 학습하면 자동 응모"
+    "돈버는영어·돈버는일본어·돈버는중국어·맥스AI 유료 수강하기(신규는 페이지에서 상담 신청 후 전문 상담원과 통화해 계약하기)",
+    "이벤트 기간 내 연속이 아니어도 누적 14일 이상 학습하면 자동 응모 완료"
    ],
    "prerequisite_tags": [],
-   "max_prize_value_krw": 1300000,
+   "max_prize_value_krw": 1499000,
    "confidence_score": 0.9,
    "needs_detail_check": false,
    "prizes": [
     {
      "rank_label": null,
-     "prize_name": "항공권 지원금 130만원 상당 항공 바우처",
+     "prize_name": "아이패드 프로 5세대 M4칩 (256GB/블랙)",
+     "prize_type": "other",
+     "quantity": 1,
+     "quantity_text": null,
+     "face_value_krw": 1499000,
+     "estimated_market_value_krw": 1499000,
+     "selection_method": null
+    },
+    {
+     "rank_label": null,
+     "prize_name": "130만원 항공권 지원금(대한항공 기프트카드 130만원)",
      "prize_type": "other",
      "quantity": 5,
      "quantity_text": null,
      "face_value_krw": 1300000,
      "estimated_market_value_krw": 1300000,
+     "selection_method": null
+    },
+    {
+     "rank_label": null,
+     "prize_name": "에어팟 맥스 2(AirPods Max 2)",
+     "prize_type": "other",
+     "quantity": 10,
+     "quantity_text": null,
+     "face_value_krw": 849000,
+     "estimated_market_value_krw": 849000,
+     "selection_method": null
+    },
+    {
+     "rank_label": null,
+     "prize_name": "인바디 체성분 분석기 가정용 (InBody Dial H30N)",
+     "prize_type": "other",
+     "quantity": 10,
+     "quantity_text": null,
+     "face_value_krw": 329000,
+     "estimated_market_value_krw": 329000,
      "selection_method": null
     }
    ],
@@ -5738,7 +5839,7 @@
     }
    ],
    "features": {
-    "top_value": "130만원",
+    "top_value": "149.9만원",
     "guaranteed": "없음",
     "repeat": "반복필수",
     "additional_spend": "지출발생",
@@ -5747,7 +5848,7 @@
     "sns_post": "불필요",
     "invite": "불필요",
     "share_boost": "없음",
-    "new_signup_required": "신규필수",
+    "new_signup_required": "필수아님",
     "transfer_required": "필수아님"
    },
    "feature_inputs": [
@@ -5788,7 +5889,7 @@
      "value": 1
     },
     {
-     "key": "new_signup_required:required",
+     "key": "new_signup_required:not_required",
      "value": 1
     },
     {
@@ -6280,36 +6381,6 @@
      "face_value_krw": 948000,
      "estimated_market_value_krw": 948000,
      "selection_method": null
-    },
-    {
-     "rank_label": null,
-     "prize_name": "그랜드 하얏트 서울 숙박권",
-     "prize_type": "other",
-     "quantity": 1,
-     "quantity_text": null,
-     "face_value_krw": 420000,
-     "estimated_market_value_krw": 420000,
-     "selection_method": null
-    },
-    {
-     "rank_label": null,
-     "prize_name": "네이버페이 5천원",
-     "prize_type": "other",
-     "quantity": 50,
-     "quantity_text": null,
-     "face_value_krw": 5000,
-     "estimated_market_value_krw": 5000,
-     "selection_method": null
-    },
-    {
-     "rank_label": null,
-     "prize_name": "메가커피 아이스 아메리카노",
-     "prize_type": "other",
-     "quantity": 448,
-     "quantity_text": null,
-     "face_value_krw": 2000,
-     "estimated_market_value_krw": 2000,
-     "selection_method": null
     }
    ],
    "conditions": [
@@ -6473,7 +6544,7 @@
    "dedupe_key": "kr-nc-20261223-752a6eda48b67bf7",
    "added_at": "2026-12-23",
    "title": "2026 HUROM MEGA FESTA 장바구니 이벤트",
-   "organizer": "HUROM",
+   "organizer": "휴롬(HUROM)",
    "category": "브랜드·유통",
    "event_type": "draw",
    "start_at": "2026-12-21",
@@ -6487,9 +6558,9 @@
    "official_url": "https://www.instagram.com/p/DhMj3TFEV3g/",
    "eligibility_summary": "없음",
    "participation_summary": [
-    "휴롬 메가페스타 기획전에서 합산 100만원 이하로 갖고 싶은 제품 고르기",
+    "휴롬 메가페스타 기획전에서 갖고 싶은 제품을 합산 100만원 이하로 고르기",
     "원하는 제품을 장바구니에 담기",
-    "프로필 링크에서 응모폼에 응모하기"
+    "장바구니 캡처와 제품을 고른 이유를 함께 제출해 응모폼에 응모하기"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -6498,7 +6569,7 @@
    "prizes": [
     {
      "rank_label": null,
-     "prize_name": "내가 담은 장바구니 제품 증정 (최대 100만원 상당)",
+     "prize_name": "내가 담은 장바구니 제품 증정",
      "prize_type": "other",
      "quantity": 1,
      "quantity_text": null,
@@ -6625,7 +6696,7 @@
     "sns_post": "불필요",
     "invite": "불필요",
     "share_boost": "없음",
-    "new_signup_required": "판단불가",
+    "new_signup_required": "필수아님",
     "transfer_required": "필수아님"
    },
    "feature_inputs": [
@@ -6663,6 +6734,10 @@
     },
     {
      "key": "share_boost:none",
+     "value": 1
+    },
+    {
+     "key": "new_signup_required:not_required",
      "value": 1
     },
     {
@@ -6746,8 +6821,8 @@
      "prize_type": "other",
      "quantity": 1000,
      "quantity_text": null,
-     "face_value_krw": 4700,
-     "estimated_market_value_krw": 4700,
+     "face_value_krw": null,
+     "estimated_market_value_krw": null,
      "selection_method": null
     }
    ],
@@ -7117,7 +7192,7 @@
    "dedupe_key": "kr-nc-20261223-4e314e863d2da78e",
    "added_at": "2026-12-23",
    "title": "라이즈짐 초월 일타쌍피 경품 이벤트 - 1등 현금 100만원",
-   "organizer": "라이즈짐 초월",
+   "organizer": "라이즈짐 초월점 (RISEGYM 초월점)",
    "category": "기타",
    "event_type": "draw",
    "start_at": "2026-12-01",
@@ -7131,7 +7206,8 @@
    "official_url": "https://www.daangn.com/kr/business-post/%EC%9D%BC%EC%9A%94%EC%9D%BC-%EC%98%A4%ED%94%88-%EC%83%88%EB%B2%BD5%EC%8B%9C-%EA%B0%9C%EC%9E%A5-3-1%EA%B0%9C%EC%9B%94-19-9%EB%A7%8C-it411w6qhop9/",
    "eligibility_summary": "없음",
    "participation_summary": [
-    "이벤트 기간 내 라이즈짐 초월에 회원으로 등록하기"
+    "회원권 3개월 이상 등록·연장하기 (회원권 3개월당 추첨권 1장, PT 10회당 추첨권 1장 지급)",
+    "가입·연장 시 또는 인포 데스크에서 추첨권을 작성해 응모함에 투입하기"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 1000000,
@@ -7139,13 +7215,53 @@
    "needs_detail_check": false,
    "prizes": [
     {
-     "rank_label": "1등",
+     "rank_label": null,
      "prize_name": "현금 100만원",
      "prize_type": "other",
      "quantity": 1,
      "quantity_text": null,
      "face_value_krw": 1000000,
      "estimated_market_value_krw": 1000000,
+     "selection_method": null
+    },
+    {
+     "rank_label": null,
+     "prize_name": "현금 30만원",
+     "prize_type": "other",
+     "quantity": 1,
+     "quantity_text": null,
+     "face_value_krw": 300000,
+     "estimated_market_value_krw": 300000,
+     "selection_method": null
+    },
+    {
+     "rank_label": null,
+     "prize_name": "현금 10만원",
+     "prize_type": "other",
+     "quantity": 1,
+     "quantity_text": null,
+     "face_value_krw": 100000,
+     "estimated_market_value_krw": 100000,
+     "selection_method": null
+    },
+    {
+     "rank_label": null,
+     "prize_name": "스타벅스 3만원 상품권",
+     "prize_type": "other",
+     "quantity": 2,
+     "quantity_text": null,
+     "face_value_krw": 30000,
+     "estimated_market_value_krw": 30000,
+     "selection_method": null
+    },
+    {
+     "rank_label": null,
+     "prize_name": "스타벅스 1만원 상품권",
+     "prize_type": "other",
+     "quantity": 3,
+     "quantity_text": null,
+     "face_value_krw": 10000,
+     "estimated_market_value_krw": 10000,
      "selection_method": null
     }
    ],
@@ -7204,13 +7320,13 @@
    "features": {
     "top_value": "100만원",
     "guaranteed": "없음",
-    "repeat": "반복불가",
+    "repeat": "반복가능",
     "additional_spend": "지출발생",
     "locked": "없음",
-    "visit": "판단불가",
+    "visit": "방문필수",
     "sns_post": "불필요",
     "invite": "불필요",
-    "share_boost": "없음",
+    "share_boost": "상승가능",
     "new_signup_required": "신규필수",
     "transfer_required": "필수아님"
    },
@@ -7224,7 +7340,7 @@
      "value": 1
     },
     {
-     "key": "repeat:impossible",
+     "key": "repeat:optional",
      "value": 1
     },
     {
@@ -7236,6 +7352,10 @@
      "value": 1
     },
     {
+     "key": "visit:required",
+     "value": 1
+    },
+    {
      "key": "sns_post:not_required",
      "value": 1
     },
@@ -7244,7 +7364,7 @@
      "value": 1
     },
     {
-     "key": "share_boost:none",
+     "key": "share_boost:possible",
      "value": 1
     },
     {
@@ -11499,7 +11619,7 @@
    "dedupe_key": "kr-all-20261223-e283e614f431f955",
    "added_at": "2026-12-23",
    "title": "마이리얼트립×하와이 관광청 2인 하와이 여행 이벤트",
-   "organizer": "마이리얼트립, 하와이 관광청(HAWAIʻI TOURISM KOREA)",
+   "organizer": "마이리얼트립, 하와이 관광청",
    "category": "여행·숙박",
    "event_type": "draw",
    "start_at": "2026-12-22",
@@ -11513,22 +11633,22 @@
    "official_url": "https://www.instagram.com/p/DhPt0YMmNoQ/",
    "eligibility_summary": "없음",
    "participation_summary": [
-    "인스타그램 @myrealtrip, @gohawaiikr 팔로우하기",
-    "하와이로 떠나고 싶은 이유와 가서 하고 싶은 것 등 자유롭게 사연을 댓글로 남기기"
+    "@myrealtrip, @gohawaiikr 인스타그램 팔로우하기",
+    "하와이로 떠나고 싶은 이유 또는 가서 하고 싶은 것 등 자유롭게 사연 댓글 남기기"
    ],
    "prerequisite_tags": [],
-   "max_prize_value_krw": 4000000,
+   "max_prize_value_krw": 7000000,
    "confidence_score": 0.6,
    "needs_detail_check": false,
    "prizes": [
     {
      "rank_label": null,
-     "prize_name": "2인 하와이 여행(왕복 항공권 + 숙박 + 투어)",
+     "prize_name": "2인 하와이 여행권 (왕복 항공권 + 숙박 + 투어 포함)",
      "prize_type": "other",
-     "quantity": null,
-     "quantity_text": "1팀",
-     "face_value_krw": 4000000,
-     "estimated_market_value_krw": 4000000,
+     "quantity": 1,
+     "quantity_text": null,
+     "face_value_krw": 7000000,
+     "estimated_market_value_krw": 7000000,
      "selection_method": null
     }
    ],
@@ -11621,7 +11741,7 @@
     }
    ],
    "features": {
-    "top_value": "400만원",
+    "top_value": "700만원",
     "guaranteed": "없음",
     "repeat": "반복불가",
     "additional_spend": "없음",
@@ -11635,7 +11755,7 @@
    },
    "feature_inputs": [
     {
-     "key": "top_value:100_500",
+     "key": "top_value:500_1000",
      "value": 1
     },
     {
@@ -12031,7 +12151,7 @@
     "additional_spend": "없음",
     "locked": "없음",
     "visit": "불필요",
-    "sns_post": "불필요",
+    "sns_post": "댓글 등",
     "invite": "불필요",
     "share_boost": "상승가능",
     "new_signup_required": "신규필수",
@@ -12063,7 +12183,7 @@
      "value": 1
     },
     {
-     "key": "sns_post:not_required",
+     "key": "sns_post:comment",
      "value": 1
     },
     {
@@ -12802,11 +12922,11 @@
    "logo_domain": "kbsec.com",
    "logo_url": "",
    "official_url": "https://www.instagram.com/p/DhMWm0WE4FR/",
-   "eligibility_summary": "없음",
+   "eligibility_summary": "평생 수수료 혜택: KB증권이 처음인 신규고객",
    "participation_summary": [
     "이벤트 신청하기",
-    "타사에서 KB증권으로 국내주식(KOSPI, KOSDAQ) 및 국내상장 ETF, ETN 대체입고하기",
-    "자산유지 기간까지 순입고 금액의 80% 이상 자산 유지하기"
+    "타 증권사에서 KB증권으로 국내주식 등을 대체입고해 순입고 조건 충족하기",
+    "순입고 금액 대비 80% 이상 자산 유지하기"
    ],
    "prerequisite_tags": [
     "타사 국내주식 보유"
@@ -12817,7 +12937,7 @@
    "prizes": [
     {
      "rank_label": null,
-     "prize_name": "현금 300만원(최대, 순입고 금액에 따라)",
+     "prize_name": "현금 최대 300만원 확인불가",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
@@ -12837,7 +12957,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "국내주식 평생 수수료 혜택",
+     "prize_name": "국내주식 평생 수수료 혜택 확인불가",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
@@ -13014,7 +13134,7 @@
    "dedupe_key": "kr-all-20261223-314b8f4fb9816f84",
    "added_at": "2026-12-23",
    "title": "제천시 겨울왕국 페스티벌 시즌2 영수증 경품 이벤트",
-   "organizer": "제천시",
+   "organizer": "제천시청",
    "category": "기타",
    "event_type": "mixed",
    "start_at": "2026-12-23",
@@ -13028,11 +13148,11 @@
    "official_url": "https://www.instagram.com/p/DhEj2Q5nwTt/",
    "eligibility_summary": "없음",
    "participation_summary": [
-    "원도심 문화의거리에서 그 주 영수증 합계 10만원을 모아 추첨일 오후 2~5시에 경품추첨 응모하기",
-    "경품추첨 날을 빼고 매일 저녁 7~9시에 지정 상권의 그날 영수증 합계 3만원을 문화의거리 종합안내소에 제출해 선물뽑기 참여하기"
+    "그 주 영수증 합계 10만원 조건으로 추첨일 오후 2~5시에 경품추첨에 응모하기",
+    "경품추첨 날을 빼고 매일 저녁 7~9시에, 지정 상권에서 그날 사용한 영수증 합계 3만원 조건으로 문화의거리 종합안내소에서 선물뽑기에 참여하기"
    ],
    "prerequisite_tags": [],
-   "max_prize_value_krw": 681000,
+   "max_prize_value_krw": 675000,
    "confidence_score": 0.75,
    "needs_detail_check": false,
    "prizes": [
@@ -13040,25 +13160,25 @@
      "rank_label": null,
      "prize_name": "금 1돈",
      "prize_type": "other",
-     "quantity": null,
+     "quantity": 1,
      "quantity_text": null,
-     "face_value_krw": 681000,
-     "estimated_market_value_krw": 681000,
+     "face_value_krw": 675000,
+     "estimated_market_value_krw": 675000,
      "selection_method": null
     },
     {
      "rank_label": null,
      "prize_name": "항공권",
      "prize_type": "other",
-     "quantity": null,
+     "quantity": 1,
      "quantity_text": null,
-     "face_value_krw": 360000,
-     "estimated_market_value_krw": 360000,
+     "face_value_krw": null,
+     "estimated_market_value_krw": null,
      "selection_method": null
     },
     {
      "rank_label": null,
-     "prize_name": "불멍히터",
+     "prize_name": "불멍히터 확인불가",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
@@ -13068,42 +13188,52 @@
     },
     {
      "rank_label": null,
-     "prize_name": "방한세트",
+     "prize_name": "방한세트 확인불가",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
-     "face_value_krw": 47000,
-     "estimated_market_value_krw": 47000,
+     "face_value_krw": 20000,
+     "estimated_market_value_krw": 20000,
      "selection_method": null
     },
     {
      "rank_label": null,
-     "prize_name": "핸드워머",
+     "prize_name": "핸드워머 확인불가",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
-     "face_value_krw": 35000,
-     "estimated_market_value_krw": 35000,
+     "face_value_krw": 15000,
+     "estimated_market_value_krw": 15000,
      "selection_method": null
     },
     {
      "rank_label": null,
-     "prize_name": "장갑",
+     "prize_name": "장갑 확인불가",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
-     "face_value_krw": 23000,
-     "estimated_market_value_krw": 23000,
+     "face_value_krw": 10000,
+     "estimated_market_value_krw": 10000,
      "selection_method": null
     },
     {
      "rank_label": null,
-     "prize_name": "의림지쌀 500g 참가자",
+     "prize_name": "의림지쌀 500g 확인불가",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
      "face_value_krw": 3000,
      "estimated_market_value_krw": 3000,
+     "selection_method": null
+    },
+    {
+     "rank_label": null,
+     "prize_name": "별도 보물찾기·의림지 추첨권 확인불가",
+     "prize_type": "other",
+     "quantity": null,
+     "quantity_text": null,
+     "face_value_krw": null,
+     "estimated_market_value_krw": null,
      "selection_method": null
     }
    ],
@@ -13192,7 +13322,7 @@
     }
    ],
    "features": {
-    "top_value": "68만원",
+    "top_value": "67.5만원",
     "guaranteed": "없음",
     "repeat": "반복가능",
     "additional_spend": "지출발생, 수단변경",
@@ -13610,7 +13740,7 @@
    "dedupe_key": "kr-all-20261223-3f968ab5dcb38286",
    "added_at": "2026-12-23",
    "title": "거제 프래밀리 풀빌라 & 호텔×NOMCARRIER 2027년 첫 여행 경품",
-   "organizer": "거제 프래밀리 풀빌라 & 호텔 × NOMCARRIER",
+   "organizer": "거제 프래밀리 풀빌라 & 호텔(FRIEMILY POOLVILLA&HOTEL) × NOMCARRIER(놈캐리어, @_nomcore)",
    "category": "여행·숙박",
    "event_type": "draw",
    "start_at": "2026-12-15",
@@ -13624,7 +13754,7 @@
    "official_url": "https://www.instagram.com/p/Dg97LS3EzhY/",
    "eligibility_summary": "없음",
    "participation_summary": [
-    "공식 홈페이지에서 예약하기",
+    "인스타그램 프로필 아래 링크의 공식 홈페이지에서 예약하기",
     "행사 기간 내 투숙하면 자동 응모"
    ],
    "prerequisite_tags": [],
@@ -13797,7 +13927,7 @@
    "dedupe_key": "kr-all-20261223-f1c3c8b1489e2973",
    "added_at": "2026-12-23",
    "title": "칸쵸 호빵을 찾아라!",
-   "organizer": "롯데웰푸드 (@lottewellfood)",
+   "organizer": "롯데웰푸드",
    "category": "식품·외식",
    "event_type": "draw",
    "start_at": "2026-12-01",
@@ -13811,10 +13941,9 @@
    "official_url": "https://www.instagram.com/p/DgM3k-Wkidz/",
    "eligibility_summary": "없음",
    "participation_summary": [
-    "[내 이름을 찾아라] 호빵 속 반가운 이름을 발견해 사진 찍기",
-    "필수 해시태그와 함께 개인 SNS(X, 인스타그램)에 사진 올리기",
-    "[칸쵸호빵문예] 호빵 속 이름의 주인공에게 전하고 싶었던 한 줄을 호빵과 함께 남기거나, 호빵 프린팅을 나만의 감각으로 꾸며 작품 완성하기",
-    "완성한 작품을 필수 해시태그와 함께 개인 SNS(X, 인스타그램)에 업로드하기"
+    "이름이 담긴 호빵을 촬영해 필수 해시태그와 함께 개인 SNS(X, 인스타그램)에 업로드하기",
+    "또는 호빵 속 이름의 주인공에게 하고 싶은 말을 한 줄로 남기거나(호빵시인상), 호빵을 자유롭게 꾸며 촬영하기(호빵화백상)",
+    "@lottewellfood 태그와 필수 해시태그를 포함해 개인 SNS(X, 인스타그램)에 업로드하기 (이벤트 2 참여 시 이벤트 1에도 자동 참여)"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 758000,
@@ -13847,15 +13976,15 @@
      "prize_type": "other",
      "quantity": 1,
      "quantity_text": null,
-     "face_value_krw": 250000,
-     "estimated_market_value_krw": 250000,
+     "face_value_krw": 259000,
+     "estimated_market_value_krw": 259000,
      "selection_method": null
     },
     {
      "rank_label": null,
-     "prize_name": "시인상 롯데백화점 모바일상품권 10만원권",
+     "prize_name": "롯데백화점 모바일상품권 10만원권",
      "prize_type": "other",
-     "quantity": 1,
+     "quantity": 2,
      "quantity_text": null,
      "face_value_krw": 100000,
      "estimated_market_value_krw": 100000,
@@ -13863,17 +13992,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "화백상 롯데백화점 모바일상품권 10만원권",
-     "prize_type": "other",
-     "quantity": 1,
-     "quantity_text": null,
-     "face_value_krw": 100000,
-     "estimated_market_value_krw": 100000,
-     "selection_method": null
-    },
-    {
-     "rank_label": null,
-     "prize_name": "재치상 세븐일레븐 모바일상품권 5만원권",
+     "prize_name": "세븐일레븐 모바일상품권 5만원권",
      "prize_type": "other",
      "quantity": 3,
      "quantity_text": null,
@@ -14005,7 +14124,7 @@
     "visit": "불필요",
     "sns_post": "게시물작성",
     "invite": "불필요",
-    "share_boost": "없음",
+    "share_boost": "상승가능",
     "new_signup_required": "필수아님",
     "transfer_required": "필수아님"
    },
@@ -14043,7 +14162,7 @@
      "value": 1
     },
     {
-     "key": "share_boost:none",
+     "key": "share_boost:possible",
      "value": 1
     },
     {
@@ -14752,7 +14871,7 @@
    "dedupe_key": "kr-all-20261223-cc050ee1ffb02718",
    "added_at": "2026-12-23",
    "title": "더 감로 성수점 오픈 기념 무료 숙박권 이벤트",
-   "organizer": "어디서든 잘 지냄 / 더 감로 성수점",
+   "organizer": "더 감로 성수점 (유튜브 채널 '어디서든 잘 지냄')",
    "category": "여행·숙박",
    "event_type": "draw",
    "start_at": "2026-12-18",
@@ -14767,12 +14886,12 @@
    "eligibility_summary": "없음",
    "participation_summary": [
     "'어디서든 잘 지냄' 채널 구독하기",
-    "해당 영상에 좋아요 누르기",
-    "더 감로 성수점에 가고 싶은 이유를 댓글로 남기기",
-    "구글폼에 숙박 희망일 및 예약 정보를 작성해 제출하기"
+    "해당 영상 좋아요 누르기",
+    "더 감로 성수점에 가고 싶은 이유 댓글 남기기",
+    "숙박 희망일 및 예약 정보를 포함해 구글폼 작성 및 제출하기"
    ],
    "prerequisite_tags": [],
-   "max_prize_value_krw": 265000,
+   "max_prize_value_krw": 290000,
    "confidence_score": 0.5,
    "needs_detail_check": true,
    "prizes": [
@@ -14782,8 +14901,8 @@
      "prize_type": "other",
      "quantity": null,
      "quantity_text": "3팀",
-     "face_value_krw": 265000,
-     "estimated_market_value_krw": 265000,
+     "face_value_krw": 290000,
+     "estimated_market_value_krw": 290000,
      "selection_method": null
     }
    ],
@@ -14892,7 +15011,7 @@
     }
    ],
    "features": {
-    "top_value": "26만원",
+    "top_value": "29만원",
     "guaranteed": "없음",
     "repeat": "반복불가",
     "additional_spend": "없음",
@@ -15169,14 +15288,14 @@
   {
    "dedupe_key": "kr-all-20261223-17d15e57bbfae6ef",
    "added_at": "2026-12-23",
-   "title": "LG유플러스 인터넷+IPTV 가입 혜택·U+tv 스탠드 추첨 이벤트",
-   "organizer": "LG유플러스",
+   "title": "LG유플러스 인터넷+IPTV 가입 혜택·U+tv 스탠드 추첨 이벤트\n- 인터넷+IPTV 가입 혜택\n- 'U+tv 스탠드' 신규 출시 이벤트",
+   "organizer": "LG유플러스 (U+공식온라인스토어)",
    "category": "자동차·전자",
    "event_type": "mixed",
-   "start_at": "2026-12-14",
-   "deadline_at": "2027-02-01",
+   "start_at": "2026-12-01",
+   "deadline_at": "2027-01-31",
    "deadline_precision": "day",
-   "announcement_at": "2027-01-22",
+   "announcement_at": null,
    "announcement_note": "추가 상품권 10만원 추첨 발표 2027-01-22, 혜택 발송 2주 이내. U+tv 스탠드 등 본 추첨 발표일은 공식 페이지 검색 원문에서 확인 불가",
    "winner_url": "",
    "logo_domain": "lguplus.com",
@@ -15184,8 +15303,9 @@
    "official_url": "https://www.lguplus.com/benefit-event/ongoing/80",
    "eligibility_summary": "없음",
    "participation_summary": [
-    "U+공식온라인스토어에서 가입 상담 신청 또는 온라인 가입으로 인터넷+IPTV 신규 가입하기",
-    "설치를 완료하면 U+tv 스탠드 추첨 이벤트에 자동 응모"
+    "U+공식온라인스토어에서 가입 상담 신청 또는 온라인 가입으로 인터넷+IPTV 가입하기",
+    "설치 완료하면 U+tv 스탠드 추첨에 자동 응모",
+    "3년 약정으로 지정 인터넷 요금제와 U+tv 프리미엄 이상에 동시 신규 가입하면 추가 사은품 추첨 대상"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 660000,
@@ -15204,20 +15324,50 @@
     },
     {
      "rank_label": null,
-     "prize_name": "가입 사은품 상품권 41만원 인터넷+IPTV 신규 가입 고객",
+     "prize_name": "LG 50인치 TV 등 인기 가전",
      "prize_type": "other",
      "quantity": null,
-     "quantity_text": null,
+     "quantity_text": "전원",
+     "face_value_krw": 550000,
+     "estimated_market_value_krw": 550000,
+     "selection_method": null
+    },
+    {
+     "rank_label": null,
+     "prize_name": "상품권 41만원(와이파이 기본 1G + 프리미엄 VOD)",
+     "prize_type": "other",
+     "quantity": null,
+     "quantity_text": "전원",
      "face_value_krw": 410000,
      "estimated_market_value_krw": 410000,
      "selection_method": null
     },
     {
      "rank_label": null,
-     "prize_name": "온라인 단독 할인 12만원 인터넷+IPTV 신규 가입 고객",
+     "prize_name": "상품권 36만원(와이파이 기본 500M + 프리미엄)",
      "prize_type": "other",
      "quantity": null,
-     "quantity_text": null,
+     "quantity_text": "전원",
+     "face_value_krw": 360000,
+     "estimated_market_value_krw": 360000,
+     "selection_method": null
+    },
+    {
+     "rank_label": null,
+     "prize_name": "상품권 26만원(와이파이 기본 100M + 실속형)",
+     "prize_type": "other",
+     "quantity": null,
+     "quantity_text": "전원",
+     "face_value_krw": 260000,
+     "estimated_market_value_krw": 260000,
+     "selection_method": null
+    },
+    {
+     "rank_label": null,
+     "prize_name": "온라인 단독 12만원 할인",
+     "prize_type": "other",
+     "quantity": null,
+     "quantity_text": "전원",
      "face_value_krw": 120000,
      "estimated_market_value_krw": 120000,
      "selection_method": null
@@ -15234,12 +15384,12 @@
     },
     {
      "rank_label": null,
-     "prize_name": "U+tv 스탠드 거치대",
+     "prize_name": "고려은단 멀티비타민",
      "prize_type": "other",
-     "quantity": 200,
+     "quantity": 25,
      "quantity_text": null,
-     "face_value_krw": 50000,
-     "estimated_market_value_krw": 50000,
+     "face_value_krw": 25900,
+     "estimated_market_value_krw": 25900,
      "selection_method": null
     },
     {
@@ -15254,12 +15404,12 @@
     },
     {
      "rank_label": null,
-     "prize_name": "고려은단 멀티비타민",
+     "prize_name": "U+tv 스탠드 거치대",
      "prize_type": "other",
-     "quantity": 25,
+     "quantity": 200,
      "quantity_text": null,
-     "face_value_krw": 14900,
-     "estimated_market_value_krw": 14900,
+     "face_value_krw": null,
+     "estimated_market_value_krw": null,
      "selection_method": null
     }
    ],
@@ -16057,7 +16207,7 @@
    "dedupe_key": "kr-all-20261223-ea30061335f876bf",
    "added_at": "2026-12-23",
    "title": "2026 고신대 수시 지원자 이벤트",
-   "organizer": "고신대학교",
+   "organizer": "고신대학교 입학관리팀",
    "category": "플랫폼·SNS",
    "event_type": "draw",
    "start_at": "2026-10-02",
@@ -16069,11 +16219,11 @@
    "logo_domain": "www.kosin.ac.kr",
    "logo_url": "",
    "official_url": "https://www.kosin.ac.kr/myw/index.php?pCode=MN9000040&mode=view&idx=47185",
-   "eligibility_summary": "고신대학교 2027학년도 수시모집 지원자 중 최종 등록자",
+   "eligibility_summary": "고신대학교 2027학년도 수시모집에 지원한 수험생 중 2027학년도 최종 등록자",
    "participation_summary": [
-    "고신대학교 진학정보 사이트에 접속하기",
+    "고신대학교 진학정보 사이트 접속하기",
     "회원가입하기",
-    "진학정보 사이트에서 3가지 테스트 완료하기"
+    "진학정보 사이트 3가지 테스트 완료하기"
    ],
    "prerequisite_tags": [
     "고신대학교 최종 등록자"
@@ -16430,18 +16580,18 @@
    "category": "플랫폼·SNS",
    "event_type": "draw",
    "start_at": "2026-11-09",
-   "deadline_at": "2027-02-28",
+   "deadline_at": "2027-01-31",
    "deadline_precision": "day",
-   "announcement_at": "2027-03-12",
+   "announcement_at": null,
    "announcement_note": "수강 후기 추첨(1·2차 통합)만 안내, 후기 제출 마감일과 당첨자 발표일 미공시. deadline 2027-02-28은 2차 강좌 종료일 기준 추정",
    "winner_url": "",
    "logo_domain": "sw.jj.ac.kr",
    "logo_url": "",
    "official_url": "https://sw.jj.ac.kr/sw/community/notice.do?mode=view&articleNo=537993",
-   "eligibility_summary": "전주대학교 전 구성원(교원·직원·학생)",
+   "eligibility_summary": "전주대학교 구성원",
    "participation_summary": [
-    "사이버캠퍼스에서 AI 추월차선 시즌2 1차 강좌(Claude 활용 과정) 또는 2차 강좌(영상 편집 자동화 과정) 수강하기",
-    "이벤트 참여 링크에서 수강 후기·만족도 설문(2~3분) 작성해 제출하기"
+    "전주대학교 사이버캠퍼스 상단 [AI교육] 탭에서 강좌를 선택해 수강하기",
+    "강좌 수강 후 해당 차수(1차·2차) 후기 작성 폼으로 후기 제출하기"
    ],
    "prerequisite_tags": [
     "전주대학교 구성원"
@@ -16452,9 +16602,9 @@
    "prizes": [
     {
      "rank_label": null,
-     "prize_name": "아이패드 에어 추첨",
+     "prize_name": "아이패드 에어 11",
      "prize_type": "other",
-     "quantity": null,
+     "quantity": 1,
      "quantity_text": null,
      "face_value_krw": 1249000,
      "estimated_market_value_krw": 1249000,
@@ -16462,9 +16612,9 @@
     },
     {
      "rank_label": null,
-     "prize_name": "아이패드 미니 추첨",
+     "prize_name": "아이패드 미니",
      "prize_type": "other",
-     "quantity": null,
+     "quantity": 1,
      "quantity_text": null,
      "face_value_krw": 1149000,
      "estimated_market_value_krw": 1149000,
@@ -16472,22 +16622,12 @@
     },
     {
      "rank_label": null,
-     "prize_name": "에어팟 프로 추첨",
+     "prize_name": "에어팟 프로 3",
      "prize_type": "other",
-     "quantity": null,
+     "quantity": 2,
      "quantity_text": null,
      "face_value_krw": 369000,
      "estimated_market_value_krw": 369000,
-     "selection_method": null
-    },
-    {
-     "rank_label": null,
-     "prize_name": "커피쿠폰 선착순 200명(1차·2차 각 설문 안내 기준)",
-     "prize_type": "other",
-     "quantity": null,
-     "quantity_text": null,
-     "face_value_krw": null,
-     "estimated_market_value_krw": null,
      "selection_method": null
     }
    ],
@@ -16550,7 +16690,7 @@
     "visit": "불필요",
     "sns_post": "불필요",
     "invite": "불필요",
-    "share_boost": "판단불가",
+    "share_boost": "없음",
     "new_signup_required": "필수아님",
     "transfer_required": "필수아님"
    },
@@ -16588,6 +16728,10 @@
      "value": 1
     },
     {
+     "key": "share_boost:none",
+     "value": 1
+    },
+    {
      "key": "new_signup_required:not_required",
      "value": 1
     },
@@ -16613,13 +16757,13 @@
    "logo_domain": "kakaobankcontent.com",
    "logo_url": "",
    "official_url": "https://kakaobankcontent.com/services/campaigns/2612-travel",
-   "eligibility_summary": "만 17세 이상",
+   "eligibility_summary": "만 17세 이상 카카오뱅크 고객",
    "participation_summary": [
     "카카오뱅크 외화통장이 없으면 먼저 개설하기",
     "트래블 체크카드 발급 완료하기",
     "이벤트 페이지에서 참여 완료하기",
-    "응모 후 트래블 체크카드로 국내 온/오프라인 첫 결제하기",
-    "친구에게 공유하기로 링크 보내고 친구가 링크로 이벤트 페이지에 최초 방문하게 하기"
+    "응모 후 트래블 체크카드로 국내 온/오프라인 첫 결제 완료하기",
+    "친구에게 공유하기로 내 링크를 보내 친구가 이벤트 페이지에 최초 방문하게 하기"
    ],
    "prerequisite_tags": [
     "만 17세 이상"
@@ -16644,8 +16788,8 @@
      "prize_type": "other",
      "quantity": 20,
      "quantity_text": null,
-     "face_value_krw": 349000,
-     "estimated_market_value_krw": 349000,
+     "face_value_krw": 399000,
+     "estimated_market_value_krw": 399000,
      "selection_method": null
     },
     {
@@ -16654,16 +16798,16 @@
      "prize_type": "other",
      "quantity": 40,
      "quantity_text": null,
-     "face_value_krw": 195500,
-     "estimated_market_value_krw": 195500,
+     "face_value_krw": 229000,
+     "estimated_market_value_krw": 229000,
      "selection_method": null
     },
     {
      "rank_label": null,
-     "prize_name": "랜덤 달러 최대 30달러",
+     "prize_name": "랜덤 달러 혜택 최대 30달러",
      "prize_type": "other",
      "quantity": null,
-     "quantity_text": "조건 충족자 전원",
+     "quantity_text": "전원",
      "face_value_krw": null,
      "estimated_market_value_krw": null,
      "selection_method": null
@@ -16673,7 +16817,7 @@
      "prize_name": "카카오페이 손해보험 해외여행보험 할인 쿠폰 최대 1만 원",
      "prize_type": "other",
      "quantity": null,
-     "quantity_text": "조건 충족자 전원",
+     "quantity_text": "전원",
      "face_value_krw": 10000,
      "estimated_market_value_krw": 10000,
      "selection_method": null
@@ -17125,10 +17269,10 @@
    "logo_domain": "msi.com",
    "logo_url": "",
    "official_url": "https://www.msi.com/Landing/2026-merry-christmas",
-   "eligibility_summary": "만 18세 이상, 태국·이탈리아·튀르키예·중국·러시아·벨라루스 및 제한·제재·금수 지역 거주자 제외, 사업자가 아닌 최종 소비자만 가능, MSI 및 관계사·제조사·파트너·유통·도소매·대행사 임직원과 직계가족 제외",
+   "eligibility_summary": "만 18세 이상, 태국·이탈리아·터키·중국·러시아·벨라루스 및 제한·제재·금수 대상 국가·지역 제외, 최종 소비자 개인만 가능(사업자 불가), MSI 및 계열사·자회사·제조사·비즈니스 파트너·유통업체·도매업체·재판매업체·소매업체·대행사 직원과 직계 가족 제외",
    "participation_summary": [
-    "MSI Reward Program에 가입하고 등록 이메일 인증하기",
-    "이벤트 웹사이트에서 미니게임을 완료하면 추첨 대상"
+    "이벤트 웹사이트에서 진저브레드 하우스 만들기 미니게임을 완료하고 MSI Reward에 로그인해 응모하기",
+    "또는 구매 없이 성명·우편 주소·전화번호·이메일 주소·이벤트명을 적어 MSI 대만 사무실로 우편 발송해 응모하기 (1인 1회)"
    ],
    "prerequisite_tags": [
     "만 18세 이상"
@@ -17139,7 +17283,7 @@
    "prizes": [
     {
      "rank_label": null,
-     "prize_name": "GeForce RTX™5060 Ti16G VENTUS 2X OC PLUS",
+     "prize_name": "GeForce RTX™ 5060 Ti 16G VENTUS 2X OC PLUS",
      "prize_type": "other",
      "quantity": 1,
      "quantity_text": null,
@@ -17169,7 +17313,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "Liberator GP12 + Chameleon light",
+     "prize_name": "Liberator GP12 + Chameleon light 세트",
      "prize_type": "other",
      "quantity": 20,
      "quantity_text": null,
@@ -17179,7 +17323,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "A Little Christmas Treat 기프트팩(Lucky Mascot Cloak, Lucky Mascot Plushie, Christmas Lucky Doll Key Chain, MSI True Gamer Cotton Hoodie, Trendy Fashion Messenger Bag, Stainless steel tumbler)",
+     "prize_name": "A Little Christmas Treat 선물팩(Lucky Mascot Cloak / Lucky Mascot Plushie / Christmas Lucky Doll Key Chain / MSI True Gamer Cotton Hoodie / Trendy Fashion Messenger Bag / Stainless steel tumbler)",
      "prize_type": "other",
      "quantity": 3,
      "quantity_text": null,
@@ -19866,14 +20010,13 @@
    "logo_domain": "nodam.kr",
    "logo_url": "",
    "official_url": "https://nodam.kr/plus/",
-   "eligibility_summary": "만 14세 미만 법정대리인 동의 필요",
+   "eligibility_summary": "만 14세 미만은 법정대리인 동의 필요",
    "participation_summary": [
-    "공식 링크에서 금연구독 PLUS 미니테스트(6문항, 약 1분)에 참여하면 응모 완료",
-    "결과 카드를 저장해 개인 인스타그램 피드 또는 스토리에 공식 계정 태그와 필수 해시태그와 함께 업로드하면 당첨 확률 상승",
-    "중복·반복 참여 가능하며 참여 횟수가 많을수록 당첨 확률 상승"
+    "nodam.kr 홈페이지에서 6문항(약 1분) 금연구독 PLUS 미니테스트에 참여해 응모하기 (중복·반복 참여 가능)",
+    "(선택) 결과 카드를 저장해 개인 인스타그램 피드 또는 스토리에 @nosmokingkorea 태그와 #금연지원서비스 #금연구독PLUS 해시태그를 달아 업로드하기"
    ],
    "prerequisite_tags": [],
-   "max_prize_value_krw": 1085000,
+   "max_prize_value_krw": 1100000,
    "confidence_score": null,
    "needs_detail_check": false,
    "prizes": [
@@ -19883,8 +20026,8 @@
      "prize_type": "other",
      "quantity": 1,
      "quantity_text": null,
-     "face_value_krw": 1085000,
-     "estimated_market_value_krw": 1085000,
+     "face_value_krw": 1100000,
+     "estimated_market_value_krw": 1100000,
      "selection_method": null
     },
     {
@@ -19893,8 +20036,8 @@
      "prize_type": "other",
      "quantity": 10,
      "quantity_text": null,
-     "face_value_krw": 30800,
-     "estimated_market_value_krw": 30800,
+     "face_value_krw": 35000,
+     "estimated_market_value_krw": 35000,
      "selection_method": null
     },
     {
@@ -19912,7 +20055,7 @@
    "resource_estimate": null,
    "feature_candidates": [],
    "features": {
-    "top_value": "110만원",
+    "top_value": "101만원",
     "guaranteed": "없음",
     "repeat": "반복가능",
     "additional_spend": "없음",
@@ -20693,9 +20836,9 @@
    "official_url": "https://youtu.be/-p1qZmfwA2w",
    "eligibility_summary": "없음",
    "participation_summary": [
-    "유튜브 '롯데하이마트' 채널 구독하고 알림 설정하기",
-    "하이마트 1월 광고 감상하기",
-    "유튜브 영상 댓글에 광고 감상평과 새해 다짐 남기기"
+    "하이마트 채널 구독하고 알림 설정하기",
+    "하이마트 1월 광고 영상 감상하기",
+    "해당 유튜브 영상 댓글에 광고 감상평과 새해 다짐 작성하기"
    ],
    "prerequisite_tags": [],
    "max_prize_value_krw": 400000,
