@@ -9403,7 +9403,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "헤드폰 인원 미공시 가액 미공시 (모델 미공시)",
+     "prize_name": "헤드폰",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
@@ -9413,7 +9413,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "에어팟 인원 미공시 가액 미공시 (모델 미공시)",
+     "prize_name": "에어팟",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
@@ -9423,7 +9423,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "스마트워치 인원 미공시 가액 미공시 (모델 미공시)",
+     "prize_name": "스마트워치",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
@@ -9433,7 +9433,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "자켓(SALOMON) 인원 미공시 가액 미공시 (제품명 미공시)",
+     "prize_name": "자켓(SALOMON)",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
@@ -9443,7 +9443,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "향수 인원 미공시 가액 미공시 (제품명 미공시)",
+     "prize_name": "향수",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
@@ -12125,7 +12125,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "애플 에어팟 프로3 인원 미공시(EVENT 02 총 141명 중)",
+     "prize_name": "애플 에어팟 프로3",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
@@ -12135,7 +12135,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "무신사 상품권 인원 미공시(EVENT 02 총 141명 중)",
+     "prize_name": "무신사 상품권",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
@@ -12145,7 +12145,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "간식(기프티콘) 인원 미공시(EVENT 02 총 141명 중)",
+     "prize_name": "간식(기프티콘)",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
@@ -16452,7 +16452,7 @@
    "prizes": [
     {
      "rank_label": null,
-     "prize_name": "아이패드 에어 추첨(인원 미공시)",
+     "prize_name": "아이패드 에어 추첨",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
@@ -16462,7 +16462,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "아이패드 미니 추첨(인원 미공시)",
+     "prize_name": "아이패드 미니 추첨",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
@@ -16472,7 +16472,7 @@
     },
     {
      "rank_label": null,
-     "prize_name": "에어팟 프로 추첨(인원 미공시)",
+     "prize_name": "에어팟 프로 추첨",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
@@ -19899,12 +19899,12 @@
     },
     {
      "rank_label": null,
-     "prize_name": "GS25 모바일 상품권 30명 금액 미표기",
+     "prize_name": "GS25 모바일 상품권 5,000원",
      "prize_type": "other",
-     "quantity": null,
+     "quantity": 30,
      "quantity_text": null,
-     "face_value_krw": null,
-     "estimated_market_value_krw": null,
+     "face_value_krw": 5000,
+     "estimated_market_value_krw": 5000,
      "selection_method": null
     }
    ],
@@ -19990,7 +19990,7 @@
    "eligibility_summary": "없음",
    "participation_summary": [
     "@kingsmithkr 팔로우하기",
-    "해당 게시물에 좋아요 클릭하기",
+    "해당 게시물에 '좋아요' 누르기",
     "댓글에 새해 다짐 한마디 남기고 친구 소환하기"
    ],
    "prerequisite_tags": [],

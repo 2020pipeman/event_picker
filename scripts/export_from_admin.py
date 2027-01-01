@@ -173,7 +173,7 @@ def parse_prizes(text):
                 else:
                     m = re.search(
                         r"(?:^|\s)(?:(?:가액|금액|가격)\s*)?"
-                        r"(?:판단불가|미확인|확인불가|미공개|미공시)\s*$", rest)
+                        r"(?:판단불가|미확인|확인불가|미공개|미공시|미표기)\s*$", rest)
                     if m:
                         rest = rest[:m.start()].strip()
         # 2) 가액 바로 앞 대상인원: "10명" / "전원" / "조건 충족자 전원" 등.
@@ -208,10 +208,21 @@ def parse_prizes(text):
         if quantity is None and quantity_text is None:
             # 인원 미공시류는 표시할 문구가 아니라 이름에서만 떼어낸다.
             m = re.search(
-                r"(?:^|\s)(?:당첨\s*인원|대상인원|인원)\s*(?:미공개|미확인|확인불가|미공시)\s*$",
+                r"(?:^|\s)(?:당첨\s*인원|대상인원|인원)\s*(?:미공개|미확인|확인불가|미공시|미표기)(?:\s*\([^)]*\))?\s*$",
                 rest)
             if m:
                 rest = rest[:m.start()].strip()
+        # 2-1) 말미에 남은 미표기/미공시류 표기 제거: "(모델 미공시)",
+        #      "인원 미공시(EVENT 02 총 141명 중)", "금액 미표기" 등.
+        for _ in range(4):
+            m = re.search(
+                r"(?:\s*\([^)]*(?:미표기|미공시|확인불가|판단불가|미공개|미확인)[^)]*\)"
+                r"|(?:당첨\s*인원|대상인원|인원|가액|금액|가격)\s*"
+                r"(?:미표기|미공시|확인불가|판단불가|미공개|미확인)(?:\s*\([^)]*\))?"
+                r"|미표기|미공시)\s*$", rest)
+            if not m:
+                break
+            rest = rest[:m.start()].strip()
         # 3) 남은 앞부분이 경품명. 표현은 그대로 두고 공백만 정리한다.
         name = re.sub(r"\s+", " ", rest).strip(" :·,-")
         if not name or re.fullmatch(r"[\d\s]+", name):
