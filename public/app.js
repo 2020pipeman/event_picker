@@ -32,6 +32,20 @@ function normalizeProfile(saved) {
   const base = fresh();
   if (!saved || typeof saved !== "object") return base;
   saved.states = saved.states && typeof saved.states === "object" ? saved.states : {};
+  // 기기 간 병합용 분류 메타: { [eventId]: { state, updatedAt } }.
+  // state가 null이면 분류 해제(tombstone)라 다른 기기에서도 사라진다.
+  // 메타 없는 기존 분류는 updatedAt 0으로 둬 첫 병합 때 합집합이 된다.
+  const rawMeta = saved.stateMeta && typeof saved.stateMeta === "object" ? saved.stateMeta : {};
+  saved.stateMeta = {};
+  for (const [id, row] of Object.entries(rawMeta)) {
+    if (!row || typeof row !== "object") continue;
+    saved.stateMeta[id] = { state: row.state ? String(row.state) : null,
+                            updatedAt: Number(row.updatedAt) || 0 };
+  }
+  for (const [id, state] of Object.entries(saved.states)) {
+    if (!saved.stateMeta[id]) saved.stateMeta[id] = { state: String(state), updatedAt: 0 };
+  }
+  saved.settingsUpdatedAt = Number(saved.settingsUpdatedAt) || 0;
   // 참여완료 카드 스냅샷: 공개 목록에서 빠진 마감 지난 이벤트를 본인의
   // 참여완료 탭에만 보여주기 위해 카드 객체를 프로필에 함께 저장한다.
   saved.joinedCards = saved.joinedCards && typeof saved.joinedCards === "object"
@@ -86,7 +100,7 @@ function load() {
   return fresh();
 }
 function fresh() {
-  return { states: {}, joinedCards: {}, interests: [], tasteText: "", learning: emptyLearning(),
+  return { states: {}, stateMeta: {}, settingsUpdatedAt: 0, joinedCards: {}, interests: [], tasteText: "", learning: emptyLearning(),
            cash: { enabled: false, min: 1000000, cats: ["cash","gift_card"] } };
 }
 function save() {
@@ -109,6 +123,17 @@ window.addEventListener("storage", (ev) => {
       if (typeof render === "function" && events.length) render();
     }
   } catch { /* 깨진 값은 무시 */ }
+});
+// 서버 병합 결과(auth.js가 localStorage에 쓴 뒤 알림)를 새로고침 없이
+// 화면에 반영한다. 여기서 save()를 부르면 동기화가 다시 돌아 루프가
+// 되므로 메모리 프로필만 교체한다.
+window.addEventListener("rudolppu-profile-merged", (ev) => {
+  const saved = ev.detail;
+  if (!saved || typeof saved !== "object") return;
+  me = normalizeProfile(saved);
+  recomputeLearning();
+  if (publicEvents.length) { ensureClassificationSnapshots(); rebuildEvents(); }
+  if (events.length) render();
 });
 // 브라우저가 저장소를 임의로 비우는 경우를 줄인다(지원 브라우저만).
 try { navigator.storage?.persist?.(); } catch { /* 미지원 무시 */ }
@@ -293,6 +318,8 @@ function recomputeLearning() {
 function applyClassification(e, nextState) {
   if (!e?.dedupe_key) return;
   const id = e.dedupe_key;
+  // 병합 기준 시각. 해제도 tombstone으로 남겨 다른 기기에 전파한다.
+  me.stateMeta[id] = { state: nextState || null, updatedAt: Date.now() };
   if (!nextState) {
     delete me.states[id];
     delete me.joinedCards[id];
@@ -374,8 +401,14 @@ function mergeHistorySeed(items) {
     const id = String(item?.event_key || "");
     const state = String(item?.state || "");
     if (!id || !["joined", "thinking", "not_interested", "cannot_join"].includes(state)) return;
+    // 분류 해제(tombstone)가 있는 건은 시드로 되살리지 않는다.
+    if (me.stateMeta[id] && !me.stateMeta[id].state) return;
     if (adoptStates) {
-      if (!me.states[id]) { me.states[id] = state; changed = true; }
+      if (!me.states[id]) {
+        me.states[id] = state;
+        if (!me.stateMeta[id]) me.stateMeta[id] = { state, updatedAt: Number(item.first_seen_at) || 0 };
+        changed = true;
+      }
     } else if (!me.states[id]) return; // 지금은 분류 안 한 건은 되살리지 않는다
     const existing = me.learning.classifications[id];
     const inputs = WL.validInputs(item.inputs);
@@ -687,6 +720,7 @@ function render() {
     });
     if (event) { applyClassification(event, nextState); autoUpdateTaste(); }
     else if (nextState) {
+      me.stateMeta[id] = { state: nextState, updatedAt: Date.now() };
       me.states[id] = nextState;
       if (nextState !== "joined") delete me.joinedCards[id];
       const prev = me.learning.classifications[id];
@@ -696,6 +730,7 @@ function render() {
       recomputeLearning();
     }
     else {
+      me.stateMeta[id] = { state: null, updatedAt: Date.now() };
       delete me.states[id];
       delete me.joinedCards[id];
       delete me.learning.classifications[id];
@@ -863,6 +898,8 @@ $("saveSettings").onclick = () => {
   me.interests = [...draft.interests];
   me.cash = { enabled: draft.cash.enabled, min: draft.cash.min, cats: [...draft.cash.cats] };
   me.learning.tasteAutoText = draft.tasteAutoText;
+  // 설정 병합 기준 시각(기기 간 최신 설정이 이긴다).
+  me.settingsUpdatedAt = Date.now();
   syncPersonalFeatures(me.tasteText);
   settingsDraft = null;
   ui.settingsRendered = false;

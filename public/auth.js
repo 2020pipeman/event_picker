@@ -13,15 +13,25 @@
    if(new URLSearchParams(location.search).get('migrate')){history.replaceState(null,'',location.pathname);}
    
 
-   // restore server profile when local is empty/newer check
-   (async()=>{try{const sp=await (await fetch('/api/profile')).json();
-    if(sp&&sp.states){const local=JSON.parse(localStorage.getItem('event-service-v1')||'{}');
-     const localCount=Object.keys(local.states||{}).length, serverCount=Object.keys(sp.states||{}).length;
-     if(serverCount>localCount){localStorage.setItem('event-service-v1',JSON.stringify(sp));localStorage.setItem('event-service-v1-backup',JSON.stringify(sp));location.reload();return;}}}catch(e){}})();
+   // 기기 간 병합은 syncToServer가 맡는다: 로컬 프로필을 올리면 서버가
+   // 기존 프로필과 이벤트 단위로 병합해 돌려주고, 그 결과를 화면에 반영한다.
    // sync participated events to server: on load, on every classification/settings save, and periodically
    let eventsCache=null,syncTimer=null,syncing=false,syncQueued=false;
    async function syncToServer(){if(syncing){syncQueued=true;return;}syncing=true;
-    try{const prof=JSON.parse(localStorage.getItem('event-service-v1')||'{}');const states=prof.states||{};
+    try{let prof=JSON.parse(localStorage.getItem('event-service-v1')||'{}');
+     // 먼저 서버와 병합한다. 병합 결과가 로컬과 다르면 저장하고 화면에
+     // 알린다(다른 기기 분류·해제가 새로고침 없이 반영된다).
+     try{const res=await fetch('/api/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(prof)});
+      const data=await res.json().catch(()=>null);
+      if(data&&data.profile&&typeof data.profile==='object'){
+       if(JSON.stringify(data.profile)!==JSON.stringify(prof)){
+        prof=data.profile;
+        localStorage.setItem('event-service-v1',JSON.stringify(prof));
+        localStorage.setItem('event-service-v1-backup',JSON.stringify(prof));
+        window.dispatchEvent(new CustomEvent('rudolppu-profile-merged',{detail:prof}));
+       }
+      }}catch(e){}
+     const states=prof.states||{};
      const ids=Object.keys(states).filter(id=>states[id]==='joined');
      if(!eventsCache){const data=await (await fetch('./data/events.json')).json();eventsCache=data.events||data;}
      // 공개 목록에서 빠진 마감 지난 참여완료도 지워지지 않게, 카드
@@ -32,7 +42,7 @@
      try{const res=await (await fetch('/api/participations')).json();
       (res.items||[]).forEach(it=>{const id=String(it.id||'');if(id&&!byId[id])byId[id]={title:it.title,organizer:it.organizer,announcement_at:it.announcement_date,winner_url:it.winner_url};});}catch(e){}
      const items=ids.filter(id=>byId[id]).map(id=>{const ev=byId[id];return{id:id,title:ev.title,organizer:ev.organizer||null,announcement_date:ev.announcement_at||null,winner_url:ev.winner_url||null};});
-     await fetch('/api/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(prof)});
+     // 참여완료는 병합된 분류 기준으로 교체한다.
      await fetch('/api/participations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items,replace:true})});
     }catch(e){}finally{syncing=false;if(syncQueued){syncQueued=false;syncToServer();}}}
    window.addEventListener('rudolppu-profile-saved',()=>{clearTimeout(syncTimer);syncTimer=setTimeout(syncToServer,300);});

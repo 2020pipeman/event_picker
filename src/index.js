@@ -60,6 +60,86 @@ async function scheduled(env){
   const responseBody=await res.text().catch(()=> '');console.log('push send result',r.event_id,res.status,new URL(r.endpoint).origin,responseBody.slice(0,1000));if(res.ok||res.status===201)await env.DB.prepare(`UPDATE participations SET notified_at=? WHERE provider=? AND member_id=? AND event_id=?`).bind(new Date().toISOString(),r.provider,r.member_id,r.event_id).run();}catch(e){console.error('push send failed',r.event_id,e&&e.stack||e)}}
  console.log('push scheduled done');
 }
+// ---- 기기 간 프로필 병합 -------------------------------------------------
+// 분류는 이벤트 단위로 수정 시각(stateMeta.updatedAt)이 최신인 쪽이
+// 이기고, 분류 해제(state:null, tombstone)도 같은 규칙으로 전파된다.
+// 메타가 없는 기존 데이터는 updatedAt 0이라 첫 병합 때 합집합이 된다.
+// 설정(관심 경품·현금성·취향)은 settingsUpdatedAt이 최신인 쪽을 택한다.
+const VALID_STATES=['joined','thinking','not_interested','cannot_join'];
+function profileMeta(prof){
+ const meta={};
+ if(prof&&typeof prof==='object'){
+  for(const[id,row]of Object.entries(prof.stateMeta||{})){
+   if(row&&typeof row==='object')meta[id]={state:VALID_STATES.includes(row.state)?row.state:null,updatedAt:Number(row.updatedAt)||0};
+  }
+  for(const[id,st]of Object.entries(prof.states||{})){
+   if(VALID_STATES.includes(st)&&!meta[id])meta[id]={state:st,updatedAt:0};
+  }
+ }
+ return meta;
+}
+export function mergeProfiles(existing,incoming,classificationRows=[]){
+ const a=existing&&typeof existing==='object'?existing:{};
+ const b=incoming&&typeof incoming==='object'?incoming:{};
+ const metaA=profileMeta(a),metaB=profileMeta(b);
+ // classifications 테이블에만 남은 기존 분류(옛 덮어쓰기로 프로필에서
+ // 사라진 건)를 복구 후보로 넣는다. 메타가 이미 있는 건은 건드리지
+ // 않아 tombstone이 되살아나지 않는다.
+ for(const r of classificationRows){
+  const id=String(r.event_id||'');
+  if(!id||metaA[id]||metaB[id])continue;
+  if(VALID_STATES.includes(r.state))metaA[id]={state:r.state,updatedAt:Date.parse(r.updated_at||'')||0};
+  else if(r.state===''||r.state==null)metaA[id]={state:null,updatedAt:Date.parse(r.updated_at||'')||0};
+ }
+ const stateMeta={},states={};
+ for(const id of new Set([...Object.keys(metaA),...Object.keys(metaB)])){
+  const x=metaA[id],y=metaB[id];
+  let win;
+  if(!x)win=y;else if(!y)win=x;
+  else if(y.updatedAt>x.updatedAt)win=y;
+  else if(x.updatedAt>y.updatedAt)win=x;
+  else win=y.state?y:x; // 동시각이면 분류 있는 쪽(합집합 방향)
+  stateMeta[id]=win;
+  if(win.state)states[id]=win.state;
+ }
+ // 설정: 최신 수정 쪽. 둘 다 시각이 없으면(기존 데이터) 비어 있지
+ // 않은 쪽을 살리고 관심 경품은 합친다.
+ const tA=Number(a.settingsUpdatedAt)||0,tB=Number(b.settingsUpdatedAt)||0;
+ let settings,settingsUpdatedAt;
+ if(tB>tA){settings=b;settingsUpdatedAt=tB}
+ else if(tA>tB){settings=a;settingsUpdatedAt=tA}
+ else{
+  settings={...a,...b,
+   interests:[...new Set([...(a.interests||[]),...(b.interests||[])])],
+   tasteText:(b.tasteText||'').length>=(a.tasteText||'').length?(b.tasteText||''):(a.tasteText||''),
+   cash:(b.cash&&b.cash.enabled)?b.cash:(a.cash||b.cash)};
+  settingsUpdatedAt=tA;
+ }
+ // 학습 스냅샷: 이긴 분류 기준으로 합치고 입력이 있는 쪽을 살린다.
+ const clsA=a.learning?.classifications||{},clsB=b.learning?.classifications||{};
+ const classifications={};
+ for(const[id,st]of Object.entries(states)){
+  const x=clsA[id],y=clsB[id];
+  const pick=(y?.inputs?.length?y:null)||(x?.inputs?.length?x:null)||y||x||{};
+  classifications[id]={state:st,inputs:pick.inputs||[],
+   eligibilityTags:st==='cannot_join'?[...new Set([...(x?.eligibilityTags||[]),...(y?.eligibilityTags||[])])]:[],
+   order:[x?.order,y?.order].filter(n=>Number(n)>0).sort((m,n)=>m-n)[0]||0};
+ }
+ const joinedCards={};
+ for(const[id,st]of Object.entries(states)){
+  if(st!=='joined')continue;
+  const card=b.joinedCards?.[id]||a.joinedCards?.[id];
+  if(card)joinedCards[id]=card;
+ }
+ const seeded=[a.learning?.historySeededAt,b.learning?.historySeededAt].filter(Boolean).sort()[0]||null;
+ return {...settings,states,stateMeta,settingsUpdatedAt,joinedCards,
+  account:b.account||a.account,
+  learning:{...(settings.learning||{}),version:2,classifications,
+   eligibility:settings.learning?.eligibility||{},
+   tasteAutoText:settings.learning?.tasteAutoText||'',
+   personalFeatures:settings.learning?.personalFeatures||[],
+   historySeededAt:seeded}};
+}
 export default{scheduled:async(e,env)=>scheduled(env),async fetch(req,env){
  const url=new URL(req.url);
  if(url.pathname==='/auth/kakao'){
@@ -109,16 +189,26 @@ export default{scheduled:async(e,env)=>scheduled(env),async fetch(req,env){
  if(url.pathname==='/api/db-check'){if(!env.DB)return Response.json({db:false});await ensureTables(env);const r=await env.DB.prepare('SELECT COUNT(*) c FROM members').first();return Response.json({db:true,members:r.c})}
 
  if(url.pathname==='/api/profile'&&req.method==='POST'){const u=await readSession(env,req);if(!u||!env.DB)return Response.json({ok:false},{status:401});await ensureTables(env);const prof=await req.json();const now=new Date().toISOString();
-  await env.DB.prepare(`INSERT INTO profiles VALUES(?,?,?,?) ON CONFLICT(provider,member_id) DO UPDATE SET profile_json=excluded.profile_json,updated_at=excluded.updated_at`).bind(u.provider,u.id,JSON.stringify(prof),now).run();
-  const states=prof.states||{};for(const [eid,st] of Object.entries(states)){await env.DB.prepare(`INSERT INTO classifications VALUES(?,?,?,?,?) ON CONFLICT(provider,member_id,event_id) DO UPDATE SET state=excluded.state,updated_at=excluded.updated_at`).bind(u.provider,u.id,String(eid),String(st),now).run()}
-  return Response.json({ok:true,classifications:Object.keys(states).length})}
- if(url.pathname==='/api/profile'&&req.method==='GET'){const u=await readSession(env,req);if(!u||!env.DB)return Response.json({ok:false},{status:401});await ensureTables(env);const r=await env.DB.prepare('SELECT profile_json FROM profiles WHERE provider=? AND member_id=?').bind(u.provider,u.id).first();return Response.json(r?JSON.parse(r.profile_json):null)}
+  // 덮어쓰지 않고 기존 프로필·분류 테이블과 이벤트 단위로 병합한다.
+  const cur=await env.DB.prepare('SELECT profile_json FROM profiles WHERE provider=? AND member_id=?').bind(u.provider,u.id).first();
+  let existing=null;try{existing=cur?JSON.parse(cur.profile_json):null}catch(e){}
+  const rows=(await env.DB.prepare('SELECT event_id,state,updated_at FROM classifications WHERE provider=? AND member_id=?').bind(u.provider,u.id).all()).results;
+  const merged=mergeProfiles(existing,prof,rows);
+  await env.DB.prepare(`INSERT INTO profiles VALUES(?,?,?,?) ON CONFLICT(provider,member_id) DO UPDATE SET profile_json=excluded.profile_json,updated_at=excluded.updated_at`).bind(u.provider,u.id,JSON.stringify(merged),now).run();
+  // tombstone은 state=''로 남겨 다른 기기의 옛 분류가 되살아나지 않게 한다.
+  for(const [eid,row] of Object.entries(merged.stateMeta)){await env.DB.prepare(`INSERT INTO classifications VALUES(?,?,?,?,?) ON CONFLICT(provider,member_id,event_id) DO UPDATE SET state=excluded.state,updated_at=excluded.updated_at`).bind(u.provider,u.id,String(eid),row.state||'',row.updatedAt?new Date(row.updatedAt).toISOString():now).run()}
+  return Response.json({ok:true,classifications:Object.keys(merged.states).length,profile:merged})}
+ if(url.pathname==='/api/profile'&&req.method==='GET'){const u=await readSession(env,req);if(!u||!env.DB)return Response.json({ok:false},{status:401});await ensureTables(env);const r=await env.DB.prepare('SELECT profile_json FROM profiles WHERE provider=? AND member_id=?').bind(u.provider,u.id).first();
+  if(!r)return Response.json(null);
+  let prof=null;try{prof=JSON.parse(r.profile_json)}catch(e){}
+  const rows=(await env.DB.prepare('SELECT event_id,state,updated_at FROM classifications WHERE provider=? AND member_id=?').bind(u.provider,u.id).all()).results;
+  return Response.json(mergeProfiles(prof,{},rows))}
 
  if(url.pathname==='/api/admin/stats'){if(!env.ADMIN_TOKEN||req.headers.get('x-admin-token')!==env.ADMIN_TOKEN)return Response.json({ok:false},{status:403});await ensureTables(env);
   const q=async sql=>(await env.DB.prepare(sql).all()).results;
   return Response.json({members:await q('SELECT m.*,EXISTS(SELECT 1 FROM push_subscriptions s WHERE s.provider=m.provider AND s.member_id=m.id) AS push_enabled FROM members m ORDER BY m.last_login_at DESC'),
    profiles:await q('SELECT provider,member_id,profile_json,updated_at FROM profiles'),
-   classifications:await q('SELECT state,COUNT(*) c FROM classifications GROUP BY state'),
+   classifications:await q("SELECT state,COUNT(*) c FROM classifications WHERE state<>'' GROUP BY state"),
    participations:await q('SELECT event_id,title,COUNT(*) c FROM participations GROUP BY event_id,title ORDER BY c DESC LIMIT 50')})}
 
  if(url.pathname==='/api/push-test'&&req.method==='POST'){const u=await readSession(env,req);if(!u||!env.DB)return Response.json({ok:false},{status:401});await ensureTables(env);
