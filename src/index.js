@@ -188,6 +188,61 @@ export default{scheduled:async(e,env)=>scheduled(env),async fetch(req,env){
   return Response.json({ok:true})}
  if(url.pathname==='/api/db-check'){if(!env.DB)return Response.json({db:false});await ensureTables(env);const r=await env.DB.prepare('SELECT COUNT(*) c FROM members').first();return Response.json({db:true,members:r.c})}
 
+ // 분류 동기화: 서버가 원본이다. 클라이언트는 바뀐 이벤트만 보내고
+ // (단건 또는 오프라인 큐 배치), 다른 기기는 GET으로 받아 병합한다.
+ if(url.pathname==='/api/classifications'&&req.method==='GET'){const u=await readSession(env,req);if(!u||!env.DB)return Response.json({ok:false},{status:401});await ensureTables(env);
+  const r=await env.DB.prepare('SELECT profile_json FROM profiles WHERE provider=? AND member_id=?').bind(u.provider,u.id).first();
+  let prof=null;try{prof=r?JSON.parse(r.profile_json):null}catch(e){}
+  const rows=(await env.DB.prepare('SELECT event_id,state,updated_at FROM classifications WHERE provider=? AND member_id=?').bind(u.provider,u.id).all()).results;
+  const merged=mergeProfiles(prof,{},rows);
+  return Response.json({ok:true,states:merged.states,stateMeta:merged.stateMeta,joinedCards:merged.joinedCards,classifications:merged.learning.classifications})}
+ if(url.pathname==='/api/classifications'&&req.method==='POST'){const u=await readSession(env,req);if(!u||!env.DB)return Response.json({ok:false},{status:401});await ensureTables(env);
+  const body=await req.json().catch(()=>null);
+  const changes=Array.isArray(body?.changes)?body.changes:(body?.event_id?[body]:[]);
+  const cur=await env.DB.prepare('SELECT profile_json FROM profiles WHERE provider=? AND member_id=?').bind(u.provider,u.id).first();
+  let prof=null;try{prof=cur?JSON.parse(cur.profile_json):null}catch(e){}
+  const rows=(await env.DB.prepare('SELECT event_id,state,updated_at FROM classifications WHERE provider=? AND member_id=?').bind(u.provider,u.id).all()).results;
+  prof=mergeProfiles(prof,{},rows);
+  let applied=0;
+  for(const ch of changes){
+   const id=String(ch?.event_id||'');if(!id)continue;
+   const state=VALID_STATES.includes(ch.state)?ch.state:null;
+   const updatedAt=Number(ch.updatedAt)||Date.now();
+   const existing=prof.stateMeta[id];
+   if(existing&&(existing.updatedAt>updatedAt||(existing.updatedAt===updatedAt&&!state&&existing.state)))continue;
+   prof.stateMeta[id]={state,updatedAt};applied++;
+   if(state)prof.states[id]=state;else delete prof.states[id];
+   if(state==='joined'&&ch.card)prof.joinedCards[id]=ch.card;
+   if(state!=='joined')delete prof.joinedCards[id];
+   if(state)prof.learning.classifications[id]={state,inputs:ch.snapshot?.inputs||prof.learning.classifications[id]?.inputs||[],
+    eligibilityTags:state==='cannot_join'?(ch.snapshot?.eligibilityTags||[]):[],
+    order:ch.snapshot?.order||prof.learning.classifications[id]?.order||updatedAt};
+   else delete prof.learning.classifications[id];
+   await env.DB.prepare(`INSERT INTO classifications VALUES(?,?,?,?,?) ON CONFLICT(provider,member_id,event_id) DO UPDATE SET state=excluded.state,updated_at=excluded.updated_at`).bind(u.provider,u.id,id,state||'',new Date(updatedAt).toISOString()).run();
+   if(state==='joined'&&ch.card)await env.DB.prepare(`INSERT INTO participations(provider,member_id,event_id,title,organizer,announcement_date,winner_url) VALUES(?,?,?,?,?,?,?) ON CONFLICT(provider,member_id,event_id) DO UPDATE SET title=excluded.title,organizer=excluded.organizer,announcement_date=excluded.announcement_date,winner_url=excluded.winner_url`).bind(u.provider,u.id,id,ch.card.title||'',ch.card.organizer||null,ch.card.announcement_at||null,ch.card.winner_url||null).run();
+   else if(state!=='joined')await env.DB.prepare(`DELETE FROM participations WHERE provider=? AND member_id=? AND event_id=?`).bind(u.provider,u.id,id).run();
+  }
+  await env.DB.prepare(`INSERT INTO profiles VALUES(?,?,?,?) ON CONFLICT(provider,member_id) DO UPDATE SET profile_json=excluded.profile_json,updated_at=excluded.updated_at`).bind(u.provider,u.id,JSON.stringify(prof),new Date().toISOString()).run();
+  return Response.json({ok:true,applied,states:prof.states,stateMeta:prof.stateMeta,joinedCards:prof.joinedCards,classifications:prof.learning.classifications})}
+ // 설정 동기화: 분류와 분리해 프로필 단위 최신 수정 시각으로 맞춘다.
+ if(url.pathname==='/api/settings'&&(req.method==='GET'||req.method==='POST')){const u=await readSession(env,req);if(!u||!env.DB)return Response.json({ok:false},{status:401});await ensureTables(env);
+  const cur=await env.DB.prepare('SELECT profile_json FROM profiles WHERE provider=? AND member_id=?').bind(u.provider,u.id).first();
+  let prof=null;try{prof=cur?JSON.parse(cur.profile_json):null}catch(e){}
+  prof=mergeProfiles(prof,{},[]);
+  if(req.method==='POST'){
+   const body=await req.json().catch(()=>null)||{};
+   const incoming={interests:Array.isArray(body.interests)?body.interests:[],cash:body.cash||prof.cash,
+    tasteText:typeof body.tasteText==='string'?body.tasteText:'',
+    settingsUpdatedAt:Number(body.settingsUpdatedAt)||0,
+    learning:{...prof.learning,tasteAutoText:body.tasteAutoText||'',personalFeatures:Array.isArray(body.personalFeatures)?body.personalFeatures:[]}};
+   const merged=mergeProfiles(prof,incoming,[]);
+   prof={...merged,states:prof.states,stateMeta:prof.stateMeta,joinedCards:prof.joinedCards,
+    learning:{...merged.learning,classifications:prof.learning.classifications,historySeededAt:prof.learning.historySeededAt}};
+   await env.DB.prepare(`INSERT INTO profiles VALUES(?,?,?,?) ON CONFLICT(provider,member_id) DO UPDATE SET profile_json=excluded.profile_json,updated_at=excluded.updated_at`).bind(u.provider,u.id,JSON.stringify(prof),new Date().toISOString()).run();
+  }
+  return Response.json({ok:true,interests:prof.interests||[],cash:prof.cash,tasteText:prof.tasteText||'',
+   tasteAutoText:prof.learning?.tasteAutoText||'',personalFeatures:prof.learning?.personalFeatures||[],
+   settingsUpdatedAt:prof.settingsUpdatedAt||0})}
  if(url.pathname==='/api/profile'&&req.method==='POST'){const u=await readSession(env,req);if(!u||!env.DB)return Response.json({ok:false},{status:401});await ensureTables(env);const prof=await req.json();const now=new Date().toISOString();
   // 덮어쓰지 않고 기존 프로필·분류 테이블과 이벤트 단위로 병합한다.
   const cur=await env.DB.prepare('SELECT profile_json FROM profiles WHERE provider=? AND member_id=?').bind(u.provider,u.id).first();

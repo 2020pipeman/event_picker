@@ -1,5 +1,5 @@
-// 사용자 상태는 localStorage에 저장하고, 로그인하면 /api/profile로
-// 동기화한다(auth.js). 특성 11개 가중치는 저장하지 않고 분류 스냅샷
+// 사용자 상태는 localStorage에 저장하고, 로그인하면 분류는 이벤트
+// 단위로, 설정은 분리해 서버와 동기화한다(auth.js). 특성 11개 가중치는 저장하지 않고 분류 스냅샷
 // (learning.classifications)을 weight-learning.js 규칙으로 재생해 만든다.
 const WL = window.RudolppuWeights;
 const LS_KEY = "event-service-v1";
@@ -124,6 +124,23 @@ window.addEventListener("storage", (ev) => {
     }
   } catch { /* 깨진 값은 무시 */ }
 });
+// 분류 변경은 로컬 큐에 남기고 auth.js가 이벤트 단위로 서버에 보낸다.
+// 오프라인·전송 실패 시 큐에 남아 다음 동기화 때 재전송된다.
+const LS_QUEUE_KEY = "rudolppu-classification-queue";
+function queueClassification(id) {
+  const meta = me.stateMeta[id];
+  if (!meta) return;
+  const change = { event_id: id, state: meta.state, updatedAt: meta.updatedAt,
+    card: meta.state === "joined" ? (me.joinedCards[id] || null) : null,
+    snapshot: me.learning.classifications[id] || null };
+  try {
+    const queue = JSON.parse(localStorage.getItem(LS_QUEUE_KEY) || "[]")
+      .filter((c) => c.event_id !== id);
+    queue.push(change);
+    localStorage.setItem(LS_QUEUE_KEY, JSON.stringify(queue));
+  } catch { /* 큐 저장 실패 시에도 화면 반영은 유지 */ }
+  try { window.dispatchEvent(new CustomEvent("rudolppu-classification-changed", { detail: change })); } catch { /* 무시 */ }
+}
 // 서버 병합 결과(auth.js가 localStorage에 쓴 뒤 알림)를 새로고침 없이
 // 화면에 반영한다. 여기서 save()를 부르면 동기화가 다시 돌아 루프가
 // 되므로 메모리 프로필만 교체한다.
@@ -738,6 +755,7 @@ function render() {
     }
     rebuildEvents();
     save();
+    queueClassification(id);
     ui.classifying = true;
     animateCardToTab(b.closest(".card"), targetTab, () => {
       ui.classifying = false;
@@ -905,7 +923,9 @@ $("saveSettings").onclick = () => {
   ui.settingsRendered = false;
   ui.cashEditorOpen = false;
   ui.addingInterest = false;
-  save(); setPanel(false); render();
+  save();
+  try { window.dispatchEvent(new CustomEvent("rudolppu-settings-changed")); } catch { /* 무시 */ }
+  setPanel(false); render();
   showToast("내 취향이 저장되었습니다");
 };
 function fitTaste() { const el = $("tasteText"); el.style.height = "auto"; el.style.height = Math.min(el.scrollHeight, window.innerHeight - 130) + "px"; }

@@ -13,42 +13,105 @@
    if(new URLSearchParams(location.search).get('migrate')){history.replaceState(null,'',location.pathname);}
    
 
-   // 기기 간 병합은 syncToServer가 맡는다: 로컬 프로필을 올리면 서버가
-   // 기존 프로필과 이벤트 단위로 병합해 돌려주고, 그 결과를 화면에 반영한다.
-   // sync participated events to server: on load, on every classification/settings save, and periodically
-   let eventsCache=null,syncTimer=null,syncing=false,syncQueued=false;
-   async function syncToServer(){if(syncing){syncQueued=true;return;}syncing=true;
-    try{let prof=JSON.parse(localStorage.getItem('event-service-v1')||'{}');
-     // 먼저 서버와 병합한다. 병합 결과가 로컬과 다르면 저장하고 화면에
-     // 알린다(다른 기기 분류·해제가 새로고침 없이 반영된다).
-     try{const res=await fetch('/api/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(prof)});
+   // 분류 동기화: 서버가 원본이다. 바뀐 이벤트만 보내고(오프라인 큐
+   // 재전송 포함), 로드·포커스 복귀·주기 동기화 때 서버 분류를 받아
+   // 이벤트별 수정 시각으로 병합한다. 설정은 분리해 최신 수정 쪽을 택한다.
+   let eventsCache=null,syncing=false,syncQueued=false;
+   const QUEUE_KEY='rudolppu-classification-queue';
+   const readLocal=()=>{try{return JSON.parse(localStorage.getItem('event-service-v1')||'{}')}catch(e){return{}}};
+   const writeLocal=prof=>{localStorage.setItem('event-service-v1',JSON.stringify(prof));localStorage.setItem('event-service-v1-backup',JSON.stringify(prof));window.dispatchEvent(new CustomEvent('rudolppu-profile-merged',{detail:prof}));};
+   function mergeServerClassifications(prof,data){
+    prof.states=prof.states||{};prof.stateMeta=prof.stateMeta||{};prof.joinedCards=prof.joinedCards||{};
+    prof.learning=prof.learning||{};prof.learning.classifications=prof.learning.classifications||{};
+    const serverMeta=data.stateMeta||{};
+    // 로컬에만 있거나 로컬이 더 최신인 분류는 서버로 올릴 대상으로 남긴다.
+    const toPush=[];
+    for(const[id,meta]of Object.entries(prof.stateMeta)){
+     const sm=serverMeta[id];
+     if(!sm||meta.updatedAt>sm.updatedAt)toPush.push(id);
+    }
+    for(const[id,sm]of Object.entries(serverMeta)){
+     const lm=prof.stateMeta[id];
+     if(lm&&lm.updatedAt>sm.updatedAt)continue;
+     if(lm&&lm.updatedAt===sm.updatedAt&&lm.state&&!sm.state)continue;
+     prof.stateMeta[id]=sm;
+     if(sm.state){prof.states[id]=sm.state;
+      if(data.classifications&&data.classifications[id])prof.learning.classifications[id]=data.classifications[id];
+      if(sm.state==='joined'&&data.joinedCards&&data.joinedCards[id])prof.joinedCards[id]=data.joinedCards[id];
+      if(sm.state!=='joined')delete prof.joinedCards[id];
+     }else{delete prof.states[id];delete prof.joinedCards[id];delete prof.learning.classifications[id];}
+    }
+    return toPush;
+   }
+   async function flushQueue(){
+    let queue=[];try{queue=JSON.parse(localStorage.getItem(QUEUE_KEY)||'[]')}catch(e){}
+    if(!queue.length)return true;
+    try{const res=await fetch('/api/classifications',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({changes:queue})});
+     if(!res.ok)return false;
+     const sent=new Set(queue.map(c=>c.event_id+':'+c.updatedAt));
+     let rest=[];try{rest=JSON.parse(localStorage.getItem(QUEUE_KEY)||'[]')}catch(e){}
+     localStorage.setItem(QUEUE_KEY,JSON.stringify(rest.filter(c=>!sent.has(c.event_id+':'+c.updatedAt))));
+     return true;
+    }catch(e){return false}
+   }
+   async function syncSettings(prof){
+    try{
+     const localT=Number(prof.settingsUpdatedAt)||0;
+     const syncedT=Number(localStorage.getItem('rudolppu-settings-synced-at'))||0;
+     if(localT>syncedT){
+      const res=await fetch('/api/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({interests:prof.interests||[],cash:prof.cash,tasteText:prof.tasteText||'',tasteAutoText:prof.learning?.tasteAutoText||'',personalFeatures:prof.learning?.personalFeatures||[],settingsUpdatedAt:localT})});
       const data=await res.json().catch(()=>null);
-      if(data&&data.profile&&typeof data.profile==='object'){
-       if(JSON.stringify(data.profile)!==JSON.stringify(prof)){
-        prof=data.profile;
-        localStorage.setItem('event-service-v1',JSON.stringify(prof));
-        localStorage.setItem('event-service-v1-backup',JSON.stringify(prof));
-        window.dispatchEvent(new CustomEvent('rudolppu-profile-merged',{detail:prof}));
+      if(data&&data.ok){localStorage.setItem('rudolppu-settings-synced-at',String(data.settingsUpdatedAt||localT));return data;}
+      return null;
+     }
+     const res=await fetch('/api/settings');const data=await res.json().catch(()=>null);
+     return data&&data.ok?data:null;
+    }catch(e){return null}
+   }
+   async function syncToServer(){if(syncing){syncQueued=true;return;}syncing=true;
+    try{
+     await flushQueue();
+     let prof=readLocal();const before=JSON.stringify(prof);
+     // 서버 분류 받아 병합. 로컬에만 있는 기존 분류(첫 병합)는 큐에
+     // 넣어 올려 합집합이 되게 한다.
+     try{const res=await fetch('/api/classifications');const data=await res.json().catch(()=>null);
+      if(data&&data.ok){
+       const toPush=mergeServerClassifications(prof,data);
+       if(toPush.length){
+        let queue=[];try{queue=JSON.parse(localStorage.getItem(QUEUE_KEY)||'[]')}catch(e){}
+        const queued=new Set(queue.map(c=>c.event_id));
+        toPush.filter(id=>!queued.has(id)).forEach(id=>queue.push({event_id:id,state:prof.stateMeta[id].state,updatedAt:prof.stateMeta[id].updatedAt,card:prof.stateMeta[id].state==='joined'?(prof.joinedCards[id]||null):null,snapshot:prof.learning.classifications[id]||null}));
+        localStorage.setItem(QUEUE_KEY,JSON.stringify(queue));
+        await flushQueue();
        }
       }}catch(e){}
-     const states=prof.states||{};
-     const ids=Object.keys(states).filter(id=>states[id]==='joined');
+     const settings=await syncSettings(prof);
+     if(settings&&(Number(settings.settingsUpdatedAt)||0)>(Number(prof.settingsUpdatedAt)||0)){
+      prof.interests=settings.interests;prof.cash=settings.cash;prof.tasteText=settings.tasteText;
+      prof.settingsUpdatedAt=settings.settingsUpdatedAt;
+      prof.learning=prof.learning||{};prof.learning.tasteAutoText=settings.tasteAutoText;
+      prof.learning.personalFeatures=settings.personalFeatures;
+      localStorage.setItem('rudolppu-settings-synced-at',String(settings.settingsUpdatedAt));
+     }
+     if(JSON.stringify(prof)!==before)writeLocal(prof);
+     // 참여완료 기록은 병합된 분류 기준으로 맞춘다. 마감 지난
+     // 참여완료 카드 스냅샷·기존 서버 기록은 카드 정보로만 쓴다.
+     const ids=Object.keys(prof.states||{}).filter(id=>prof.states[id]==='joined');
      if(!eventsCache){const data=await (await fetch('./data/events.json')).json();eventsCache=data.events||data;}
-     // 공개 목록에서 빠진 마감 지난 참여완료도 지워지지 않게, 카드
-     // 스냅샷(joinedCards)과 기존 서버 기록까지 포함해 items를 만든다.
      const byId={};
      eventsCache.forEach(ev=>{byId[String(ev.dedupe_key||ev.id)]=ev;});
      Object.entries(prof.joinedCards||{}).forEach(([id,card])=>{if(card&&typeof card==='object'&&!byId[id])byId[id]=card;});
      try{const res=await (await fetch('/api/participations')).json();
       (res.items||[]).forEach(it=>{const id=String(it.id||'');if(id&&!byId[id])byId[id]={title:it.title,organizer:it.organizer,announcement_at:it.announcement_date,winner_url:it.winner_url};});}catch(e){}
      const items=ids.filter(id=>byId[id]).map(id=>{const ev=byId[id];return{id:id,title:ev.title,organizer:ev.organizer||null,announcement_date:ev.announcement_at||null,winner_url:ev.winner_url||null};});
-     // 참여완료는 병합된 분류 기준으로 교체한다.
      await fetch('/api/participations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items,replace:true})});
     }catch(e){}finally{syncing=false;if(syncQueued){syncQueued=false;syncToServer();}}}
-   window.addEventListener('rudolppu-profile-saved',()=>{clearTimeout(syncTimer);syncTimer=setTimeout(syncToServer,300);});
+   window.addEventListener('rudolppu-classification-changed',()=>{flushQueue().then(ok=>{if(ok)syncToServer();});});
+   window.addEventListener('rudolppu-settings-changed',()=>{syncToServer();});
+   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncToServer();});
+   window.addEventListener('focus',()=>{syncToServer();});
    syncToServer();
 
-   
    const notifBtn=document.getElementById('openNotificationSettings');
    if(notifBtn)notifBtn.onclick=async()=>{
     document.getElementById('settingsMenu').hidden=true;
