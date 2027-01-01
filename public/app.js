@@ -179,7 +179,7 @@ const KR_SECOND_LEVEL = new Set(["co.kr", "or.kr", "go.kr", "ac.kr", "ne.kr",
 function logoDomain(officialUrl) {
   let host = "";
   try { host = new URL(officialUrl).hostname.toLowerCase(); } catch { return ""; }
-  if (!host || PLATFORM_HOSTS.some((p) => host === p || host.endsWith("." + p))) return "";
+  if (!host || (host !== "pay.naver.com" && PLATFORM_HOSTS.some((p) => host === p || host.endsWith("." + p)))) return "";
   const parts = host.split(".").filter(Boolean);
   if (parts.length <= 2) return host;
   // blog.kbsec.com, m.megastudy.net처럼 서브도메인은 상위 도메인 로고를 쓴다.
@@ -192,12 +192,27 @@ function organizerLogo(e) {
     .replace(/^[^0-9A-Za-z가-힣]+/, ""))[0] || "?").toUpperCase();
   let hash = 0;
   for (const ch of name) hash = (hash * 31 + ch.codePointAt(0)) >>> 0;
-  const domain = logoDomain(e.logo_url || (e.logo_domain ? 'https://'+e.logo_domain : e.official_url));
-  // 파비콘이 없으면 Google 서비스가 16px 기본 지구본을 돌려주므로 그 경우도
-  // 이니셜 아바타를 유지하고, 로드 실패 시에도 이미지를 지워 아바타가 보이게 한다.
-  const img = domain
-    ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth<=16)this.remove();else this.classList.add('is-loaded')" onerror="this.remove()">`
-    : "";
+  // logo_url이 있으면 그 파일을 그대로 쓴다. 없으면 logo_domain(주최사 공식
+  // 도메인)의 파비콘을 쓰되, www·서브도메인을 떼면 Google 파비콘이 없는
+  // 도메인이 많아(예: emart.com은 없고 www.emart.com은 있음) 전체 호스트 →
+  // www 호스트 → 상위 도메인 순으로 시도한다. 캠페인·플랫폼 도메인은
+  // logoDomain이 걸러 이니셜 아바타로 대체한다.
+  let img = "";
+  if (e.logo_url) {
+    img = `<img src="${esc(e.logo_url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="this.classList.add('is-loaded')" onerror="this.remove()">`;
+  } else {
+    const rawHost = (() => {
+      try { return new URL(e.logo_domain ? 'https://' + e.logo_domain : e.official_url).hostname.toLowerCase(); }
+      catch { return ""; }
+    })();
+    const registrable = logoDomain(e.logo_domain ? 'https://' + e.logo_domain : e.official_url);
+    const candidates = [...new Set([rawHost, rawHost && !rawHost.startsWith("www.") ? "www." + rawHost : "", registrable]
+      .filter((h) => h && logoDomain('https://' + h)))];
+    if (candidates.length) {
+      const urls = candidates.map((h) => `https://www.google.com/s2/favicons?domain=${encodeURIComponent(h)}&sz=128`);
+      img = `<img src="${urls[0]}" data-fallbacks="${esc(urls.slice(1).join("|"))}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth<=16){var f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else this.remove();}else this.classList.add('is-loaded')" onerror="var f=(this.dataset.fallbacks||'').split('|').filter(Boolean);if(f.length){this.dataset.fallbacks=f.slice(1).join('|');this.src=f[0];}else this.remove();">`;
+    }
+  }
   return `<span class="organizer-logo" style="--logo-hue:${hash % 360}" aria-hidden="true"><span class="organizer-initial">${esc(initial)}</span>${img}</span>`;
 }
 

@@ -306,6 +306,24 @@ def main():
             cells_by_event.setdefault(fr["event_id"], {})[fr["column_key"]] = \
                 fr["value"].strip()
 
+    # 로고 수집 단계(주최사 확정 이후) 결과: 주최사 단위 캐시를 우선 쓴다.
+    # base 병합의 옛 로고가 새 로고 단계 값을 덮지 않는다.
+    logos_by_organizer = {}
+    tables = {r[0] for r in con.execute(
+        "SELECT name FROM sqlite_master WHERE type='table'")}
+    if "organizer_logos" in tables:
+        cols = {r[1] for r in con.execute("PRAGMA table_info(organizer_logos)")}
+        name_col = next((c for c in ("organizer", "organizer_name", "name")
+                         if c in cols), None)
+        if name_col:
+            for lr in con.execute("SELECT * FROM organizer_logos"):
+                d = dict(lr)
+                logo_url = (d.get("logo_url") or "").strip()
+                logo_domain = (d.get("logo_domain") or "").strip()
+                if logo_url or logo_domain:
+                    logos_by_organizer[(d.get(name_col) or "").strip()] = (
+                        logo_domain, logo_url)
+
     converted, failed = [], []
     feature_complete = 0
     for r in rows:
@@ -349,8 +367,10 @@ def main():
             "announcement_at": date_value(r["announcement_date"]),
             "announcement_note": base.get("announcement_note") or "",
             "winner_url": base.get("winner_url") or "",
-            "logo_domain": base.get("logo_domain") or host,
-            "logo_url": base.get("logo_url") or "",
+            "logo_domain": (logos_by_organizer.get(r["organizer"].strip(), ("", ""))[0]
+                            or base.get("logo_domain") or host),
+            "logo_url": (logos_by_organizer.get(r["organizer"].strip(), ("", ""))[1]
+                         or base.get("logo_url") or ""),
             "official_url": r["official_url"].strip(),
             "eligibility_summary": r["eligibility"].strip(),
             "participation_summary": participation,
