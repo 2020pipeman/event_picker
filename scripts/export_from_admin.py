@@ -7,9 +7,9 @@
 정규화 입력)로 함께 포함한다. 카드 화면에는 표시되지 않는다.
 
 기존 상용 목록에 있던 행은 카테고리·로고·등록일 등 관리자 DB에 없는
-필드를 기존 값으로 유지한다. 배포기준에서 빠진 기존 행 중 마감이
-지난 행은 참여완료 탭 표시를 위해 남기고, 마감이 지나지 않은 행은
-목록에서 뺀다.
+필드를 기존 값으로 유지한다. 공개 목록은 배포기준 충족 변환분만으로
+구성한다. 마감이 지난 이벤트는 공개 파일에 남기지 않으며, 참여완료한
+본인에게만 프론트엔드가 브라우저·서버 기록으로 참여완료 탭에 보여준다.
 """
 import argparse
 import json
@@ -110,38 +110,85 @@ def feature_inputs(cells):
 
 
 def parse_prizes(text):
+    """경품 셀 양식 "{경품명} {대상인원} {1인당 가액}"을 오른쪽부터 나눈다.
+
+    인원수와 가액만 떼어내고 경품명은 셀에 적힌 표현 그대로 보존한다.
+    경품명 안의 금액 표기(예: "3만원권", "현금 100만원")를 풀어 쓰거나
+    콤마를 공백으로 바꾸지 않는다. 가액 앞의 "약"은 가액 표현의 일부라
+    경품명에 남기지 않는다.
+    """
     prizes, errors = [], []
     lines = [l.strip() for l in re.split(r"\n+", text) if l.strip()]
     if not lines:
         errors.append("경품 셀이 비어 있습니다")
     for raw in lines:
-        line = re.sub(r"^[-•*·]\s*", "", raw)
+        line = re.sub(r"^[-•*·]\s*", "", raw).strip()
         rank = None
         m = re.match(r"^(\d+\s*등|대상|최우수상|우수상|장려상)\s*[:.)]?\s+", line)
         if m:
             rank = re.sub(r"\s+", "", m.group(1))
-            line = line[m.end():]
+            line = line[m.end():].strip()
+        rest = line
         face = None
-        manwon = list(re.finditer(r"([\d,]+(?:\.\d+)?)\s*만원", line))
-        won = list(re.finditer(r"([\d,]+)\s*원", line))
-        if manwon:
-            m = manwon[-1]
-            face = round(float(m.group(1).replace(",", "")) * 10000)
-            line = line[:m.start()] + " " + line[m.end():]
-        elif won:
-            m = won[-1]
-            face = int(m.group(1).replace(",", ""))
-            line = line[:m.start()] + " " + line[m.end():]
-        quantity = None
-        m = re.search(r"(\d[\d,]*)\s*명", line)
+        # 1) 맨 끝 가액: "약 11,200원" / "30,000원" / "10만원" / "1~10원" /
+        #    "가액 미확인" / "확인불가" 같은 가액 자리 표기.
+        m = re.search(
+            r"(?:^|\s)(?:약\s*)?([\d,]+(?:\.\d+)?)\s*~\s*([\d,]+(?:\.\d+)?)\s*원\s*$",
+            rest)
         if m:
-            quantity = int(m.group(1).replace(",", ""))
-            line = line[:m.start()] + " " + line[m.end():]
+            face = int(float(m.group(2).replace(",", "")))
+            rest = rest[:m.start()].strip()
         else:
-            m = re.search(r"(전원|선착순)", line)
+            m = re.search(
+                r"(?:^|\s)(?:약\s*)?([\d,]+(?:\.\d+)?)\s*(억원|만원|원)\s*$",
+                rest)
             if m:
-                line = line[:m.start()] + " " + line[m.end():]
-        name = re.sub(r"[\s:·,()/\-]+", " ", line).strip()
+                amount = float(m.group(1).replace(",", ""))
+                unit = {"억원": 100000000, "만원": 10000, "원": 1}[m.group(2)]
+                face = round(amount * unit)
+                rest = rest[:m.start()].strip()
+            else:
+                m = re.search(r"(?:^|\s)(?:(?:가액|금액|가격)\s*)?(?:미확인|확인불가|미공개|미공시)\s*$", rest)
+                if m:
+                    rest = rest[:m.start()].strip()
+        # 2) 가액 바로 앞 대상인원: "10명" / "전원" / "조건 충족자 전원" 등.
+        #    숫자가 아닌 문구는 quantity_text에 그대로 담아 카드에 표기한다.
+        quantity = None
+        quantity_text = None
+        m = re.search(r"(?:^|\s)(\d[\d,]*)\s*(만)?\s*명\s*$", rest)
+        if m:
+            quantity = int(m.group(1).replace(",", "")) * (10000 if m.group(2) else 1)
+            rest = rest[:m.start()].strip()
+            # "선착순 100명"의 선착순은 대상 문구라 이름에 남기지 않는다.
+            m2 = re.search(r"(?:^|\s)선착순\s*$", rest)
+            if m2:
+                quantity_text = f"선착순 {quantity:,}명"
+                quantity = None
+                rest = rest[:m2.start()].strip()
+        if quantity is None and quantity_text is None:
+            m = re.search(r"(?:^|\s)(\d[\d,]*)\s*(팀|인|건|편)\s*$", rest)
+            if m:
+                quantity_text = f"{m.group(1)}{m.group(2)}"
+                rest = rest[:m.start()].strip()
+        if quantity is None and quantity_text is None:
+            m = re.search(
+                r"(?:^|\s)("
+                r"조건\s*충족자\s*전원|조건충족시\s*전원|조건\s*충족\s*시\s*전원|"
+                r"\S+\s+(?:작성자|고객|회원|구매자|가입자|신청자|참여자|응모자|이용자|당선자)\s*전원|"
+                r"각\s*부문\s*당선자|전원|선착순|모두)\s*$",
+                rest)
+            if m:
+                quantity_text = re.sub(r"\s+", " ", m.group(1)).strip()
+                rest = rest[:m.start()].strip()
+        if quantity is None and quantity_text is None:
+            # 인원 미공시류는 표시할 문구가 아니라 이름에서만 떼어낸다.
+            m = re.search(
+                r"(?:^|\s)(?:당첨\s*인원|대상인원|인원)\s*(?:미공개|미확인|확인불가|미공시)\s*$",
+                rest)
+            if m:
+                rest = rest[:m.start()].strip()
+        # 3) 남은 앞부분이 경품명. 표현은 그대로 두고 공백만 정리한다.
+        name = re.sub(r"\s+", " ", rest).strip(" :·,-")
         if not name or re.fullmatch(r"[\d\s]+", name):
             errors.append(f'경품 줄을 나누지 못했습니다: "{raw}"')
             continue
@@ -150,6 +197,7 @@ def parse_prizes(text):
             "prize_name": name,
             "prize_type": "other",
             "quantity": quantity,
+            "quantity_text": quantity_text,
             "face_value_krw": face,
             "estimated_market_value_krw": face,
             "selection_method": None,
@@ -273,18 +321,16 @@ def main():
         converted.append(event)
 
     converted_keys = {e["dedupe_key"] for e in converted}
-    # 마감이 지난 기존 행은 참여완료 탭 표시를 위해 남긴다.
-    kept_ended = [
-        e for e in live["events"]
-        if e["dedupe_key"] not in converted_keys
-        and (e.get("deadline_at") or "")[:10] < today
+    # 공개 목록은 배포기준 충족 변환분만이다. 마감 지난 기존 행도 남기지
+    # 않는다(참여완료 본인 표시는 프론트엔드 스냅샷·서버 기록이 맡는다).
+    removed = [
+        e for e in live["events"] if e["dedupe_key"] not in converted_keys
     ]
-    dropped = [
-        e for e in live["events"]
-        if e["dedupe_key"] not in converted_keys
-        and (e.get("deadline_at") or "")[:10] >= today
+    removed_ended = [
+        e for e in removed if (e.get("deadline_at") or "")[:10] < today
     ]
-    events = converted + kept_ended
+    dropped = [e for e in removed if e not in removed_ended]
+    events = converted
     out = {
         "source": f"admin export {today} (ibenteu-db-gwanrija)",
         "count": len(events),
@@ -298,7 +344,8 @@ def main():
         "failed": failed,
         "feature_complete": feature_complete,
         "feature_missing": len(converted) - feature_complete,
-        "kept_ended": len(kept_ended),
+        "removed_ended": len(removed_ended),
+        "removed_total": len(removed),
         "dropped_future": len(dropped),
         "dropped_titles": [e["title"] for e in dropped],
         "total": len(events),

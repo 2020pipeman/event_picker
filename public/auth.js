@@ -24,7 +24,14 @@
     try{const prof=JSON.parse(localStorage.getItem('event-service-v1')||'{}');const states=prof.states||{};
      const ids=Object.keys(states).filter(id=>states[id]==='joined');
      if(!eventsCache){const data=await (await fetch('./data/events.json')).json();eventsCache=data.events||data;}
-     const items=eventsCache.filter(ev=>ids.includes(String(ev.dedupe_key||ev.id))).map(ev=>({id:ev.dedupe_key||ev.id,title:ev.title,organizer:ev.organizer||null,announcement_date:ev.announcement_at||null,winner_url:ev.winner_url||null}));
+     // 공개 목록에서 빠진 마감 지난 참여완료도 지워지지 않게, 카드
+     // 스냅샷(joinedCards)과 기존 서버 기록까지 포함해 items를 만든다.
+     const byId={};
+     eventsCache.forEach(ev=>{byId[String(ev.dedupe_key||ev.id)]=ev;});
+     Object.entries(prof.joinedCards||{}).forEach(([id,card])=>{if(card&&typeof card==='object'&&!byId[id])byId[id]=card;});
+     try{const res=await (await fetch('/api/participations')).json();
+      (res.items||[]).forEach(it=>{const id=String(it.id||'');if(id&&!byId[id])byId[id]={title:it.title,organizer:it.organizer,announcement_at:it.announcement_date,winner_url:it.winner_url};});}catch(e){}
+     const items=ids.filter(id=>byId[id]).map(id=>{const ev=byId[id];return{id:id,title:ev.title,organizer:ev.organizer||null,announcement_date:ev.announcement_at||null,winner_url:ev.winner_url||null};});
      await fetch('/api/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(prof)});
      await fetch('/api/participations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items,replace:true})});
     }catch(e){}finally{syncing=false;if(syncQueued){syncQueued=false;syncToServer();}}}

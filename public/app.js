@@ -6,6 +6,9 @@ const TABS = [["pending","검토 대기"],["joined","참여 완료"],["thinking"
               ["not_interested","안땡김"],["cannot_join","참여 불가"]];
 const CASH_CATS = [["cash","현금"],["gift_card","상품권"],["points","포인트"],["cashback","캐시백"]];
 let events = [];
+let publicEvents = [];
+// 서버 참여완료 기록으로 만든 최소 카드(스냅샷 없는 기존 참여완료 마이그레이션).
+let serverJoinedCards = {};
 let ui = { tab: "pending", search: "", sort: "taste", interestOnly: false, cashEditorOpen: false, addingInterest: false, settingsRendered: false, expandedFactors: new Set(), expandedPrizes: new Set() };
 let me = load();
 let settingsDraft = null;
@@ -18,6 +21,10 @@ function normalizeProfile(saved) {
   const base = fresh();
   if (!saved || typeof saved !== "object") return base;
   saved.states = saved.states && typeof saved.states === "object" ? saved.states : {};
+  // 참여완료 카드 스냅샷: 공개 목록에서 빠진 마감 지난 이벤트를 본인의
+  // 참여완료 탭에만 보여주기 위해 카드 객체를 프로필에 함께 저장한다.
+  saved.joinedCards = saved.joinedCards && typeof saved.joinedCards === "object"
+    ? saved.joinedCards : {};
   saved.interests = Array.isArray(saved.interests) ? saved.interests.filter((i) => typeof i === "string" && i) : [];
   if (typeof saved.tasteText !== "string") saved.tasteText = "";
   saved.cash = saved.cash && typeof saved.cash === "object" ? saved.cash : base.cash;
@@ -51,7 +58,7 @@ function load() {
   return fresh();
 }
 function fresh() {
-  return { states: {}, interests: [], tasteText: "", learning: emptyLearning(),
+  return { states: {}, joinedCards: {}, interests: [], tasteText: "", learning: emptyLearning(),
            cash: { enabled: false, min: 1000000, cats: ["cash","gift_card"] } };
 }
 function save() {
@@ -69,6 +76,7 @@ window.addEventListener("storage", (ev) => {
     const saved = JSON.parse(ev.newValue);
     if (saved && typeof saved === "object") {
       me = normalizeProfile(saved);
+      if (typeof rebuildEvents === "function" && publicEvents.length) rebuildEvents();
       if (typeof render === "function" && events.length) render();
     }
   } catch { /* 깨진 값은 무시 */ }
@@ -330,9 +338,19 @@ function applyClassification(e, nextState) {
   }
   if (!nextState) {
     delete me.states[id];
+    delete me.joinedCards[id];
     return;
   }
   me.states[id] = nextState;
+  // 참여완료면 카드 스냅샷을 남기고, 다른 분류로 바꾸면 스냅샷을 지운다.
+  // 공개 목록에서 빠진 뒤에도 본인 참여완료 탭에만 보이게 하기 위함이다.
+  if (nextState === "joined") {
+    const card = { ...e };
+    delete card._joinedOnly;
+    me.joinedCards[id] = card;
+  } else {
+    delete me.joinedCards[id];
+  }
   const features = canonicalFeatures(e);
   const eligibilityTags = nextState === "cannot_join" ? [...new Set(e.prerequisite_tags || [])] : [];
   const snapshot = {
@@ -492,7 +510,53 @@ function factorRow(factors, sign) {
   const rest = factors.length > 3 ? `<span class="factor-chip more">+${factors.length - 3}개</span>` : "";
   return `<div class="factor-row ${sign}"><span class="factor-sign" aria-hidden="true">${sign === "plus" ? "+" : "−"}</span>${shown}${rest}</div>`;
 }
+// 공개 목록에 없는 참여완료 카드(스냅샷·서버 최소 카드)를 합친다.
+// 상태가 joined인 것만 합치고 _joinedOnly 표시를 붙여 참여완료 탭
+// 밖으로 새지 않게 한다.
+function normalizeJoinedCard(card, id) {
+  return {
+    dedupe_key: id,
+    title: card.title || "",
+    organizer: card.organizer || "",
+    official_url: card.official_url || card.winner_url || "",
+    logo_domain: card.logo_domain || "",
+    logo_url: card.logo_url || "",
+    prizes: Array.isArray(card.prizes) ? card.prizes : [],
+    participation_summary: Array.isArray(card.participation_summary)
+      ? card.participation_summary : [],
+    prerequisite_tags: Array.isArray(card.prerequisite_tags)
+      ? card.prerequisite_tags : [],
+    deadline_at: card.deadline_at || null,
+    announcement_at: card.announcement_at || null,
+    winner_url: card.winner_url || "",
+    added_at: card.added_at || null,
+    max_prize_value_krw: card.max_prize_value_krw || null,
+    category: card.category || "",
+    features: card.features || null,
+    feature_inputs: card.feature_inputs || null,
+    _joinedOnly: true,
+  };
+}
+function rebuildEvents() {
+  const publicKeys = new Set(publicEvents.map((e) => e.dedupe_key));
+  const extra = [];
+  const seen = new Set();
+  for (const [id, card] of Object.entries(me.joinedCards || {})) {
+    if (publicKeys.has(id) || seen.has(id)) continue;
+    if (me.states[id] !== "joined" || !card || typeof card !== "object") continue;
+    seen.add(id);
+    extra.push(normalizeJoinedCard(card, id));
+  }
+  for (const [id, card] of Object.entries(serverJoinedCards)) {
+    if (publicKeys.has(id) || seen.has(id)) continue;
+    if (me.states[id] !== "joined") continue;
+    seen.add(id);
+    extra.push(normalizeJoinedCard(card, id));
+  }
+  events = [...publicEvents, ...extra];
+}
 function visibleInTab(e, tab) {
+  if (e._joinedOnly && tab !== "joined") return false;
   const state = me.states[e.dedupe_key] || "pending";
   if (state !== tab) return false;
   const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" });
@@ -625,7 +689,7 @@ function render() {
       <div class="title-row"><p class="title"><a class="title-link" href="${esc(e.official_url)}" target="_blank" rel="noopener noreferrer" aria-label="공식페이지: ${esc(e.title)}" title="공식페이지">${esc(e.title)}</a></p></div></div></div>
       ${taste}
       <section class="section"><h4>[경품]</h4>
-      <ul class="prize-list">${shownPrizes.map((p) => `<li><span class="prize">${esc(p.prize_name)}</span>${p.quantity ? `<span class="prize-meta"> · ${Number(p.quantity).toLocaleString("ko-KR")}명</span>` : ""}</li>`).join("")}</ul>${e.prizes.length > 3 ? `<button type="button" class="prize-toggle" data-prize-toggle="${e.dedupe_key}" aria-expanded="${prizesOpen}">${prizesOpen ? "간략히" : "더보기"}</button>` : ""}</section>
+      <ul class="prize-list">${shownPrizes.map((p) => `<li><span class="prize">${esc(p.prize_name)}</span>${p.quantity ? `<span class="prize-meta"> · ${Number(p.quantity).toLocaleString("ko-KR")}명</span>` : p.quantity_text ? `<span class="prize-meta"> · ${esc(p.quantity_text)}</span>` : ""}</li>`).join("")}</ul>${e.prizes.length > 3 ? `<button type="button" class="prize-toggle" data-prize-toggle="${e.dedupe_key}" aria-expanded="${prizesOpen}">${prizesOpen ? "간략히" : "더보기"}</button>` : ""}</section>
       <section class="section"><h4>[참여 방법 요약]</h4>
       <ol class="steps">${steps.length ? steps.map((s) => `<li>${esc(s)}</li>`).join("") : "<li>공식 페이지 참고</li>"}</ol></section>
       <div class="meta${ui.tab === "joined" ? " meta-joined" : ""}">
@@ -663,8 +727,9 @@ function render() {
       x.disabled = true;
     });
     if (event) { applyClassification(event, nextState); autoUpdateTaste(); }
-    else if (nextState) me.states[id] = nextState;
-    else delete me.states[id];
+    else if (nextState) { me.states[id] = nextState; if (nextState !== "joined") delete me.joinedCards[id]; }
+    else { delete me.states[id]; delete me.joinedCards[id]; }
+    rebuildEvents();
     save();
     ui.classifying = true;
     animateCardToTab(b.closest(".card"), targetTab, () => {
@@ -838,8 +903,38 @@ $("saveSettings").onclick = () => {
 function fitTaste() { const el = $("tasteText"); el.style.height = "auto"; el.style.height = Math.min(el.scrollHeight, window.innerHeight - 130) + "px"; }
 $("tasteText").addEventListener("input", fitTaste);
 fetch("./data/events.json").then((r) => r.json()).then((d) => {
-  events = d.events;
+  publicEvents = d.events || [];
+  rebuildEvents();
   syncPersonalFeatures(me.tasteText);
   reconcileLearningSnapshots();
+  // reconcile에서 참여완료 스냅샷이 새로 생겼을 수 있어 다시 합친다.
+  rebuildEvents();
   render();
+  // 스냅샷이 없는 기존 참여완료(로그인 유저)는 서버 participations
+  // 기록으로 최소 카드를 만들어 참여완료 탭에 보여준다.
+  fetch("/api/participations").then((r) => (r.ok ? r.json() : null)).then((res) => {
+    const items = res?.items || [];
+    if (!items.length) return;
+    let changed = false;
+    for (const it of items) {
+      const id = String(it.id || "");
+      if (!id || me.states[id] !== "joined") continue;
+      if (publicEvents.some((e) => e.dedupe_key === id)) continue;
+      if (me.joinedCards[id]) continue;
+      const card = normalizeJoinedCard({
+        title: it.title || "",
+        organizer: it.organizer || "",
+        announcement_at: it.announcement_date || null,
+        winner_url: it.winner_url || "",
+        official_url: it.winner_url || "",
+      }, id);
+      serverJoinedCards[id] = card;
+      // 다음부터는 스냅샷으로 유지되게 프로필에도 남긴다.
+      const stored = { ...card };
+      delete stored._joinedOnly;
+      me.joinedCards[id] = stored;
+      changed = true;
+    }
+    if (changed) { rebuildEvents(); save(); render(); }
+  }).catch(() => { /* 비로그인 등: 최소 카드 없이 진행 */ });
 });
