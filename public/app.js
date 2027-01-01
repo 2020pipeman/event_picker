@@ -9,7 +9,7 @@ let events = [];
 let publicEvents = [];
 // 서버 참여완료 기록으로 만든 최소 카드(스냅샷 없는 기존 참여완료 마이그레이션).
 let serverJoinedCards = {};
-let ui = { tab: "pending", search: "", sort: "taste", interestOnly: false, cashEditorOpen: false, addingInterest: false, settingsRendered: false, expandedFactors: new Set(), expandedPrizes: new Set() };
+let ui = { tab: "pending", search: "", sort: "taste", interestOnly: false, cashEditorOpen: false, addingInterest: false, settingsRendered: false, expandedPrizes: new Set() };
 let me = load();
 let settingsDraft = null;
 ui.sort = hasTasteBasis() ? "taste" : "prize";
@@ -503,13 +503,6 @@ function tasteScore(e) {
            positive: factors.filter((f) => f.delta > 0).sort(byImpact),
            negative: factors.filter((f) => f.delta < 0).sort(byImpact) };
 }
-function factorRow(factors, sign) {
-  if (!factors.length) return "";
-  const shown = factors.slice(0, 3).map((f) =>
-    `<span class="factor-chip">${esc(f.label)}</span>`).join("");
-  const rest = factors.length > 3 ? `<span class="factor-chip more">+${factors.length - 3}개</span>` : "";
-  return `<div class="factor-row ${sign}"><span class="factor-sign" aria-hidden="true">${sign === "plus" ? "+" : "−"}</span>${shown}${rest}</div>`;
-}
 // 공개 목록에 없는 참여완료 카드(스냅샷·서버 최소 카드)를 합친다.
 // 상태가 joined인 것만 합치고 _joinedOnly 표시를 붙여 참여완료 탭
 // 밖으로 새지 않게 한다.
@@ -672,13 +665,7 @@ function render() {
     || String(a.e.title).localeCompare(String(b.e.title), "ko"));
   $("list").innerHTML = list.length ? list.slice(0, 100).map(({ e, t }) => {
     const isInterest = interestMatch(e) || cashMatch(e);
-    const factorsOpen = ui.expandedFactors.has(e.dedupe_key);
-    const hasFactors = t.positive.length || t.negative.length;
-    const taste = t.hasBasis ? `<div class="taste"><div class="taste-head"><span class="badge">내 취향 일치율 ${t.pct}%</span>`
-      + (hasFactors ? `<button type="button" class="factor-toggle" data-factor-toggle="${e.dedupe_key}" aria-expanded="${factorsOpen}">${factorsOpen ? "근거 접기 ▴" : "근거 펼치기 ▾"}</button>` : "")
-      + "</div>"
-      + (hasFactors && factorsOpen ? factorRow(t.positive, "plus") + factorRow(t.negative, "minus") : "")
-      + "</div>" : "";
+    const taste = t.hasBasis ? `<div class="taste"><div class="taste-head"><span class="badge">내 취향 일치율 ${t.pct}%</span></div></div>` : "";
     const steps = e.participation_summary.filter((s) => !/^\s*부담\s*[:：]/.test(s));
     const prizesOpen = ui.expandedPrizes.has(e.dedupe_key);
     const shownPrizes = prizesOpen ? e.prizes : e.prizes.slice(0, 3);
@@ -702,12 +689,6 @@ function render() {
           class="${me.states[e.dedupe_key] === key ? "on-" + key : ""}">${label}</button>`).join("")}</div>
     </article>`;
   }).join("") : '<div class="empty">해당하는 이벤트가 없어요</div>';
-  $("list").querySelectorAll("[data-factor-toggle]").forEach((b) => b.onclick = () => {
-    const id = b.dataset.factorToggle;
-    if (ui.expandedFactors.has(id)) ui.expandedFactors.delete(id);
-    else ui.expandedFactors.add(id);
-    render();
-  });
   $("list").querySelectorAll("[data-prize-toggle]").forEach((b) => b.onclick = () => {
     const id = b.dataset.prizeToggle;
     if (ui.expandedPrizes.has(id)) ui.expandedPrizes.delete(id);
