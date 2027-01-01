@@ -263,12 +263,12 @@
     },
     {
      "rank_label": null,
-     "prize_name": "네이버페이 포인트 5천원 1,800명 5천원",
+     "prize_name": "네이버페이 포인트 5천원",
      "prize_type": "other",
-     "quantity": null,
+     "quantity": 1800,
      "quantity_text": null,
-     "face_value_krw": null,
-     "estimated_market_value_krw": null,
+     "face_value_krw": 5000,
+     "estimated_market_value_krw": 5000,
      "selection_method": null
     }
    ],
@@ -2312,9 +2312,9 @@
    "prizes": [
     {
      "rank_label": null,
-     "prize_name": "첫 알바 응원금 최대 100만원 200명 최대",
+     "prize_name": "첫 알바 응원금 최대 100만원",
      "prize_type": "other",
-     "quantity": null,
+     "quantity": 200,
      "quantity_text": null,
      "face_value_krw": 1000000,
      "estimated_market_value_krw": 1000000,
@@ -4655,12 +4655,12 @@
     },
     {
      "rank_label": "3등",
-     "prize_name": "선택 경품(마샬 액톤 III 브라운 스피커 / 네스프레소 버츄오 업 펄 화이트 & 에어로치노4 / 갤럭시 워치9 셀룰러 40/44mm 중 택 1) 30명 약 32만~55만원",
+     "prize_name": "선택 경품(마샬 액톤 III 브라운 스피커 / 네스프레소 버츄오 업 펄 화이트 & 에어로치노4 / 갤럭시 워치9 셀룰러 40/44mm 중 택 1)",
      "prize_type": "other",
-     "quantity": null,
+     "quantity": 30,
      "quantity_text": null,
-     "face_value_krw": null,
-     "estimated_market_value_krw": null,
+     "face_value_krw": 550000,
+     "estimated_market_value_krw": 550000,
      "selection_method": null
     },
     {
@@ -5198,22 +5198,22 @@
     },
     {
      "rank_label": null,
-     "prize_name": "모바일 롯데상품권 5천원 조건충족시 전원 5천원",
+     "prize_name": "모바일 롯데상품권 5천원",
      "prize_type": "other",
      "quantity": null,
-     "quantity_text": null,
-     "face_value_krw": null,
-     "estimated_market_value_krw": null,
+     "quantity_text": "조건충족시 전원",
+     "face_value_krw": 5000,
+     "estimated_market_value_krw": 5000,
      "selection_method": null
     },
     {
      "rank_label": null,
-     "prize_name": "모바일 롯데상품권 5천원 1,000명 5천원",
+     "prize_name": "모바일 롯데상품권 5천원",
      "prize_type": "other",
-     "quantity": null,
+     "quantity": 1000,
      "quantity_text": null,
-     "face_value_krw": null,
-     "estimated_market_value_krw": null,
+     "face_value_krw": 5000,
+     "estimated_market_value_krw": 5000,
      "selection_method": null
     }
    ],
@@ -6518,12 +6518,12 @@
     },
     {
      "rank_label": null,
-     "prize_name": "CU 모바일 상품권 3천원 10명 3천원",
+     "prize_name": "CU 모바일 상품권 3천원",
      "prize_type": "other",
-     "quantity": null,
+     "quantity": 10,
      "quantity_text": null,
-     "face_value_krw": null,
-     "estimated_market_value_krw": null,
+     "face_value_krw": 3000,
+     "estimated_market_value_krw": 3000,
      "selection_method": null
     }
    ],
@@ -6932,38 +6932,38 @@
     "만 14세 이상",
     "SKT 가입고객"
    ],
-   "max_prize_value_krw": null,
+   "max_prize_value_krw": 1000000,
    "confidence_score": 0.95,
    "needs_detail_check": false,
    "prizes": [
     {
      "rank_label": null,
-     "prize_name": "현금 100만 원 (Npay 포인트 100만 원 추첨 증정) 매달 3명 100만 원",
+     "prize_name": "현금 100만 원 (Npay 포인트 100만 원 추첨 증정) 매달",
      "prize_type": "other",
-     "quantity": null,
+     "quantity": 3,
      "quantity_text": null,
-     "face_value_krw": null,
-     "estimated_market_value_krw": null,
+     "face_value_krw": 1000000,
+     "estimated_market_value_krw": 1000000,
      "selection_method": null
     },
     {
      "rank_label": null,
-     "prize_name": "1만 원 캐시백 첫 로밍 고객 1만 원",
+     "prize_name": "1만 원 캐시백 첫 로밍 고객",
      "prize_type": "other",
      "quantity": null,
      "quantity_text": null,
-     "face_value_krw": null,
-     "estimated_market_value_krw": null,
+     "face_value_krw": 10000,
+     "estimated_market_value_krw": 10000,
      "selection_method": null
     },
     {
      "rank_label": null,
-     "prize_name": "네이버페이(Npay) 포인트 랜덤 증정 참여자 전원 100원~1만 원",
+     "prize_name": "네이버페이(Npay) 포인트 랜덤",
      "prize_type": "other",
      "quantity": null,
-     "quantity_text": null,
-     "face_value_krw": null,
-     "estimated_market_value_krw": null,
+     "quantity_text": "증정 참여자 전원",
+     "face_value_krw": 10000,
+     "estimated_market_value_krw": 10000,
      "selection_method": null
     }
    ],
@@ -13476,12 +13476,12 @@
     },
     {
      "rank_label": null,
-     "prize_name": "스타벅스 아메리카노 쿠폰 950명 5천원",
+     "prize_name": "스타벅스 아메리카노 쿠폰",
      "prize_type": "other",
-     "quantity": null,
+     "quantity": 950,
      "quantity_text": null,
-     "face_value_krw": null,
-     "estimated_market_value_krw": null,
+     "face_value_krw": 5000,
+     "estimated_market_value_krw": 5000,
      "selection_method": null
     }
    ],
@@ -14575,12 +14575,12 @@
     },
     {
      "rank_label": null,
-     "prize_name": "CJ기프트카드 5천원 전원 5천원",
+     "prize_name": "CJ기프트카드 5천원",
      "prize_type": "other",
      "quantity": null,
-     "quantity_text": null,
-     "face_value_krw": null,
-     "estimated_market_value_krw": null,
+     "quantity_text": "전원",
+     "face_value_krw": 5000,
+     "estimated_market_value_krw": 5000,
      "selection_method": null
     }
    ],
@@ -16660,20 +16660,20 @@
     },
     {
      "rank_label": null,
-     "prize_name": "랜덤 달러 최대 30달러 조건 충족자 전원 최대 30달러",
+     "prize_name": "랜덤 달러 최대 30달러",
      "prize_type": "other",
      "quantity": null,
-     "quantity_text": null,
+     "quantity_text": "조건 충족자 전원",
      "face_value_krw": null,
      "estimated_market_value_krw": null,
      "selection_method": null
     },
     {
      "rank_label": null,
-     "prize_name": "카카오페이 손해보험 해외여행보험 할인 쿠폰 최대 1만 원 조건 충족자 전원 최대",
+     "prize_name": "카카오페이 손해보험 해외여행보험 할인 쿠폰 최대 1만 원",
      "prize_type": "other",
      "quantity": null,
-     "quantity_text": null,
+     "quantity_text": "조건 충족자 전원",
      "face_value_krw": 10000,
      "estimated_market_value_krw": 10000,
      "selection_method": null
@@ -17139,9 +17139,9 @@
    "prizes": [
     {
      "rank_label": null,
-     "prize_name": "GeForce RTX™5060 Ti16G VENTUS 2X OC PLUS 1명 849달러(약 113만원)",
+     "prize_name": "GeForce RTX™5060 Ti16G VENTUS 2X OC PLUS",
      "prize_type": "other",
-     "quantity": null,
+     "quantity": 1,
      "quantity_text": null,
      "face_value_krw": null,
      "estimated_market_value_krw": null,
@@ -17149,9 +17149,9 @@
     },
     {
      "rank_label": null,
-     "prize_name": "Modern 15 F1M 1명 815달러(약 108만원)",
+     "prize_name": "Modern 15 F1M",
      "prize_type": "other",
-     "quantity": null,
+     "quantity": 1,
      "quantity_text": null,
      "face_value_krw": null,
      "estimated_market_value_krw": null,
@@ -17159,9 +17159,9 @@
     },
     {
      "rank_label": null,
-     "prize_name": "MPG 322URX QD-OLED 1명 802달러(약 107만원)",
+     "prize_name": "MPG 322URX QD-OLED",
      "prize_type": "other",
-     "quantity": null,
+     "quantity": 1,
      "quantity_text": null,
      "face_value_krw": null,
      "estimated_market_value_krw": null,
@@ -17169,9 +17169,9 @@
     },
     {
      "rank_label": null,
-     "prize_name": "Liberator GP12 + Chameleon light 20명 350달러(약 47만원)",
+     "prize_name": "Liberator GP12 + Chameleon light",
      "prize_type": "other",
-     "quantity": null,
+     "quantity": 20,
      "quantity_text": null,
      "face_value_krw": null,
      "estimated_market_value_krw": null,
@@ -17179,9 +17179,9 @@
     },
     {
      "rank_label": null,
-     "prize_name": "A Little Christmas Treat 기프트팩(Lucky Mascot Cloak, Lucky Mascot Plushie, Christmas Lucky Doll Key Chain, MSI True Gamer Cotton Hoodie, Trendy Fashion Messenger Bag, Stainless steel tumbler) 3명 185달러(약 25만원)",
+     "prize_name": "A Little Christmas Treat 기프트팩(Lucky Mascot Cloak, Lucky Mascot Plushie, Christmas Lucky Doll Key Chain, MSI True Gamer Cotton Hoodie, Trendy Fashion Messenger Bag, Stainless steel tumbler)",
      "prize_type": "other",
-     "quantity": null,
+     "quantity": 3,
      "quantity_text": null,
      "face_value_krw": null,
      "estimated_market_value_krw": null,
@@ -18244,9 +18244,9 @@
    "prizes": [
     {
      "rank_label": null,
-     "prize_name": "GeForce RTX 5060 Ti 16G VENTUS 2X OC PLUS 그래픽카드 1명 849달러",
+     "prize_name": "GeForce RTX 5060 Ti 16G VENTUS 2X OC PLUS 그래픽카드",
      "prize_type": "other",
-     "quantity": null,
+     "quantity": 1,
      "quantity_text": null,
      "face_value_krw": null,
      "estimated_market_value_krw": null,
@@ -18254,9 +18254,9 @@
     },
     {
      "rank_label": null,
-     "prize_name": "Modern 15 F1M 노트북 1명 815달러",
+     "prize_name": "Modern 15 F1M 노트북",
      "prize_type": "other",
-     "quantity": null,
+     "quantity": 1,
      "quantity_text": null,
      "face_value_krw": null,
      "estimated_market_value_krw": null,
@@ -18264,9 +18264,9 @@
     },
     {
      "rank_label": null,
-     "prize_name": "MPG 322URX QD-OLED 게이밍 모니터 1명 802달러",
+     "prize_name": "MPG 322URX QD-OLED 게이밍 모니터",
      "prize_type": "other",
-     "quantity": null,
+     "quantity": 1,
      "quantity_text": null,
      "face_value_krw": null,
      "estimated_market_value_krw": null,
@@ -18274,9 +18274,9 @@
     },
     {
      "rank_label": null,
-     "prize_name": "Liberator GP12 게이밍 마우스 + Chameleon Light 번들 20명 350달러",
+     "prize_name": "Liberator GP12 게이밍 마우스 + Chameleon Light 번들",
      "prize_type": "other",
-     "quantity": null,
+     "quantity": 20,
      "quantity_text": null,
      "face_value_krw": null,
      "estimated_market_value_krw": null,
@@ -18375,9 +18375,9 @@
    "prizes": [
     {
      "rank_label": null,
-     "prize_name": "Gift Pack (Lucky Mascot Cloak, Lucky Mascot Plushie, Christmas Lucky Doll Key Chain, MSI True Gamer Cotton Hoodie, Trendy Fashion Messenger Bag, Stainless steel tumbler) 3명 약 $185 USD",
+     "prize_name": "Gift Pack (Lucky Mascot Cloak, Lucky Mascot Plushie, Christmas Lucky Doll Key Chain, MSI True Gamer Cotton Hoodie, Trendy Fashion Messenger Bag, Stainless steel tumbler)",
      "prize_type": "other",
-     "quantity": null,
+     "quantity": 3,
      "quantity_text": null,
      "face_value_krw": null,
      "estimated_market_value_krw": null,
@@ -18862,9 +18862,9 @@
    "prizes": [
     {
      "rank_label": null,
-     "prize_name": "악당 칸쵸 10종 렌티큘러 카드 300명 판단불가",
+     "prize_name": "악당 칸쵸 10종 렌티큘러 카드",
      "prize_type": "other",
-     "quantity": null,
+     "quantity": 300,
      "quantity_text": null,
      "face_value_krw": null,
      "estimated_market_value_krw": null,
@@ -20226,7 +20226,7 @@
    "dedupe_key": "evt_20261230_1e5ce52c99fd2a0a",
    "added_at": "2026-12-30",
    "title": "루비락 골든그램3 산후조리원 지원금 이벤트",
-   "organizer": "루비락(ROOBEELAC) (roobeelac_official)",
+   "organizer": "루비락(ROOBEELAC)",
    "category": "",
    "event_type": "draw",
    "start_at": "2026-12-22",
