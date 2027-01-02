@@ -1,6 +1,6 @@
 {
- "source": "admin export 2027-01-01 (ibenteu-db-gwanrija)",
- "count": 105,
+ "source": "admin export 2027-01-02 (ibenteu-db-gwanrija)",
+ "count": 107,
  "events": [
   {
    "dedupe_key": "kr-20261223-7848b59f363e5613",
@@ -20921,6 +20921,234 @@
     },
     {
      "key": "new_signup_required:not_required",
+     "value": 1
+    },
+    {
+     "key": "transfer_required:not_required",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "dedupe_key": "evt_20270102_dc526c55d09242fd",
+   "added_at": "2027-01-02",
+   "title": "새해맞이 본방 사수 이벤트",
+   "organizer": "JTBC (톡파원 25시)",
+   "category": "",
+   "event_type": "draw",
+   "start_at": "2027-01-03",
+   "deadline_at": "2027-01-10",
+   "deadline_precision": "day",
+   "announcement_at": null,
+   "announcement_note": "",
+   "winner_url": "",
+   "logo_domain": "jtbc.co.kr",
+   "logo_url": "https://nstatic.jtbc.co.kr/inc/images/common/h1_logo_x2.png",
+   "official_url": "https://tv.jtbc.co.kr/event/pr10011422/pm10072618",
+   "eligibility_summary": "없음",
+   "participation_summary": [
+    "2027년 1월 3일·10일 일요일 저녁 7시 10분 본방송 중 나타나는 QR코드를 휴대폰 카메라로 스캔하기",
+    "이벤트 페이지에서 퀴즈 풀어 응모하기"
+   ],
+   "prerequisite_tags": [],
+   "max_prize_value_krw": 2000000,
+   "confidence_score": null,
+   "needs_detail_check": false,
+   "prizes": [
+    {
+     "rank_label": null,
+     "prize_name": "2인 왕복 항공권",
+     "prize_type": "other",
+     "quantity": null,
+     "quantity_text": null,
+     "face_value_krw": 2000000,
+     "estimated_market_value_krw": 2000000,
+     "selection_method": null
+    }
+   ],
+   "conditions": [],
+   "resource_estimate": null,
+   "feature_candidates": [],
+   "features": {
+    "additional_spend": "없음",
+    "guaranteed": "없음",
+    "invite": "불필요",
+    "locked": "없음",
+    "new_signup_required": "필수아님",
+    "repeat": "반복가능",
+    "share_boost": "없음",
+    "sns_post": "불필요",
+    "top_value": "200만원",
+    "transfer_required": "필수아님",
+    "visit": "불필요"
+   },
+   "feature_inputs": [
+    {
+     "key": "top_value:100_500",
+     "value": 1
+    },
+    {
+     "key": "guaranteed:no",
+     "value": 1
+    },
+    {
+     "key": "repeat:optional",
+     "value": 1
+    },
+    {
+     "key": "additional_spend:none",
+     "value": 1
+    },
+    {
+     "key": "locked:no",
+     "value": 1
+    },
+    {
+     "key": "visit:not_required",
+     "value": 1
+    },
+    {
+     "key": "sns_post:not_required",
+     "value": 1
+    },
+    {
+     "key": "invite:not_required",
+     "value": 1
+    },
+    {
+     "key": "share_boost:none",
+     "value": 1
+    },
+    {
+     "key": "new_signup_required:not_required",
+     "value": 1
+    },
+    {
+     "key": "transfer_required:not_required",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "dedupe_key": "evt_20270102_e88169de8c991a71",
+   "added_at": "2027-01-02",
+   "title": "수변골수팬 왕위 대전 — 24K VIP 골드 카드 증정",
+   "organizer": "수변최고돼지국밥",
+   "category": "",
+   "event_type": "draw",
+   "start_at": "2027-01-01",
+   "deadline_at": "2027-03-31",
+   "deadline_precision": "day",
+   "announcement_at": "2027-04-20",
+   "announcement_note": "",
+   "winner_url": "",
+   "logo_domain": "subyeon.com",
+   "logo_url": "https://subyeon.com/images/logo.png",
+   "official_url": "https://subyeon.com/event/vip-gold-card",
+   "eligibility_summary": "없음",
+   "participation_summary": [
+    "수변최고돼지국밥 카카오톡 채널 친구 추가하기",
+    "카카오로 채널 친구 확인하기",
+    "이벤트 페이지에서 응모하기",
+    "카카오톡으로 이벤트 공유하기 (공유 횟수 상위 100명이 1~3등 추첨 대상)"
+   ],
+   "prerequisite_tags": [],
+   "max_prize_value_krw": 1419000,
+   "confidence_score": null,
+   "needs_detail_check": false,
+   "prizes": [
+    {
+     "rank_label": null,
+     "prize_name": "24K VIP GOLD 카드(1년 무료식사권 + 웨이팅 프리패스권 + 24K 순금 약 3돈)",
+     "prize_type": "other",
+     "quantity": 1,
+     "quantity_text": null,
+     "face_value_krw": null,
+     "estimated_market_value_krw": null,
+     "selection_method": null
+    },
+    {
+     "rank_label": null,
+     "prize_name": "아이패드 에어11 (256G)",
+     "prize_type": "other",
+     "quantity": 3,
+     "quantity_text": null,
+     "face_value_krw": 1419000,
+     "estimated_market_value_krw": 1419000,
+     "selection_method": null
+    },
+    {
+     "rank_label": null,
+     "prize_name": "에어팟 5세대",
+     "prize_type": "other",
+     "quantity": 10,
+     "quantity_text": null,
+     "face_value_krw": 199000,
+     "estimated_market_value_krw": 199000,
+     "selection_method": null
+    },
+    {
+     "rank_label": null,
+     "prize_name": "수변 클리커(매장 현장 수령)",
+     "prize_type": "other",
+     "quantity": null,
+     "quantity_text": "전원",
+     "face_value_krw": null,
+     "estimated_market_value_krw": null,
+     "selection_method": null
+    }
+   ],
+   "conditions": [],
+   "resource_estimate": null,
+   "feature_candidates": [],
+   "features": {
+    "additional_spend": "없음",
+    "guaranteed": "있음",
+    "invite": "불필요",
+    "locked": "없음",
+    "new_signup_required": "신규필수",
+    "repeat": "반복가능",
+    "share_boost": "상승가능",
+    "sns_post": "댓글 등",
+    "top_value": "판단불가",
+    "transfer_required": "필수아님",
+    "visit": "불필요"
+   },
+   "feature_inputs": [
+    {
+     "key": "guaranteed:yes",
+     "value": 1
+    },
+    {
+     "key": "repeat:optional",
+     "value": 1
+    },
+    {
+     "key": "additional_spend:none",
+     "value": 1
+    },
+    {
+     "key": "locked:no",
+     "value": 1
+    },
+    {
+     "key": "visit:not_required",
+     "value": 1
+    },
+    {
+     "key": "sns_post:comment",
+     "value": 1
+    },
+    {
+     "key": "invite:not_required",
+     "value": 1
+    },
+    {
+     "key": "share_boost:possible",
+     "value": 1
+    },
+    {
+     "key": "new_signup_required:required",
      "value": 1
     },
     {
